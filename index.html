@@ -11,8 +11,6 @@ html{scroll-behavior:smooth;scroll-padding-top:86px}
 body{margin:0;background:radial-gradient(ellipse at 82% -8%,#1b3455 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(var(--max),calc(100% - 42px));margin:auto}
-
-/* Sticky Navbar & Animated DevOps Logo */
 .topbar{position:sticky;top:0;z-index:20;background:#08111fee;border-bottom:1px solid #29415eaa;backdrop-filter:blur(16px)}
 .nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .brand-logo{display:inline-flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.06em;font-size:13px;color:var(--text);text-transform:uppercase}
@@ -22,20 +20,15 @@ a{color:inherit;text-decoration:none}
 @keyframes flowLoop{0%{stroke-dashoffset:60}100%{stroke-dashoffset:0}}
 @keyframes pulseNode{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
 .brand-logo span.badge-txt{background:#10243a;border:1px solid #2e4c6e;padding:4px 9px;border-radius:6px;color:var(--cyan);font-size:11px;letter-spacing:.1em}
-
 .navlinks{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .navlinks a,.navlinks button{font:700 12px inherit;color:var(--muted);border:1px solid transparent;background:transparent;padding:8px 10px;border-radius:8px;cursor:pointer;transition:all .25s ease}
 .navlinks a:hover,.navlinks button:hover{color:var(--cyan);border-color:var(--line);background:#10243a88}
-
-/* Hero Section */
 .hero{padding:84px 0 74px;display:grid;grid-template-columns:1.35fr .65fr;gap:54px;align-items:center}
 .eyebrow,.kicker{color:var(--cyan);font-size:12px;letter-spacing:.17em;text-transform:uppercase;font-weight:850}
 .hero h1{font-size:clamp(32px,4.8vw,56px);line-height:1.1;letter-spacing:-.04em;margin:14px 0 10px}
 .hero h1 em{font-style:normal;color:var(--cyan)}
 .tagline{font-size:clamp(20px,2.8vw,28px);font-weight:750;color:#d0dced;line-height:1.25;margin:0 0 16px}
 .lead{font-size:18px;color:var(--muted);max-width:760px}
-
-/* Animated Interactive Buttons */
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:10px;border:1px solid #355478;background:linear-gradient(135deg,#102238,#0c192b);font-size:13px;font-weight:800;color:var(--text);transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s ease,box-shadow .25s ease}
 .btn::before{content:"";position:absolute;top:0;left:-120%;width:75%;height:100%;background:linear-gradient(120deg,transparent,rgba(101,217,232,.28),transparent);transform:skewX(-22deg);animation:btnSweep 3.6s ease-in-out infinite}
@@ -48,15 +41,12 @@ a{color:inherit;text-decoration:none}
 .btn.primary:hover{box-shadow:0 10px 28px -4px rgba(101,217,232,.75);color:#040d14}
 @keyframes btnSweep{0%{left:-120%}45%,100%{left:150%}}
 @keyframes primaryPulse{0%,100%{box-shadow:0 4px 16px -4px rgba(101,217,232,.45)}50%{box-shadow:0 8px 26px -2px rgba(101,217,232,.78)}}
-
-/* Right Terminal & Stats */
 .hero-panel,.card{background:linear-gradient(145deg,var(--panel2),#0d192a);border:1px solid var(--line);border-radius:16px;padding:22px}
 .terminal{font:13px/1.95 ui-monospace,SFMono-Regular,Consolas,monospace;color:#c6d5e8}
 .terminal .green{color:var(--mint)}.terminal .cyan{color:var(--cyan)}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
 .stat{background:#0a1728;border:1px solid #29415e;border-radius:10px;padding:12px}
 .stat b{display:block;font-size:22px;color:var(--cyan)}.stat small{font-size:11px;color:var(--muted)}
-
 section{padding:64px 0;border-top:1px solid #29415e88}
 .title{font-size:clamp(27px,4vw,39px);line-height:1.2;letter-spacing:-.03em;margin:8px 0 12px}
 .intro{color:var(--muted);max-width:850px;margin:0 0 27px}
@@ -81,8 +71,6 @@ section{padding:64px 0;border-top:1px solid #29415e88}
 .role:before{content:"";position:absolute;left:-30px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 5px #65d9e81c}
 .meta{font-size:12px;color:var(--cyan);font-weight:750}
 .role p{color:var(--muted);font-size:14px;margin:7px 0}
-
-/* Credentials & Education Highlight Cards */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .award{border-left:3px solid var(--cyan);background:var(--panel);padding:15px 18px;border-radius:0 12px 12px 0;border-top:1px solid #29415e66;border-right:1px solid #29415e66;border-bottom:1px solid #29415e66}
 .award.edu{border-left-color:var(--mint);background:linear-gradient(145deg,#11243a,#0d192a)}
@@ -92,7 +80,6 @@ section{padding:64px 0;border-top:1px solid #29415e88}
 .award.ai .award-tag{color:var(--violet)}
 .award b{display:block;font-size:15px;margin-bottom:4px;color:var(--text)}
 .award span{font-size:13px;color:var(--muted);display:block;line-height:1.55}
-
 .contact{padding:70px 0 60px;text-align:center}
 .contact h2{font-size:clamp(28px,4vw,42px);margin:8px 0}
 .contact p{color:var(--muted)}
@@ -100,7 +87,6 @@ section{padding:64px 0;border-top:1px solid #29415e88}
 .contactlinks a{color:var(--cyan);font-weight:750}
 .small{font-size:11px;color:#7f94ad;margin-top:26px}
 .pill{display:inline-block;border:1px solid #3a5877;border-radius:30px;padding:4px 10px;color:#d8e7f9;font-size:11px;margin:3px 4px 3px 0}
-
 @media(max-width:850px){
   .hero{grid-template-columns:1fr;gap:25px;padding-top:60px}
   .grid{grid-template-columns:repeat(2,1fr)}
