@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Pogiri Sai Venkata Narasimha Rao — DevOps, DevSecOps, Azure Cloud Platform, AI Platform & SRE Engineer in Visakhapatnam, India.">
+<meta name="theme-color" content="#08111f"><title>Pogiri Sai Venkata Narasimha Rao | DevOps & Cloud Platform Engineer</title>
+<style>
+:root{--bg:#08111f;--panel:#101e31;--panel2:#14253b;--text:#edf4ff;--muted:#a9b9cf;--line:#29415e;--cyan:#65d9e8;--mint:#92e2bc;--violet:#b4a5ff;--max:1160px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:radial-gradient(ellipse at 82% -8%,#1b3455 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(var(--max),calc(100% - 42px));margin:auto}
+
+/* Sticky Navbar & Animated DevOps Logo */
+.topbar{position:sticky;top:0;z-index:20;background:#08111fee;border-bottom:1px solid #29415eaa;backdrop-filter:blur(16px)}
+.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand-logo{display:inline-flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.06em;font-size:13px;color:var(--text);text-transform:uppercase}
+.brand-logo .devops-icon{width:34px;height:20px;flex-shrink:0}
+.devops-loop{fill:none;stroke:url(#devopsGrad);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:46 14;animation:flowLoop 2.8s linear infinite}
+.devops-pulse{fill:var(--mint);animation:pulseNode 1.8s ease-in-out infinite}
+@keyframes flowLoop{0%{stroke-dashoffset:60}100%{stroke-dashoffset:0}}
+@keyframes pulseNode{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+.brand-logo span.badge-txt{background:#10243a;border:1px solid #2e4c6e;padding:4px 9px;border-radius:6px;color:var(--cyan);font-size:11px;letter-spacing:.1em}
+
+.navlinks{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.navlinks a,.navlinks button{font:700 12px inherit;color:var(--muted);border:1px solid transparent;background:transparent;padding:8px 10px;border-radius:8px;cursor:pointer;transition:all .25s ease}
+.navlinks a:hover,.navlinks button:hover{color:var(--cyan);border-color:var(--line);background:#10243a88}
+
+/* Hero Section */
+.hero{padding:84px 0 74px;display:grid;grid-template-columns:1.35fr .65fr;gap:54px;align-items:center}
+.eyebrow,.kicker{color:var(--cyan);font-size:12px;letter-spacing:.17em;text-transform:uppercase;font-weight:850}
+.hero h1{font-size:clamp(32px,4.8vw,56px);line-height:1.1;letter-spacing:-.04em;margin:14px 0 10px}
+.hero h1 em{font-style:normal;color:var(--cyan)}
+.tagline{font-size:clamp(20px,2.8vw,28px);font-weight:750;color:#d0dced;line-height:1.25;margin:0 0 16px}
+.lead{font-size:18px;color:var(--muted);max-width:760px}
+
+/* Animated Interactive Buttons (GIF-like smooth sheen, border glow & motion) */
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:10px;border:1px solid #355478;background:linear-gradient(135deg,#102238,#0c192b);font-size:13px;font-weight:800;color:var(--text);transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s ease,box-shadow .25s ease}
+.btn::before{content:"";position:absolute;top:0;left:-120%;width:75%;height:100%;background:linear-gradient(120deg,transparent,rgba(101,217,232,.28),transparent);transform:skewX(-22deg);animation:btnSweep 3.6s ease-in-out infinite}
+.btn:hover{transform:translateY(-3px) scale(1.02);border-color:var(--cyan);box-shadow:0 8px 22px -6px rgba(101,217,232,.42);color:#fff}
+.btn:active{transform:translateY(0) scale(.99)}
+.btn .btn-arrow{display:inline-block;transition:transform .25s ease}
+.btn:hover .btn-arrow{transform:translate(2px,-2px)}
+.btn.primary{background:linear-gradient(135deg,#65d9e8,#48bfd1);color:#06121c;border-color:var(--cyan);box-shadow:0 6px 20px -6px rgba(101,217,232,.55);animation:primaryPulse 3s ease-in-out infinite}
+.btn.primary::before{background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);animation:btnSweep 2.8s ease-in-out infinite}
+.btn.primary:hover{box-shadow:0 10px 28px -4px rgba(101,217,232,.75);color:#040d14}
+@keyframes btnSweep{0%{left:-120%}45%,100%{left:150%}}
+@keyframes primaryPulse{0%,100%{box-shadow:0 4px 16px -4px rgba(101,217,232,.45)}50%{box-shadow:0 8px 26px -2px rgba(101,217,232,.78)}}
+
+/* Right Terminal & Stats */
+.hero-panel,.card{background:linear-gradient(145deg,var(--panel2),#0d192a);border:1px solid var(--line);border-radius:16px;padding:22px}
+.terminal{font:13px/1.95 ui-monospace,SFMono-Regular,Consolas,monospace;color:#c6d5e8}
+.terminal .green{color:var(--mint)}.terminal .cyan{color:var(--cyan)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.stat{background:#0a1728;border:1px solid #29415e;border-radius:10px;padding:12px}
+.stat b{display:block;font-size:22px;color:var(--cyan)}.stat small{font-size:11px;color:var(--muted)}
+
+section{padding:64px 0;border-top:1px solid #29415e88}
+.title{font-size:clamp(27px,4vw,39px);line-height:1.2;letter-spacing:-.03em;margin:8px 0 12px}
+.intro{color:var(--muted);max-width:850px;margin:0 0 27px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p,.card li{font-size:14px;color:var(--muted)}.card p{margin:0}.card ul{padding-left:19px;margin:12px 0 0}.card li{margin:5px 0}
+.tagrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.tag{font-size:11px;color:#d2e3f7;border:1px solid #3b5575;padding:3px 8px;border-radius:30px}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.skill{padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.skill b{display:block;margin-bottom:5px}.skill span{font-size:13px;color:var(--muted)}
+.project{margin-bottom:14px}.projecthead{display:flex;justify-content:space-between;gap:15px;align-items:start}
+.label{color:var(--cyan);font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.architecture{margin-top:18px;padding:18px;background:#091626;border:1px solid var(--line);border-radius:13px}
+.architecture h4{margin:0 0 12px;font-size:13px;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase}
+.archrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.archbox{border:1px solid #385372;background:#10243a;border-radius:9px;padding:10px;text-align:center;font-size:12px;color:#d8e6f7}
+.archbox b{display:block;color:var(--cyan);font-size:12px;margin-bottom:3px}
+.archnote{font-size:11px;color:#91a5bf;margin:10px 0 0}
+.timeline{border-left:1px solid #42617f;margin:22px 0 0 8px;padding-left:24px}
+.role{position:relative;margin:0 0 25px}
+.role:before{content:"";position:absolute;left:-30px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 5px #65d9e81c}
+.meta{font-size:12px;color:var(--cyan);font-weight:750}
+.role p{color:var(--muted);font-size:14px;margin:7px 0}
+
+/* Credentials & Education Highlight Cards */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.award{border-left:3px solid var(--cyan);background:var(--panel);padding:15px 18px;border-radius:0 12px 12px 0;border-top:1px solid #29415e66;border-right:1px solid #29415e66;border-bottom:1px solid #29415e66}
+.award.edu{border-left-color:var(--mint);background:linear-gradient(145deg,#11243a,#0d192a)}
+.award.ai{border-left-color:var(--violet)}
+.award-tag{display:inline-block;font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:5px}
+.award.edu .award-tag{color:var(--mint)}
+.award.ai .award-tag{color:var(--violet)}
+.award b{display:block;font-size:15px;margin-bottom:4px;color:var(--text)}
+.award span{font-size:13px;color:var(--muted);display:block;line-height:1.55}
+
+.contact{padding:70px 0 60px;text-align:center}
+.contact h2{font-size:clamp(28px,4vw,42px);margin:8px 0}
+.contact p{color:var(--muted)}
+.contactlinks{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:23px 0}
+.contactlinks a{color:var(--cyan);font-weight:750}
+.small{font-size:11px;color:#7f94ad;margin-top:26px}
+.pill{display:inline-block;border:1px solid #3a5877;border-radius:30px;padding:4px 10px;color:#d8e7f9;font-size:11px;margin:3px 4px 3px 0}
+
+@media(max-width:850px){
+  .hero{grid-template-columns:1fr;gap:25px;padding-top:60px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .nav{align-items:flex-start;padding:12px 0;flex-direction:column}
+  .navlinks{justify-content:flex-start}
+  .archrow{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .wrap{width:calc(100% - 28px)}
+  .hero{padding:48px 0}
+  .hero h1{font-size:34px}
+  .tagline{font-size:20px}
+  .lead{font-size:16px}
+  .grid,.skills,.split{grid-template-columns:1fr}
+  .navlinks a,.navlinks button{padding:6px 7px;font-size:11px}
+  .hero-panel,.card{padding:18px}
+  .archrow{grid-template-columns:1fr 1fr}
+  .btn{padding:10px 14px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <nav class="wrap nav">
+    <a class="brand-logo" href="#home" aria-label="DevOps Infinity Loop Home">
+      <svg class="devops-icon" viewBox="0 0 64 32" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="devopsGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#65d9e8"/>
+            <stop offset="50%" stop-color="#92e2bc"/>
+            <stop offset="100%" stop-color="#b4a5ff"/>
+          </linearGradient>
+        </defs>
+        <path d="M18,8 C9,8 9,24 18,24 C25,24 39,8 46,8 C55,8 55,24 46,24 C39,24 25,8 18,8 Z" stroke="#223a57" stroke-width="2.6" fill="none"/>
+        <path class="devops-loop" d="M18,8 C9,8 9,24 18,24 C25,24 39,8 46,8 C55,8 55,24 46,24 C39,24 25,8 18,8 Z"/>
+        <circle class="devops-pulse" cx="32" cy="16" r="2.6"/>
+      </svg>
+      <span class="badge-txt">DEVOPS · CLOUD · AI</span>
+    </a>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#expertise">Skills</a>
+      <a href="#medicare">Medicare</a>
+      <a href="#experience">Experience</a>
+      <a href="#recognition">Education</a>
+      <a href="#vochr">Vochr</a>
+      <a href="#contact">Contact</a>
+      <a href="Sai_Pogiri_DevOps_Resume.pdf" download>Resume ↓</a>
+    </div>
+  </nav>
+</div>
+
+<main id="home" class="wrap">
+<header class="hero">
+  <div>
+    <div class="eyebrow">DevOps · DevSecOps · Cloud Platform · AI Gateway · SRE</div>
+    <h1>Pogiri Sai Venkata<br><em>Narasimha Rao</em></h1>
+    <div class="tagline">Engineering secure, reliable cloud &amp; AI platforms.</div>
+    <p class="lead">I'm Sai, a Senior DevOps Engineer at Wipro with 4.5+ years of experience building, modernising and operating Azure-based platforms. My work spans AKS, Azure API Management (APIM), Azure AI Foundry agent and model deployments, Workload Identity, JWT-secured API gateways, CI/CD, DevSecOps and AI-assisted engineering.</p>
+    <div class="actions">
+      <a class="btn primary" href="Sai_Pogiri_DevOps_Resume.pdf" download>Download Resume <span class="btn-arrow">↓</span></a>
+      <a class="btn" href="#medicare">Explore Platform Work <span class="btn-arrow">↘</span></a>
+      <a class="btn" href="https://www.linkedin.com/in/pogiri-sai" target="_blank" rel="noreferrer">LinkedIn <span class="btn-arrow">↗</span></a>
+      <a class="btn" href="mailto:pogirisai3012@gmail.com?subject=Freelance%20or%20DevOps%20Enquiry">Freelance / Contact <span class="btn-arrow">→</span></a>
+    </div>
+    <p style="margin-top:18px;color:var(--muted);font-size:13px">Based in Visakhapatnam, India · Open to relevant roles and freelance engagements</p>
+  </div>
+  <aside class="hero-panel">
+    <div class="terminal">
+      <span class="green">sai@cloud-platform</span>:~$ whoami<br>Senior DevOps Engineer<br>
+      <span class="cyan">sai@cloud-platform</span>:~$ focus<br>Azure · AKS · APIM · AI Foundry · SRE<br>
+      <span class="cyan">sai@cloud-platform</span>:~$ build<br>Secure. Automate. Observe. Improve.<br>
+      <span class="cyan">sai@cloud-platform</span>:~$ status<br><span class="green">● Open to opportunities &amp; freelance</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>4.5+ yrs</b><small>Professional experience</small></div>
+      <div class="stat"><b>100+</b><small>Microservices platform</small></div>
+      <div class="stat"><b>AKS &amp; APIM</b><small>Cloud &amp; AI Gateway</small></div>
+      <div class="stat"><b>4</b><small>Engineers coordinated</small></div>
+    </div>
+  </aside>
+</header>
+
+<section id="about">
+  <div class="kicker">01 / Profile</div>
+  <h2 class="title">From infrastructure to production &amp; AI platform ownership.</h2>
+  <p class="intro">I work across the engineering lifecycle: provisioning cloud infrastructure, enabling application and AI teams, automating builds and releases, securing APIs and AI endpoints behind Azure API Management, operating Kubernetes workloads and supporting production reliability. Alongside platform operations, I actively build and automate code using GitHub Copilot and Google GenAI.</p>
+  <div class="grid">
+    <article class="card"><h3>DevOps &amp; AI-Assisted Coding</h3><p>CI/CD design, build and release automation, GitOps, operational troubleshooting and hands-on development accelerated with GitHub Copilot and Google GenAI.</p></article>
+    <article class="card"><h3>DevSecOps &amp; API Security</h3><p>Azure APIM gateway policies, JWT token validation, Entra ID Workload Identity, pipeline security scanning, vulnerability remediation and secrets management.</p></article>
+    <article class="card"><h3>Cloud, AI Foundry &amp; SRE</h3><p>Azure and AKS operations, deploying AI agents and models from Azure AI Foundry, observability, incident response, RCA and reliability engineering.</p></article>
+  </div>
+</section>
+
+<section id="expertise">
+  <div class="kicker">02 / Technical capabilities</div>
+  <h2 class="title">Technology I use to deliver and operate platforms</h2>
+  <div class="skills">
+    <div class="skill"><b>Azure Cloud &amp; API Management</b><span>Azure Kubernetes Service (AKS), Azure API Management (APIM), JWT validation policies, rate limiting &amp; routing, ACR, Key Vault, Key Vault CSI Driver, Application Gateway, Azure Monitor, Log Analytics, Application Insights, Traffic Manager, Azure Cache for Redis.</span></div>
+    <div class="skill"><b>AI Platform, Agents &amp; Coding</b><span>Azure AI Foundry (deploying AI agents &amp; models), Azure AI Search, Workload Identity federation, APIM AI Gateway exposure, FastAPI, GitHub Copilot and Google GenAI-assisted coding &amp; automation.</span></div>
+    <div class="skill"><b>Containers &amp; Platform</b><span>Docker, Kubernetes, Helm, Ingress, HPA, namespaces, services, deployments, pod troubleshooting, cluster operations and multi-environment delivery.</span></div>
+    <div class="skill"><b>CI/CD &amp; GitOps</b><span>Jenkins declarative and scripted pipelines, Azure DevOps, GitHub Actions, Argo CD, Maven, npm, MSBuild, ACR image workflows and release management.</span></div>
+    <div class="skill"><b>Infrastructure as Code</b><span>Terraform, ARM templates, reusable infrastructure definitions, environment provisioning and configuration automation.</span></div>
+    <div class="skill"><b>DevSecOps &amp; Identity</b><span>SonarQube, Fortify, Black Duck, OWASP Dependency Check, Keycloak, Red Hat Build of Keycloak 26, Entra ID / Workload Identity, OAuth2, OIDC, JWT token validation, SSO and RBAC.</span></div>
+    <div class="skill"><b>Observability &amp; SRE</b><span>Prometheus, Grafana, New Relic, Azure Monitor, Application Insights, Log Analytics, alerting, incident management, RCA, SLI/SLO concepts and reliability operations.</span></div>
+    <div class="skill"><b>Application, Middleware &amp; Scripting</b><span>Java 8 to Java 21 modernisation, Apache Tomcat 10, Node.js runtime upgrades, .NET, Python, React, Spring Boot, WebSphere, Apache Kafka, Bash, PowerShell and Groovy.</span></div>
+  </div>
+</section>
+
+<section id="medicare">
+  <div class="kicker">03 / Enterprise programme</div>
+  <h2 class="title">Medicare Advantage &amp; AI Platform — Infocrossing</h2>
+  <p class="intro">Wipro delivery engagement supporting an enterprise healthcare / Medicare Advantage platform alongside modern AI service enablement. The environment includes 100+ microservices and AI workloads deployed across multiple stages, from development through production. The overview below is intentionally high-level and excludes client-sensitive implementation details.</p>
+  <div class="card project">
+    <div class="projecthead">
+      <div><div class="label">Role-oriented logical architecture</div><h3>How the platform fits together</h3><p>My role spans the cloud foundation, API &amp; AI gateway security, application delivery and day-two operations.</p></div>
+      <span class="pill">Azure · AKS · APIM · AI Foundry</span>
+    </div>
+    <div class="architecture">
+      <h4>Simplified platform view</h4>
+      <div class="archrow">
+        <div class="archbox"><b>Consumers &amp; Apps</b>Web · Mobile · Internal Services</div>
+        <div class="archbox"><b>API &amp; AI Gateway</b>Azure APIM · JWT Validation · Policies</div>
+        <div class="archbox"><b>CI/CD &amp; Quality</b>Jenkins · GitHub Actions · Security Scans</div>
+        <div class="archbox"><b>GitOps &amp; Registry</b>ACR · Argo CD · Helm / K8s</div>
+      </div>
+      <div style="text-align:center;color:var(--cyan);padding:8px">↓ authenticated routing, workload identity &amp; automated promotion ↓</div>
+      <div class="archrow">
+        <div class="archbox"><b>Azure Platform</b>AKS Clusters · Workload Identity · Key Vault</div>
+        <div class="archbox"><b>AI &amp; Agent Layer</b>Azure AI Foundry Models &amp; Agents</div>
+        <div class="archbox"><b>Microservices</b>100+ Services · APIs · Batch Jobs</div>
+        <div class="archbox"><b>Shared &amp; Ops</b>RHBK · Kafka · Redis · Grafana · Monitor</div>
+      </div>
+      <p class="archnote">Logical view for portfolio discussion only. Exact network paths, trust boundaries and service-to-service connections vary by workload and are not represented as a client architecture diagram.</p>
+    </div>
+  </div>
+  <div class="grid" style="margin-top:14px">
+    <article class="card"><h3>Azure APIM &amp; AI Foundry</h3><ul><li>Deploy AI agents and models from Azure AI Foundry and expose them securely behind Azure API Management (APIM).</li><li>Configure passwordless authentication using Azure Workload Identity between workloads, APIM and AI services.</li><li>Enforce inbound API security on APIM using JWT token validation policies, claims verification and controlled routing.</li><li>Manage API products, policies, diagnostics and backend integrations across environments.</li></ul></article>
+    <article class="card"><h3>Cloud platform &amp; AKS</h3><ul><li>Support the Azure Kubernetes platform hosting 100+ microservices across development, QA, UAT, pre-production and production stages.</li><li>Work with Terraform, AKS, ACR, Kubernetes manifests, Helm, ingress, HPA and cluster-level troubleshooting.</li><li>Publish container images to ACR and support cluster deployment through Kubernetes delivery workflows.</li><li>Access and operate multiple AKS clusters through controlled jump-host workflows.</li></ul></article>
+    <article class="card"><h3>Application modernisation</h3><ul><li>Modernised Java application runtimes from Java 8 to Java 21 and supported application-server changes around Tomcat 10.</li><li>Updated Node.js application runtimes to the latest supported project baseline.</li><li>Supported WebSphere / legacy workload modernisation and containerisation of Windows-hosted scheduled jobs into AKS.</li><li>Build and maintain automation scripts and services using Python, Bash, PowerShell and AI coding assistants.</li></ul></article>
+    <article class="card"><h3>Secrets &amp; DevSecOps</h3><ul><li>Integrated Azure Key Vault with AKS using the Secrets Store CSI Driver and Workload Identity so workloads consume secrets without static credentials.</li><li>Reduced reliance on plain-text secret values in Kubernetes manifests and image layers.</li><li>Worked with SonarQube, Fortify and Black Duck security checks in CI/CD workflows.</li><li>Supported IAM controls with Keycloak / RHBK, Entra ID, OIDC, JWT, SSO and RBAC.</li></ul></article>
+    <article class="card"><h3>CI/CD &amp; GitOps delivery</h3><ul><li>Maintain Jenkins pipelines for Maven, npm, MSBuild and Python workloads.</li><li>Automate build, validation, scan, image publication and deployment stages.</li><li>Use Argo CD for GitOps synchronisation and controlled application rollouts.</li><li>Support environment-specific pipeline and release workflows.</li></ul></article>
+    <article class="card"><h3>Platform migrations &amp; SRE</h3><ul><li>Contributed to Keycloak 14 on Windows to Red Hat Build of Keycloak 26 on Kubernetes, Kafka ZooKeeper-to-KRaft, and Redis-to-Azure Cache for Redis migrations.</li><li>Use Prometheus, Grafana, New Relic, Application Insights and Log Analytics for platform and APIM visibility.</li><li>Investigate pod, node, networking, gateway, identity and deployment issues with structured RCA.</li><li>Coordinate sprint planning, vendor discussions and delivery across a four-engineer team.</li></ul></article>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="kicker">04 / Career timeline</div>
+  <h2 class="title">Wipro Limited</h2>
+  <p class="intro">Visakhapatnam, Andhra Pradesh, India · Enterprise Medicare / Infocrossing engagement</p>
+  <div class="timeline">
+    <div class="role">
+      <h3>Senior DevOps Engineer</h3>
+      <div class="meta">01 January 2026 – Present</div>
+      <p>Own and contribute to platform engineering, AKS operations, Azure API Management (APIM), Azure AI Foundry agent/model deployments, Workload Identity &amp; JWT security, automation, application modernisation, DevSecOps, observability and delivery coordination across engineering teams, vendors and management stakeholders.</p>
+    </div>
+    <div class="role">
+      <h3>Project Engineer – DevOps</h3>
+      <div class="meta">30 May 2022 – 31 December 2025</div>
+      <p>Joined Wipro on 30 May 2022. Built hands-on experience in Azure infrastructure, CI/CD, containerisation, Kubernetes operations, application deployments, monitoring, migration and production support.</p>
+    </div>
+  </div>
+</section>
+
+<section id="recognition">
+  <div class="kicker">05 / Education, certifications &amp; recognition</div>
+  <h2 class="title">Academic foundation, credentials &amp; milestones</h2>
+  <div class="split">
+    <div class="award edu">
+      <div class="award-tag">Education · Bachelor's Degree</div>
+      <b>B.Tech in Mechanical Engineering (CGPA: 7.4)</b>
+      <span>Aditya Institute of Technology and Management (AITAM) · Graduated 2022</span>
+    </div>
+    <div class="award ai">
+      <div class="award-tag">Generative AI · All 3 Levels Completed</div>
+      <b>Google GenAI Skill Badges — Levels 1, 2 &amp; 3</b>
+      <span>Completed all three levels of Google Cloud Generative AI &amp; DevOps learning paths, applied alongside GitHub Copilot for daily coding &amp; automation.</span>
+    </div>
+    <div class="award">
+      <div class="award-tag">Cloud Certification</div>
+      <b>Microsoft Certified: Azure Administrator Associate (AZ-104)</b>
+      <span>Azure administration, identity, networking, storage and platform operations.</span>
+    </div>
+    <div class="award">
+      <div class="award-tag">Cloud Certification</div>
+      <b>Microsoft Certified: Azure Fundamentals (AZ-900)</b>
+      <span>Foundational Azure cloud architecture, security and governance.</span>
+    </div>
+    <div class="award">
+      <div class="award-tag">Enterprise Recognition</div>
+      <b>Infocrossing Unit Award — 2026</b>
+      <span>Recognition for contributions to the project and platform engineering work.</span>
+    </div>
+    <div class="award">
+      <div class="award-tag">Enterprise Recognition</div>
+      <b>Infocrossing Unit Award — 2025</b>
+      <span>Recognition for project delivery and engineering contributions.</span>
+    </div>
+  </div>
+</section>
+
+<section id="vochr">
+  <div class="kicker">06 / Product &amp; ecosystem building</div>
+  <h2 class="title">Vochr — building a comprehensive consumer savings &amp; commerce ecosystem</h2>
+  <p class="intro">Outside my enterprise engineering role, I am actively building <strong>Vochr</strong>—a broad, multi-pillar consumer platform still in active development. Far more than a simple coupon or voucher directory, Vochr is engineered to unify smart offer discovery, automated digital wallet management, peer-to-peer value exchange and hyperlocal merchant commerce into one seamless ecosystem.</p>
+  <div class="grid">
+    <article class="card"><h3>Smart Digital Wallet &amp; Automation</h3><p>Centralised capture, AI-assisted extraction, intelligent categorisation and proactive expiry automation so users never lose value across fragmented apps and messages.</p></article>
+    <article class="card"><h3>Trusted Peer-to-Peer Exchange</h3><p>A structured marketplace ecosystem enabling users to safely transfer or monetise eligible unused credits, gift cards and passes with verified trust checks.</p></article>
+    <article class="card"><h3>Hyperlocal Discovery &amp; Merchant Network</h3><p>Location-aware and route-based discovery connecting everyday consumers with verified offline merchants, neighbourhood deals and real-time local savings.</p></article>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Vision &amp; engineering</h3>
+    <p>Currently in active development as an independent product venture—combining cloud-native architecture, AI-powered automation and map-driven local discovery to build a scalable, India-first consumer platform.</p>
+    <div class="tagrow">
+      <span class="tag">In Active Development</span>
+      <span class="tag">Full-Stack &amp; AI-Assisted Build</span>
+      <span class="tag">Consumer Ecosystem</span>
+      <span class="tag">Smart Wallet &amp; Exchange</span>
+      <span class="tag">Hyperlocal Commerce</span>
+      <span class="tag">India-First</span>
+    </div>
+    <p style="margin-top:15px"><a class="btn" href="https://vochr-coupon-corner.lovable.app" target="_blank" rel="noreferrer">Explore Vochr Preview <span class="btn-arrow">↗</span></a></p>
+  </div>
+</section>
+
+<section id="freelance">
+  <div class="kicker">07 / Independent engagements</div>
+  <h2 class="title">Available for selected freelance work</h2>
+  <p class="intro">I’m open to discussing freelance or consulting assignments around Azure DevOps, Azure API Management (APIM) &amp; JWT security, Azure AI Foundry deployments, CI/CD automation, AKS and Kubernetes, Terraform, GitOps, DevSecOps and cloud platform troubleshooting.</p>
+  <div class="tagrow">
+    <span class="tag">Azure / AKS</span>
+    <span class="tag">Azure APIM &amp; JWT</span>
+    <span class="tag">AI Foundry &amp; Workload Identity</span>
+    <span class="tag">Terraform &amp; GitOps</span>
+    <span class="tag">CI/CD &amp; DevSecOps</span>
+    <span class="tag">Observability</span>
+  </div>
+</section>
+</main>
+
+<footer id="contact" class="contact">
+  <div class="wrap">
+    <div class="kicker">08 / Contact</div>
+    <h2>Let's build something dependable.</h2>
+    <p>For DevOps, DevSecOps, Cloud &amp; AI Platform, SRE opportunities or freelance enquiries.</p>
+    <div class="contactlinks">
+      <a href="mailto:pogirisai3012@gmail.com">pogirisai3012@gmail.com</a>
+      <a href="tel:+919177498044">+91 91774 98044</a>
+      <a href="https://www.linkedin.com/in/pogiri-sai" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      <a href="https://github.com/SaiPogiri" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a href="https://vochr-coupon-corner.lovable.app" target="_blank" rel="noreferrer">Vochr ↗</a>
+    </div>
+    <a class="btn primary" href="Sai_Pogiri_DevOps_Resume.pdf" download>Download my resume <span class="btn-arrow">↓</span></a>
+    <div class="small">© <span id="year"></span> Pogiri Sai Venkata Narasimha Rao · Visakhapatnam, India</div>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
