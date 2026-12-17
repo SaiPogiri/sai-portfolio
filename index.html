@@ -51,10 +51,13 @@ section{padding:64px 0;border-top:1px solid #29415e88}
 .title{font-size:clamp(27px,4vw,39px);line-height:1.2;letter-spacing:-.03em;margin:8px 0 12px}
 .intro{color:var(--muted);max-width:850px;margin:0 0 27px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .card h3{margin:0 0 8px;font-size:17px}
 .card p,.card li{font-size:14px;color:var(--muted)}.card p{margin:0}.card ul{padding-left:19px;margin:12px 0 0}.card li{margin:5px 0}
 .tagrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
 .tag{font-size:11px;color:#d2e3f7;border:1px solid #3b5575;padding:3px 8px;border-radius:30px}
+.status-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);background:#0d2622;border:1px solid #2a6357;padding:4px 11px;border-radius:30px;margin-bottom:10px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:pulseNode 1.8s ease-in-out infinite}
 .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .skill{padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
 .skill b{display:block;margin-bottom:5px}.skill span{font-size:13px;color:var(--muted)}
@@ -100,7 +103,7 @@ section{padding:64px 0;border-top:1px solid #29415e88}
   .hero h1{font-size:34px}
   .tagline{font-size:20px}
   .lead{font-size:16px}
-  .grid,.skills,.split{grid-template-columns:1fr}
+  .grid,.grid-2,.skills,.split{grid-template-columns:1fr}
   .navlinks a,.navlinks button{padding:6px 7px;font-size:11px}
   .hero-panel,.card{padding:18px}
   .archrow{grid-template-columns:1fr 1fr}
@@ -143,7 +146,7 @@ section{padding:64px 0;border-top:1px solid #29415e88}
 <main id="home" class="wrap">
 <header class="hero">
   <div>
-    <div class="eyebrow">DevOps · DevSecOps · Cloud Platform · AI · SRE</div>
+    <div class="eyebrow">DevOps · DevSecOps · Cloud Platform · AI Gateway · SRE</div>
     <h1>Pogiri Sai Venkata<br><em>Narasimha Rao</em></h1>
     <div class="tagline">Engineering secure, reliable cloud &amp; AI platforms.</div>
     <p class="lead">I'm Sai, a Senior DevOps Engineer at Wipro with 4.5+ years of experience building, modernising and operating Azure-based platforms. My work spans AKS, Azure API Management (APIM), Azure AI Foundry agent and model deployments, Workload Identity, JWT-secured API gateways, CI/CD, DevSecOps and AI-assisted engineering.</p>
@@ -290,27 +293,51 @@ section{padding:64px 0;border-top:1px solid #29415e88}
 </section>
 
 <section id="vochr">
-  <div class="kicker">06 / Product &amp; ecosystem building</div>
-  <h2 class="title">Vochr — building a comprehensive consumer savings &amp; commerce ecosystem</h2>
-  <p class="intro">Outside my enterprise engineering role, I am actively building <strong>Vochr</strong>—a broad, multi-pillar consumer platform still in active development. Far more than a simple coupon or voucher directory, Vochr is engineered to unify smart offer discovery, automated digital wallet management, peer-to-peer value exchange and hyperlocal merchant commerce into one seamless ecosystem.</p>
-  <div class="grid">
-    <article class="card"><h3>Smart Digital Wallet &amp; Automation</h3><p>Centralised capture, AI-assisted extraction, intelligent categorisation and proactive expiry automation so users never lose value across fragmented apps and messages.</p></article>
-    <article class="card"><h3>Trusted Peer-to-Peer Exchange</h3><p>A structured marketplace ecosystem enabling users to safely transfer or monetise eligible unused credits, gift cards and passes with verified trust checks.</p></article>
-    <article class="card"><h3>Hyperlocal Discovery &amp; Merchant Network</h3><p>Location-aware and route-based discovery connecting everyday consumers with verified offline merchants, neighbourhood deals and real-time local savings.</p></article>
+  <div class="kicker">06 / Personal Full-Stack &amp; DevOps Project</div>
+  <div class="status-badge"><span class="status-dot"></span>Prototype · Active Development</div>
+  <h2 class="title">Vochr — India-First Savings &amp; Local Deals Ecosystem (Prototype)</h2>
+  <p class="intro">An India-first personal full-stack prototype and installable mobile web app (PWA)—designed specifically for local spending habits, INR pricing, IST expiry tracking, city/PIN-code discovery (starting with 36+ Visakhapatnam areas and expandable to 14 other major Indian cities), and Android-first accessibility. Lets users discover nearby merchant offers, track personal reward vouchers, and preview a non-cash barter workflow. Built and deployed end-to-end on zero-cost infrastructure to demonstrate real-world CI/CD, environment isolation, and security-first DevOps engineering.</p>
+
+  <div class="grid-2">
+    <article class="card">
+      <div class="label">CI/CD &amp; SSR Deployment</div>
+      <h3>Automated CI/CD &amp; SSR Deployment</h3>
+      <p>Configured a GitHub → Vercel deployment pipeline using TanStack Start, React 19, Tailwind CSS v4, and Nitro, dynamically switching build presets (vercel vs. node-server) via environment detection and handling Build Output API routing.</p>
+    </article>
+    <article class="card">
+      <div class="label">Database &amp; Security</div>
+      <h3>Database, Security &amp; Env Isolation</h3>
+      <p>Integrated Supabase (PostgreSQL with Row Level Security and additive SQL migrations) alongside an automatic in-memory fallback when env vars are absent, strictly separating public client keys from server-side secrets.</p>
+    </article>
+    <article class="card">
+      <div class="label">Geo &amp; Mobile Architecture</div>
+      <h3>Zero-Cost Geo &amp; App Architecture</h3>
+      <p>Built Vochr Nearby on free OpenStreetMap + Leaflet maps, on-demand GPS with manual city/PIN fallback, OSRM route-corridor discovery, and single-use QR counter redemption tokens—packaged as an installable Android PWA.</p>
+    </article>
+    <article class="card">
+      <div class="label">Governance &amp; Documentation</div>
+      <h3>Compliance-First Prototype Design</h3>
+      <p>Kept payment flows in isolated demo mode, added a non-cash barter preview with a 15-minute verification modal, created 4 India-specific legal policy pages (Terms, Privacy, Coupon Exchange Policy, Merchant Terms), and maintained full developer documentation in README.md.</p>
+    </article>
   </div>
+
   <div class="card" style="margin-top:14px">
-    <h3>Vision &amp; tech stack</h3>
-    <p>Currently in active development as an independent product venture—built using <strong>Bolt.new</strong> for rapid coding and implementing product ideas, <strong>Supabase</strong> for database and backend services, and <strong>Vercel</strong> for web hosting and deployment—combining cloud-native architecture, AI-powered automation and map-driven local discovery for a scalable, India-first consumer platform.</p>
-    <div class="tagrow">
-      <span class="tag">In Active Development</span>
-      <span class="tag">Bolt.new</span>
-      <span class="tag">Supabase (DB)</span>
-      <span class="tag">Vercel Hosting</span>
-      <span class="tag">Consumer Ecosystem</span>
-      <span class="tag">Hyperlocal Commerce</span>
-      <span class="tag">India-First</span>
+    <h3>Tech stack &amp; project links</h3>
+    <div class="tagrow" style="margin-top:10px">
+      <span class="tag">DevOps</span>
+      <span class="tag">GitHub → Vercel CI/CD</span>
+      <span class="tag">TanStack Start</span>
+      <span class="tag">React 19</span>
+      <span class="tag">TypeScript</span>
+      <span class="tag">Supabase (RLS)</span>
+      <span class="tag">Tailwind CSS</span>
+      <span class="tag">OpenStreetMap</span>
+      <span class="tag">PWA</span>
     </div>
-    <p style="margin-top:15px"><a class="btn" href="https://vochr-coupon-corner.vercel.app/" target="_blank" rel="noreferrer">Explore Vochr Live <span class="btn-arrow">↗</span></a></p>
+    <div class="actions" style="margin-top:18px">
+      <a class="btn primary" href="https://vochr-coupon-corner.vercel.app/" target="_blank" rel="noreferrer">Live Demo <span class="btn-arrow">↗</span></a>
+      <a class="btn" href="https://github.com/SaiPogiri/vochr-coupon-corner" target="_blank" rel="noreferrer">GitHub Repo <span class="btn-arrow">↗</span></a>
+    </div>
   </div>
 </section>
 
