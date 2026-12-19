@@ -384,7 +384,7 @@ section{padding:64px 0;border-top:1px solid #29415e88}
   <article id="spotin" class="card proto-card">
     <div class="proto-head">
       <div>
-        <div class="status-badge"><span class="status-dot"></span>Live Prototype · Web &amp; Android</div>
+        <div class="status-badge"><span class="status-dot"></span>Live Prototype · Web &amp; Android · AI-Era Build</div>
         <h3 style="font-size:clamp(20px,2.8vw,25px);margin:4px 0 2px;line-height:1.25">Spotin — Multi-Platform Local Discovery &amp; Entertainment Platform</h3>
         <div class="proto-tagline">Discover. Rate. Gather.</div>
       </div>
@@ -398,39 +398,57 @@ section{padding:64px 0;border-top:1px solid #29415e88}
       <div class="proto-box">
         <h4>The Problem</h4>
         <ul>
-          <li>Movies, series, anime, regional cinema (6 Indian languages), live sports &amp; local events are fragmented across noisy apps</li>
-          <li>Heavy trackers, broken links &amp; expensive cloud bills lock out small organizers and zero-budget builders</li>
+          <li>Movies, series, anime, regional cinema across 6 Indian languages, live sports, and neighborhood events are scattered across noisy, ad-heavy apps with broken links and costly cloud dependencies</li>
+          <li>Leaves users fatigued and small-town organizers with no simple, free way to gather</li>
         </ul>
       </div>
       <div class="proto-box sol">
         <h4>The Solution</h4>
         <ul>
-          <li>Privacy-first, ₹0 open-source platform across <strong>Web (React/TypeScript + Cloudflare Workers)</strong> &amp; <strong>Native Android (Kotlin + Jetpack Compose)</strong></li>
-          <li>Includes live regional search, India-first live cricket, private invite-gated events with QR passes &amp; <strong>Ask Spotin</strong> (Workers AI + local keyword fallback)</li>
+          <li>Built a privacy-first, ₹0 open-source platform across <strong>Web (React/TypeScript + Cloudflare Workers)</strong> and <strong>Native Android (Kotlin + Jetpack Compose)</strong></li>
+          <li>Leveraged <strong>AI-assisted development</strong> to move fast across the full stack while owning the architecture, CI/CD pipelines, security hardening, and product design</li>
         </ul>
       </div>
     </div>
 
     <div class="proto-highlights">
-      <h4>Full-Stack Coding, Architecture &amp; DevOps / DevSecOps Highlights</h4>
+      <h4>DevOps / DevSecOps / Platform Engineering (Core Focus)</h4>
       <ul>
-        <li><strong>Automated Multi-Target CI/CD (GitHub Actions):</strong> Separate pipelines for Web deployment (<code>deploy-web.yml</code> to Cloudflare Workers with Wrangler), Native Android APK builds &amp; GitHub Releases (<code>build-android.yml</code>), and automated feed ingestion (<code>sync-feeds.yml</code>).</li>
-        <li><strong>Two-Speed Data Pipeline &amp; Cost Control:</strong> Scheduled <code>cron: "0 */3 * * *"</code> ingestion with concurrency guards, SHA-256 deduplication, IST <code>$GITHUB_STEP_SUMMARY</code> observability, and automatic free-tier storage pruning—keeping runtime at ₹0 with zero hardcoded API keys.</li>
-        <li><strong>DevSecOps &amp; Edge Hardening:</strong> Strict URL/XSS sanitization, security headers (<code>CSP</code>, <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>), per-IP rate limiting + payload caps on <code>/api/chat</code>, owner-only DB row permissions, Guest Mode with zero GPS persistence, and private event address gating.</li>
-        <li><strong>Platform Architecture (Swappable &amp; Handover-Ready):</strong> Decoupled <code>DataProvider</code>, <code>AuthProvider</code>, <code>AiProvider</code>, and <code>AnalyticsProvider</code> adapters with centralized white-label config (<code>appConfig.ts</code> / <code>AppConfig.kt</code>) so managed enterprise backends can be swapped via environment variables with zero UI rewrites.</li>
-        <li><strong>Resilient Edge Routing &amp; Offline PWA:</strong> SPA Worker fallback (<code>/index.html</code> status 200), self-hosted India-boundary-corrected OpenStreetMap tiles (<code>.pmtiles</code> with byte-range SW bypass), and production-gated offline Service Worker caching.</li>
+        <li><strong>Multi-Target CI/CD (GitHub Actions):</strong> Automated Web deploys to Cloudflare Workers via Wrangler (<code>deploy-web.yml</code>), Native Android APK builds &amp; GitHub Releases (<code>build-android.yml</code>), and scheduled 3-hour data sync (<code>sync-feeds.yml</code>).</li>
+        <li><strong>Two-Speed Pipeline &amp; Cost Control:</strong> <code>cron: "0 */3 * * *"</code> ingestion with concurrency guards, SHA-256 deduplication, IST <code>$GITHUB_STEP_SUMMARY</code> observability, and automatic free-tier storage pruning—running at ₹0 with zero hardcoded secrets.</li>
+        <li><strong>DevSecOps &amp; Edge Hardening:</strong> Strict URL/XSS sanitization, hardened security headers (<code>CSP</code>, <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>), per-IP rate limiting + payload caps on <code>/api/chat</code>, owner-only DB row permissions, and private event address gating.</li>
+        <li><strong>Swappable, Handover-Ready Architecture:</strong> Decoupled <code>DataProvider</code>, <code>AuthProvider</code>, <code>AiProvider</code>, and <code>AnalyticsProvider</code> adapters with centralized white-label config (<code>appConfig.ts</code> / <code>AppConfig.kt</code>) so enterprise backends can be swapped via env vars with zero UI rewrites.</li>
+        <li><strong>Production-Ready Migration Blueprint (<code>HANDOVER.md</code>):</strong> Documented an end-to-end white-label &amp; ownership handover guide mapping every swap point, env var, server-only secret, and cutover step to move smoothly from the ₹0 prototype to managed, secure enterprise infrastructure (e.g., PostgreSQL/Supabase with RLS, OAuth/JWT Auth, WAF + Turnstile, paid AI gateways, signed release APKs) with zero UI rewrites.</li>
+      </ul>
+    </div>
+
+    <div class="proto-highlights" style="margin-top:12px">
+      <h4 style="color:var(--cyan)">AI &amp; GenAI Era Engineering</h4>
+      <ul>
+        <li><strong>Integrated Edge AI ("Ask Spotin"):</strong> Runs <strong>Cloudflare Workers AI</strong> (<code>@cf/meta/llama-3.1-8b-instruct</code>) via a native Worker binding (<code>env.AI</code>) with context grounding, rate limiting, and seamless fallback to a deterministic local matcher when quotas or networks fail.</li>
+        <li><strong>AI-Assisted Full-Stack Delivery:</strong> Accelerated architecture, cross-platform feature parity (Web + Kotlin Android), debugging, and iterative refactoring using AI coding workflows (Google AI Studio, GitHub Copilot, and GenAI badges/prompting).</li>
+      </ul>
+    </div>
+
+    <div class="proto-highlights" style="margin-top:12px">
+      <h4 style="color:var(--mint)">Product, Full-Stack &amp; User Features</h4>
+      <ul>
+        <li><strong>Cross-Platform Experience:</strong> High-contrast <strong>Dark Violet</strong> UI, offline-ready <strong>PWA</strong> (production-gated Service Worker), <strong>Guest Mode</strong> (zero-friction access), and native Android Material 3 app with <strong>pull-to-refresh</strong>.</li>
+        <li><strong>Regional Discovery &amp; Live Search:</strong> Keyless live search across English, Telugu, Tamil, Hindi, Malayalam, and Kannada (AniList, Jikan, TVmaze, iTunes IN/US, Wikipedia posters), India-first live cricket prioritization, and universal <strong>1–5 star ratings, reviews &amp; tags</strong>.</li>
+        <li><strong>Hyper-Local &amp; Privacy-First:</strong> Click-only <strong>OpenStreetMap Nominatim</strong> GPS reverse-geocoding (zero stored GPS history), India-boundary-corrected dark map tiles (<code>.pmtiles</code>), expanded Indian cities + free-text small-town event creation, <strong>Google Calendar</strong> export, and <strong>private invite-gated events with QR passes</strong>.</li>
       </ul>
     </div>
 
     <div class="tagrow" style="margin-top:16px">
-      <span class="tag">Cloudflare Workers</span>
-      <span class="tag">Workers AI</span>
-      <span class="tag">GitHub Actions CI/CD</span>
+      <span class="tag">DevOps</span>
       <span class="tag">DevSecOps</span>
-      <span class="tag">Platform Engineering</span>
+      <span class="tag">GitHub Actions CI/CD</span>
+      <span class="tag">Cloudflare Workers AI</span>
+      <span class="tag">AI-Assisted Build</span>
       <span class="tag">React / TypeScript</span>
       <span class="tag">Kotlin / Jetpack Compose</span>
       <span class="tag">OpenStreetMap</span>
+      <span class="tag">PWA</span>
       <span class="tag">Appwrite</span>
     </div>
   </article>
