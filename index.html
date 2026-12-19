@@ -54,10 +54,25 @@ section{padding:64px 0;border-top:1px solid #29415e88}
 .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .card h3{margin:0 0 8px;font-size:17px}
 .card p,.card li{font-size:14px;color:var(--muted)}.card p{margin:0}.card ul{padding-left:19px;margin:12px 0 0}.card li{margin:5px 0}
+.card code{font:12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--cyan);background:#0a1728;border:1px solid #29415e;border-radius:5px;padding:1px 6px}
 .tagrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
 .tag{font-size:11px;color:#d2e3f7;border:1px solid #3b5575;padding:3px 8px;border-radius:30px}
 .status-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);background:#0d2622;border:1px solid #2a6357;padding:4px 11px;border-radius:30px;margin-bottom:10px}
 .status-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:pulseNode 1.8s ease-in-out infinite}
+.spotin-card{margin-top:26px;border:1px solid #355478;background:linear-gradient(145deg,#132740,#0c1828);box-shadow:0 16px 40px -18px rgba(0,0,0,.6)}
+.spotin-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.spotin-tagline{color:var(--cyan);font-size:14px;font-weight:750;letter-spacing:.06em;margin-top:4px}
+.spotin-ps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.spotin-box{background:#091626;border:1px solid #29415e;border-radius:12px;padding:15px 17px}
+.spotin-box h4{margin:0 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.spotin-box p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.6}
+.spotin-box.sol h4{color:var(--mint)}
+.spotin-box.sol strong{color:var(--text)}
+.spotin-highlights{background:#091626;border:1px solid #29415e;border-radius:12px;padding:16px 18px}
+.spotin-highlights h4{margin:0 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
+.spotin-highlights ul{margin:0;padding-left:18px}
+.spotin-highlights li{font-size:13.5px;color:var(--muted);margin:7px 0;line-height:1.6}
+.spotin-highlights li strong{color:var(--text)}
 .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .skill{padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
 .skill b{display:block;margin-bottom:5px}.skill span{font-size:13px;color:var(--muted)}
@@ -93,6 +108,7 @@ section{padding:64px 0;border-top:1px solid #29415e88}
 @media(max-width:850px){
   .hero{grid-template-columns:1fr;gap:25px;padding-top:60px}
   .grid{grid-template-columns:repeat(2,1fr)}
+  .spotin-ps{grid-template-columns:1fr}
   .nav{align-items:flex-start;padding:12px 0;flex-direction:column}
   .navlinks{justify-content:flex-start}
   .archrow{grid-template-columns:repeat(2,1fr)}
@@ -103,7 +119,7 @@ section{padding:64px 0;border-top:1px solid #29415e88}
   .hero h1{font-size:34px}
   .tagline{font-size:20px}
   .lead{font-size:16px}
-  .grid,.grid-2,.skills,.split{grid-template-columns:1fr}
+  .grid,.grid-2,.skills,.split,.spotin-ps{grid-template-columns:1fr}
   .navlinks a,.navlinks button{padding:6px 7px;font-size:11px}
   .hero-panel,.card{padding:18px}
   .archrow{grid-template-columns:1fr 1fr}
@@ -168,7 +184,7 @@ section{padding:64px 0;border-top:1px solid #29415e88}
     <div class="stats">
       <div class="stat"><b>4.5+ yrs</b><small>Professional experience</small></div>
       <div class="stat"><b>100+</b><small>Microservices platform</small></div>
-      <div class="stat"><b>AKS &amp; APIM</b><small>Cloud &amp; AI</small></div>
+      <div class="stat"><b>AKS &amp; APIM</b><small>Cloud &amp; AI Gateway</small></div>
       <div class="stat"><b>4</b><small>Engineers coordinated</small></div>
     </div>
   </aside>
@@ -212,7 +228,7 @@ section{padding:64px 0;border-top:1px solid #29415e88}
     <div class="architecture">
       <h4>Simplified platform view</h4>
       <div class="archrow">
-        <div class="archbox"><b>Consumers &amp; Apps</b>Web · Internal Services</div>
+        <div class="archbox"><b>Consumers &amp; Apps</b>Web · Mobile · Internal Services</div>
         <div class="archbox"><b>API &amp; AI Gateway</b>Azure APIM · JWT Validation · Policies</div>
         <div class="archbox"><b>CI/CD &amp; Quality</b>Jenkins · GitHub Actions · Security Scans</div>
         <div class="archbox"><b>GitOps &amp; Registry</b>ACR · Argo CD · Helm / K8s</div>
@@ -235,6 +251,55 @@ section{padding:64px 0;border-top:1px solid #29415e88}
     <article class="card"><h3>CI/CD &amp; GitOps delivery</h3><ul><li>Maintain Jenkins pipelines for Maven, npm, MSBuild and Python workloads.</li><li>Automate build, validation, scan, image publication and deployment stages.</li><li>Use Argo CD for GitOps synchronisation and controlled application rollouts.</li><li>Support environment-specific pipeline and release workflows.</li></ul></article>
     <article class="card"><h3>Platform migrations &amp; SRE</h3><ul><li>Contributed to Keycloak 14 on Windows to Red Hat Build of Keycloak 26 on Kubernetes, Kafka ZooKeeper-to-KRaft, and Redis-to-Azure Cache for Redis migrations.</li><li>Use Prometheus, Grafana, New Relic, Application Insights and Log Analytics for platform and APIM visibility.</li><li>Investigate pod, node, networking, gateway, identity and deployment issues with structured RCA.</li><li>Coordinate sprint planning, vendor discussions and delivery across a four-engineer team.</li></ul></article>
   </div>
+
+  <!-- Featured Project Card: Spotin -->
+  <article id="spotin" class="card spotin-card">
+    <div class="spotin-head">
+      <div>
+        <div class="status-badge"><span class="status-dot"></span>Live Prototype · Web &amp; Android</div>
+        <h3 style="font-size:clamp(20px,2.8vw,25px);margin:4px 0 2px;line-height:1.25">Spotin — Multi-Platform Local Discovery &amp; Entertainment Platform</h3>
+        <div class="spotin-tagline">Discover. Rate. Gather.</div>
+      </div>
+      <div class="actions" style="margin-top:0">
+        <a class="btn primary" href="https://spotin.spotinmyapps.workers.dev/" target="_blank" rel="noreferrer">Live Demo <span class="btn-arrow">↗</span></a>
+        <a class="btn" href="https://github.com/SaiPogiri/spotin" target="_blank" rel="noreferrer">GitHub Repo <span class="btn-arrow">↗</span></a>
+      </div>
+    </div>
+
+    <div class="spotin-ps">
+      <div class="spotin-box">
+        <h4>The Problem</h4>
+        <p>Entertainment updates (movies, series, anime, regional cinema across 6 Indian languages), live sports, and neighborhood events are scattered across noisy apps with heavy trackers, broken links, and expensive cloud dependencies that lock out small organizers and zero-budget builders.</p>
+      </div>
+      <div class="spotin-box sol">
+        <h4>The Solution</h4>
+        <p>Built a privacy-first, ₹0 open-source platform across <strong>Web (React/TypeScript + Cloudflare Workers)</strong> and <strong>Native Android (Kotlin + Jetpack Compose)</strong>—featuring live regional search, India-first live cricket, private invite-gated events with QR passes, and <strong>Ask Spotin</strong>, an AI assistant powered by Cloudflare Workers AI with a local keyword fallback.</p>
+      </div>
+    </div>
+
+    <div class="spotin-highlights">
+      <h4>DevOps / DevSecOps / Platform Engineering Highlights</h4>
+      <ul>
+        <li><strong>Automated Multi-Target CI/CD (GitHub Actions):</strong> Separate pipelines for Web deployment (<code>deploy-web.yml</code> to Cloudflare Workers with Wrangler), Native Android APK builds &amp; GitHub Releases (<code>build-android.yml</code>), and automated feed ingestion (<code>sync-feeds.yml</code>).</li>
+        <li><strong>Two-Speed Data Pipeline &amp; Cost Control:</strong> Scheduled <code>cron: "0 */3 * * *"</code> ingestion with concurrency guards, SHA-256 deduplication, IST <code>$GITHUB_STEP_SUMMARY</code> observability, and automatic free-tier storage pruning—keeping runtime at ₹0 with zero hardcoded API keys.</li>
+        <li><strong>DevSecOps &amp; Edge Hardening:</strong> Strict URL/XSS sanitization, security response headers (<code>CSP</code>, <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>), per-IP rate limiting + payload caps on <code>/api/chat</code>, owner-only DB row permissions, Guest Mode with zero GPS persistence, and private event address gating.</li>
+        <li><strong>Platform Architecture (Swappable &amp; Handover-Ready):</strong> Decoupled <code>DataProvider</code>, <code>AuthProvider</code>, <code>AiProvider</code>, and <code>AnalyticsProvider</code> adapters with centralized white-label config (<code>appConfig.ts</code> / <code>AppConfig.kt</code>) so managed enterprise backends can be swapped via environment variables with zero UI rewrites.</li>
+        <li><strong>Resilient Edge Routing &amp; Offline PWA:</strong> Single-page-application Worker fallback (<code>/index.html</code> status 200), self-hosted India-boundary-corrected OpenStreetMap tiles (<code>.pmtiles</code> with byte-range SW bypass), and production-gated offline Service Worker caching.</li>
+      </ul>
+    </div>
+
+    <div class="tagrow" style="margin-top:16px">
+      <span class="tag">Cloudflare Workers</span>
+      <span class="tag">Workers AI</span>
+      <span class="tag">GitHub Actions CI/CD</span>
+      <span class="tag">DevSecOps</span>
+      <span class="tag">Platform Engineering</span>
+      <span class="tag">React / TypeScript</span>
+      <span class="tag">Kotlin / Jetpack Compose</span>
+      <span class="tag">OpenStreetMap</span>
+      <span class="tag">Appwrite</span>
+    </div>
+  </article>
 </section>
 
 <section id="experience">
