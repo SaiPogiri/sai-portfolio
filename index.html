@@ -457,53 +457,50 @@ section{padding:64px 0;border-top:1px solid #29415e88}
   <article id="vochr" class="card proto-card">
     <div class="proto-head">
       <div>
-        <div class="status-badge"><span class="status-dot"></span>Live Prototype · Web &amp; PWA</div>
-        <h3 style="font-size:clamp(20px,2.8vw,25px);margin:4px 0 2px;line-height:1.25">Vochr — India-First Savings &amp; Local Deals Ecosystem</h3>
-        <div class="proto-tagline">Save. Discover. Exchange.</div>
+        <div class="status-badge"><span class="status-dot"></span>Live Prototype · Private Repo</div>
+        <h3 style="font-size:clamp(20px,2.8vw,25px);margin:4px 0 2px;line-height:1.25">Vochr — India-First Local Savings &amp; Smart Wallet Prototype</h3>
+        <div class="proto-tagline">Vizag-led savings web app &amp; Android TWA.</div>
       </div>
       <div class="actions" style="margin-top:0">
         <a class="btn primary" href="https://vochr-coupon-corner.vercel.app/" target="_blank" rel="noreferrer">Live Demo <span class="btn-arrow">↗</span></a>
-        <a class="btn" href="https://github.com/SaiPogiri/vochr-coupon-corner" target="_blank" rel="noreferrer">GitHub Repo <span class="btn-arrow">↗</span></a>
+        <a class="btn" href="mailto:pogirisai3012@gmail.com?subject=Request%20Access%20%E2%80%94%20Vochr%20Private%20Repo">Private Repo · Code on Request <span class="btn-arrow">→</span></a>
       </div>
     </div>
 
     <div class="proto-ps">
       <div class="proto-box">
-        <h4>The Problem</h4>
+        <h4>Overview</h4>
         <ul>
-          <li>Everyday discounts, reward vouchers &amp; local merchant deals are scattered across apps and chats, causing missed savings</li>
-          <li>Existing platforms lack INR pricing, IST expiry tracking &amp; privacy-friendly offline discovery</li>
+          <li>India-first, Vizag-led savings web app &amp; Android TWA featuring hyper-local walk-in deals across <strong>36+ Visakhapatnam areas &amp; 15 cities</strong></li>
+          <li>Built for everyday savings with community <strong>Worked / Dead voting</strong> and a non-cash <strong>Vochr Coins</strong> barter preview with screenshot-proof disputes</li>
         </ul>
       </div>
       <div class="proto-box sol">
-        <h4>The Solution</h4>
+        <h4>Core Product Experience</h4>
         <ul>
-          <li>India-first full-stack prototype &amp; installable mobile PWA built with <strong>INR/IST tracking &amp; city/PIN-code discovery</strong></li>
-          <li>Starts with 36+ Visakhapatnam areas (expandable to 14 major Indian cities) with nearby offers, voucher wallet &amp; non-cash barter preview</li>
+          <li><strong>Smart Reward Wallet:</strong> Quick Paste capture &amp; <strong>48h IST expiry alerts</strong> so vouchers don't expire unnoticed</li>
+          <li><strong>Vochr Buddy:</strong> Grounded savings assistant backed by server-side RAG and deterministic fallback</li>
         </ul>
       </div>
     </div>
 
     <div class="proto-highlights">
-      <h4>Full-Stack Coding, Architecture &amp; DevOps / DevSecOps Highlights</h4>
+      <h4>Engineering &amp; DevOps Highlights</h4>
       <ul>
-        <li><strong>Automated CI/CD &amp; SSR Deployment:</strong> GitHub → Vercel deployment pipeline using TanStack Start, React 19, Tailwind CSS v4, and Nitro, dynamically switching build presets (<code>vercel</code> vs. <code>node-server</code>) via environment detection and handling Build Output API routing.</li>
-        <li><strong>Database, Security &amp; Env Isolation:</strong> Integrated Supabase (PostgreSQL with Row Level Security and additive SQL migrations) with an automatic in-memory fallback when env vars are absent, strictly separating public client keys from server-side secrets.</li>
-        <li><strong>Zero-Cost Geo &amp; App Architecture:</strong> Built Vochr Nearby on free OpenStreetMap + Leaflet maps, on-demand GPS with manual city/PIN fallback, OSRM route-corridor discovery, and single-use QR counter redemption tokens—packaged as an installable Android PWA.</li>
-        <li><strong>Compliance-First Prototype Design:</strong> Isolated demo payment mode, non-cash barter preview with a 15-minute verification modal, 4 India-specific legal policy pages (Terms, Privacy, Coupon Exchange Policy, Merchant Terms), and full developer docs in <code>README.md</code>.</li>
+        <li><strong>Stack:</strong> TanStack Start, React 19, strict TypeScript, Tailwind CSS v4, Supabase PostgreSQL (21 tables across 5 sequential SQL migrations with RLS &amp; secret-code isolation).</li>
+        <li><strong>Zero-Cost Infrastructure &amp; CI/CD:</strong> Vercel SSR + daily <code>/api/keepalive</code> Cron job, OpenStreetMap + Leaflet + OSRM routing, and automated Bubblewrap TWA Android APK workflow (<code>.github/workflows/android-apk.yml</code>) serving <code>/vochr.apk</code> directly on-domain.</li>
+        <li><strong>Security &amp; AI Architecture:</strong> Grounded server-side RAG assistant (<code>src/lib/ai-copilot.server.ts</code>) supporting optional free-tier Groq / Cloudflare Workers AI / OpenRouter LLMs with zero-key deterministic fallback and 3-minute response caching.</li>
       </ul>
     </div>
 
     <div class="tagrow" style="margin-top:16px">
-      <span class="tag">DevOps</span>
-      <span class="tag">GitHub → Vercel CI/CD</span>
       <span class="tag">TanStack Start</span>
       <span class="tag">React 19</span>
       <span class="tag">TypeScript</span>
-      <span class="tag">Supabase (RLS)</span>
-      <span class="tag">Tailwind CSS</span>
-      <span class="tag">OpenStreetMap</span>
-      <span class="tag">PWA</span>
+      <span class="tag">Supabase (PostgreSQL + RLS)</span>
+      <span class="tag">Vercel Cron</span>
+      <span class="tag">OpenStreetMap / OSRM</span>
+      <span class="tag">Bubblewrap Android APK</span>
     </div>
   </article>
 </section>
