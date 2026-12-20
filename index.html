@@ -549,10 +549,10 @@ html[data-theme="light"] .resume-page-img{box-shadow:0 12px 28px -12px rgba(12,2
     <div class="proto-compact">
       <h4>Recruiter Snapshot · Key Engineering Highlights</h4>
       <ul>
-        <li><strong>6 Automated CI/CD &amp; DevSecOps Workflows:</strong> GitHub Actions pipelines automate Cloudflare Workers deploys, Android APK releases, 2h IST ingestion, Appwrite IaC schema pushes, least-privilege RLS permissions, and ephemeral-credential E2E smoke tests.</li>
-        <li><strong>Automated Two-Speed Pipeline &amp; Self-Pruning DB:</strong> Off-peak cron ingestion (<code>:17</code>) feeds rolling free-tier retention caps (<code>cleanup-db.mjs</code>) with Markdown health summaries emitted to <code>$GITHUB_STEP_SUMMARY</code>.</li>
-        <li><strong>Edge AI Chatbot &amp; Smart Search:</strong> Swappable adapter routes <code>POST /api/chat</code> through Cloudflare Workers AI (<code>@cf/meta/llama-3.1-8b-instruct</code>) with catalog grounding, per-IP rate limiting, deterministic fallback, and transliterated <code>Ctrl+K</code> multi-language search.</li>
-        <li><strong>Zero-Secret Edge Hardening:</strong> Strict CSP and security headers on every Worker response, public-only browser keys, <code>https://</code> allowlists, and environment-driven provider adapters (prototype stage, under active testing).</li>
+        <li><strong>6 Hardened CI/CD &amp; DevSecOps Workflows:</strong> Round-the-clock 2h UTC cron (<code>17 */2 * * *</code>), concurrency guards, timeouts, least-privilege permissions, fixed Android/Web path triggers, IaC schema pushes with env fallback, and IST synced/pruned/error Markdown summaries in <code>$GITHUB_STEP_SUMMARY</code>.</li>
+        <li><strong>Resilient Feed Sync &amp; DB Hygiene:</strong> <code>Promise.allSettled</code> ingestion with IST date helpers, live iTunes India Top Movies RSS (+ US fallback), news-filtered spotlight, exit non-zero on total sync failure, and automated pruning (<code>cleanup-db.mjs</code>, <code>maxEvents: 165</code>).</li>
+        <li><strong>Cross-Platform AI, Auth &amp; Live Sync:</strong> Native Android Appwrite Auth (<code>X-Appwrite-Session</code>, <code>allowBackup="false"</code>) with live Web ↔ Android sync for public events, join requests &amp; chat; live <code>/api/chat</code> Workers AI SpotinBot on both Web and Android (<code>@cf/meta/llama-3.1-8b-instruct</code>) with instant offline fallback.</li>
+        <li><strong>Mobile Resilience &amp; Edge Hardening:</strong> SWR startup caching (<code>SharedPreferences</code>), OkHttp 10s/15s timeouts with retry &amp; inline recovery banners, unified Android top bar, strict CSP/security headers, public-only browser keys, and transliterated <code>Ctrl+K</code> search (prototype stage, under active testing).</li>
       </ul>
     </div>
 
@@ -575,77 +575,81 @@ html[data-theme="light"] .resume-page-img{box-shadow:0 12px 28px -12px rgba(12,2
     <div id="spotin-arch-drawer" class="arch-drawer" role="region" aria-labelledby="spotin-drawer-btn">
       <div class="proto-ps">
         <div class="proto-box sol">
-          <h4>Cross-Platform Discovery &amp; Sync</h4>
+          <h4>Cross-Platform Sync &amp; Native Android Auth</h4>
           <ul>
-            <li>Feature-aligned Web PWA (<strong>React 19, TypeScript, Vite, Tailwind CSS v4</strong>) and Native Android app (<strong>Kotlin, Jetpack Compose, Material 3, Coil, OkHttp</strong>) sharing an <strong>Appwrite TablesDB</strong> backend (<code>spotin_db</code>) with Row-Level Security (RLS), Guest Mode, and offline/curated-preview fallbacks.</li>
+            <li>Feature-aligned Web PWA (<strong>React 19, TypeScript, Vite, Tailwind CSS v4</strong>) and Native Android app (<strong>Kotlin, Jetpack Compose, Material 3, Coil, OkHttp</strong>) sharing <strong>Appwrite TablesDB</strong> (<code>spotin_db</code>) with Row-Level Security (RLS) and Guest Mode.</li>
+            <li><code>AppwriteRestAuthProvider</code> handles native Sign In, Create Account, Sign Out, and private <code>X-Appwrite-Session</code> restore (<code>allowBackup="false"</code>, zero hardcoded secrets), syncing <code>local_events</code>, <code>event_members</code>, and <code>event_messages</code> live across Web ↔ Android with inline error feedback (<code>eventSocialError</code>) and no silent local-only fallback for signed-in publishes.</li>
           </ul>
         </div>
         <div class="proto-box">
-          <h4>Automated Two-Speed Data Pipeline</h4>
+          <h4>Resilient 2h UTC Feed Sync &amp; IST Dates</h4>
           <ul>
-            <li>Scheduled GitHub Actions ingestion every 2 hours during India daytime (<code>cron: "17 1,3,5,7,9,11,13,15,17 * * *"</code>, IST off-peak <code>:17</code>) pulling TVmaze, AniList GraphQL, Jikan, Kitsu, regional RSS feeds, and rolling 10-day Schema.org JSON-LD local events, paired with client-side refresh cooldowns and keyless live sports scoreboards.</li>
+            <li><code>scripts/sync-feeds.mjs</code> runs round-the-clock every 2 hours (<code>cron: "17 */2 * * *"</code>) using <code>Promise.allSettled</code> across TVmaze, AniList GraphQL, Jikan, Kitsu, regional RSS, Schema.org JSON-LD events, and live <strong>iTunes India Top Movies RSS JSON</strong> (+ US fallback with INR pricing &amp; official links).</li>
+            <li>IST (<code>Asia/Kolkata</code>) helpers preserve real premiere dates, filter news articles out of <code>entertainment_items</code> and hero spotlights, and exit non-zero (<code>1</code>) when 0 rows sync with errors.</li>
           </ul>
         </div>
       </div>
 
       <div class="proto-ps">
         <div class="proto-box">
-          <h4>Self-Pruning Free-Tier DB Hygiene</h4>
+          <h4>Self-Pruning DB Hygiene &amp; Mobile Resilience</h4>
           <ul>
-            <li>Automated pagination-based cleanup (<code>scripts/cleanup-db.mjs</code>) enforcing retention caps (<code>local_events</code>: 180 rows + cascade delete of expired events/chats; <code>entertainment_items</code>: 220; <code>news_feed</code>: 120 / 14 days) with Markdown summaries emitted to <code>$GITHUB_STEP_SUMMARY</code>.</li>
+            <li>Automated pagination-based cleanup (<code>scripts/cleanup-db.mjs</code>) runs alongside every sync with retention caps (<code>maxEvents: 165</code> + cascade deletes; <code>entertainment_items: 220</code>; <code>news_feed: 120 / 14 days</code>) and IST run summaries emitted to <code>$GITHUB_STEP_SUMMARY</code>.</li>
+            <li>Android adds <code>SharedPreferences</code> stale-while-revalidate (SWR) startup caching, OkHttp 10s/15s timeouts with 1 automatic retry for transient <code>502/503/504</code>/network drops, and inline retry banners.</li>
           </ul>
         </div>
         <div class="proto-box sol">
-          <h4>Edge AI Assistant (Workers AI)</h4>
+          <h4>Live Edge AI (SpotinBot on Web &amp; Android)</h4>
           <ul>
-            <li>Swappable adapter architecture (<code>local-only</code>, <code>workers-ai</code>, <code>openai-compatible</code>) routing <code>POST /api/chat</code> through <strong>Cloudflare Workers AI</strong> (<code>@cf/meta/llama-3.1-8b-instruct</code>) with catalog grounding, 8 KB payload caps, per-IP rate limiting, and instant fallback to a deterministic local matcher.</li>
+            <li>Swappable adapter architecture (<code>local-only</code>, <code>workers-ai</code>, <code>openai-compatible</code>) routes Web and Android (<code>RemoteSpotinAssistantAdapter</code>) through <code>POST /api/chat</code> on <strong>Cloudflare Workers AI</strong> (<code>@cf/meta/llama-3.1-8b-instruct</code>).</li>
+            <li>Includes catalog grounding, tappable recommendation cards, 8 KB payload caps, per-IP rate limiting, and instant fallback to <code>LocalSpotinAssistantAdapter</code> when offline, rate-limited, or timed out.</li>
           </ul>
         </div>
       </div>
 
       <div class="proto-highlights">
-        <h4>6 Automated GitHub Actions CI/CD &amp; DevSecOps Workflows</h4>
+        <h4>6 Hardened GitHub Actions CI/CD &amp; DevSecOps Workflows</h4>
         <div class="wf-grid">
           <div class="wf-item">
             <code>deploy-web.yml</code>
-            <p>Typecheck, Vite build, and Wrangler deploy to Cloudflare Workers (<code>run_worker_first: ["/api/*"]</code>, SPA reload-safe routing).</p>
+            <p>Typecheck, Vite build, and Wrangler deploy to Cloudflare Workers with concurrency guard, timeout, and workflow-file path trigger (<code>run_worker_first: ["/api/*"]</code>).</p>
           </div>
           <div class="wf-item">
             <code>build-android.yml</code>
-            <p>Automated Android APK build &amp; GitHub Releases publishing.</p>
+            <p>Fixed trigger conflict (removed <code>tags:</code> inside <code>push:</code> alongside <code>paths:</code>) so pushes to <code>android/**</code> reliably build APKs &amp; publish GitHub Releases.</p>
           </div>
           <div class="wf-item">
             <code>sync-feeds.yml</code>
-            <p>Serialized 2h IST ingestion + pruning (<code>timeout-minutes: 10</code>).</p>
+            <p>Round-the-clock 2h UTC schedule (<code>17 */2 * * *</code>), <code>concurrency: cancel-in-progress: false</code>, <code>timeout-minutes: 10</code>, cleanup pass, and IST synced/pruned/error summary.</p>
           </div>
           <div class="wf-item">
             <code>appwrite-sync.yml</code>
-            <p>IaC schema push (<code>appwrite.config.json</code>).</p>
+            <p>IaC schema push (<code>appwrite.config.json</code>) with <code>VITE_APPWRITE_* || APPWRITE_*</code> env fallback, least-privilege permissions, and concurrency protection.</p>
           </div>
           <div class="wf-item">
             <code>set-permissions.yml</code>
-            <p>Least-privilege table permission enforcement (<code>read(any)</code>, <code>create(users)</code>, <code>rowSecurity: true</code>).</p>
+            <p>Least-privilege table permission enforcement (<code>read(any)</code>, <code>create(users)</code>, <code>rowSecurity: true</code>) triggered on <code>scripts/set-permissions.mjs</code> changes or manual runs.</p>
           </div>
           <div class="wf-item">
             <code>qa-smoke-test.yml</code>
-            <p>Manual E2E Appwrite smoke test using masked ephemeral credentials with <code>$GITHUB_STEP_SUMMARY</code> PASS/FAIL reporting.</p>
+            <p>Least-privilege manual E2E Appwrite smoke test using masked ephemeral credentials with <code>$GITHUB_STEP_SUMMARY</code> PASS/FAIL reporting.</p>
           </div>
         </div>
       </div>
 
       <div class="proto-highlights" style="margin-top:12px">
-        <h4 style="color:var(--cyan)">Zero-Secret Client &amp; Edge Hardening</h4>
+        <h4 style="color:var(--cyan)">Zero-Secret Client, Edge Hardening &amp; Code Quality</h4>
         <ul>
-          <li>Only public <code>VITE_APPWRITE_*</code> identifiers reach the browser; every Worker response injects <code>Content-Security-Policy</code>, <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy</code>, and <code>Permissions-Policy</code>.</li>
-          <li>All external links and images pass strict <code>https://</code> allowlists and tracking-param strippers.</li>
+          <li>Only public <code>VITE_APPWRITE_*</code> identifiers reach the browser; every Worker response injects <code>Content-Security-Policy</code>, <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy</code>, and <code>Permissions-Policy</code>, with strict <code>https://</code> allowlists and tracking-param strippers.</li>
+          <li>Removed unused <code>CommunitiesPage.tsx</code> shim, fixed React duplicate <code>"Online"</code> key warnings via case-insensitive chip deduplication &amp; composite keys, and aligned <code>README.md</code>, <code>ARCHITECTURE.md</code>, <code>HANDOVER.md</code>, <code>QA_CHECKLIST.md</code>, and <code>android/README.md</code>.</li>
         </ul>
       </div>
 
       <div class="proto-highlights" style="margin-top:12px">
-        <h4 style="color:var(--mint)">India-First Community Features &amp; Multi-Language Search</h4>
+        <h4 style="color:var(--mint)">India-First Community Features, Search &amp; Cross-Platform UX</h4>
         <ul>
-          <li>Immediate public publishing + private invite-only deep links (<code>/?invite=&lt;code&gt;</code>), Direct vs. Approval join modes with host approval queues, lightweight text-only per-event group chat, and deterministic SVG QR event passes.</li>
-          <li>Privacy-first opt-in geolocation with same-origin India-boundary-corrected Leaflet tiles (<code>/india_boundary_corrections.pmtiles</code>), and <code>Ctrl+K</code> transliterated search (<code>en</code>, <code>te</code>, <code>ta</code>, <code>hi</code>, <code>ml</code>, <code>kn</code>).</li>
+          <li>Immediate public publishing + private invite-only deep links (<code>/?invite=&lt;code&gt;</code>), Direct vs. Approval join modes with auto-loaded Pending Join Requests, live per-event group chat, and deterministic SVG QR event passes.</li>
+          <li>Unified single persistent Android top bar (Calendar, Refresh spinner, menu), upgraded spotlight carousel (tappable dots + <code>‹</code>/<code>›</code> arrows, timer reset, mobile Share clearance, no <code>1 / 10</code> counter), same-origin India-boundary-corrected Leaflet tiles, and <code>Ctrl+K</code> transliterated search (<code>en</code>, <code>te</code>, <code>ta</code>, <code>hi</code>, <code>ml</code>, <code>kn</code>).</li>
         </ul>
       </div>
 
