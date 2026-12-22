@@ -682,26 +682,26 @@ html[data-theme="light"] .evidence-slot strong{color:#9d411c}
     <div class="proto-compact">
       <h4>Recruiter Snapshot · Key Engineering Highlights</h4>
       <ul>
-        <li><strong>6 Hardened CI/CD &amp; DevSecOps Workflows:</strong> Round-the-clock 2h UTC cron (<code>17 */2 * * *</code>), concurrency guards, least-privilege permissions, Android APK + SHA-256 releases (keystore wiped via <code>if: always()</code>), IaC schema pushes, and ephemeral-CSPRNG E2E smoke tests in <code>$GITHUB_STEP_SUMMARY</code>.</li>
-        <li><strong>Resilient Feed Sync &amp; DB Hygiene:</strong> <code>fetchWithRetry</code> (12s timeout, 2 retries, 429 <code>Retry-After</code> backoff) feeds automated pruning (<code>cleanup-db.mjs</code>: <code>local_events: 180</code>, <code>entertainment_items: 220</code>, <code>news_feed: 120 ≤14d</code>, cascade deletes).</li>
-        <li><strong>Edge AI, Aggregator &amp; Cross-Platform Sync:</strong> Production <code>web/src/worker.ts</code> routes <code>POST /api/chat</code> (Workers AI <code>@cf/meta/llama-3.1-8b-instruct</code>, 8KB/260-char caps) and <code>GET /api/events</code> (15m cache), paired with native Kotlin/Compose Android (<code>com.spotin.app</code>, no WebView) and live Appwrite sync.</li>
-        <li><strong>Security &amp; Offline Resilience:</strong> Strict CSP &amp; security headers, per-IP rate limit (20 req/min), Service Worker v3 private-path bypass, 3-tier Appwrite <code>rowSecurity</code> matrix, 9s Android AI timeout + instant <code>LocalSpotinAssistantAdapter</code> fallback (prototype stage, under active testing).</li>
+        <li><strong>7 GitHub Actions Workflows (Dependabot Disabled):</strong> Pinned runtimes (<code>checkout@v7</code>, <code>setup-node@v7</code>, <code>setup-java@v6</code>, <code>setup-gradle@v6</code>); PR/main <code>ci.yml</code> gate (<code>node:test</code>, syntax checks, <code>tsc</code>, build, JSON &amp; <code>_redirects</code> check), 2h UTC <code>sync-feeds.yml</code> cron (<code>17 */2 * * *</code>) with Feed Health summary &amp; optional <code>ALERT_WEBHOOK_URL</code>, single-Worker deploy, R8 Android APK + SHA-256 release (temp keystore wiped via <code>if: always()</code>), Appwrite sync/permissions, and CSPRNG smoke test.</li>
+        <li><strong>Single Cloudflare Worker Edge &amp; AI:</strong> Unified <code>web/src/worker.ts</code> serves static <code>ASSETS</code> + <code>/api/*</code> (legacy <code>workers/chat/</code> removed), security headers on every response, <code>POST /api/chat</code> (Workers AI <code>@cf/meta/llama-3.1-8b-instruct</code>, 8KB/260-char/12-item caps, 20 req/min limiter), and <code>GET /api/events</code> (15m cached aggregator).</li>
+        <li><strong>Hardened Native Android &amp; PWA:</strong> Kotlin <code>2.0.21</code> / Jetpack Compose (<code>BOM 2024.12.01</code>, AGP <code>8.7.3</code>) release builds enable R8 shrinking, zero-dependency Android Keystore AES-256-GCM session token encryption with legacy migration, and HTTPS App Links (<code>autoVerify="true"</code>); Web PWA ships Leaflet + India boundary PMTiles, RFC 5545 <code>.ics</code> export (<code>web/src/lib/ics.ts</code>), SW v3 private-route bypass, and <code>assetlinks.json</code>.</li>
+        <li><strong>Verified Tests &amp; Honest Gaps:</strong> Zero-dependency <code>scripts/tests/spotin-core.test.mjs</code> runs <strong>12 passing tests across 5 suites</strong> (URL/UTM sanitization, event filtering, 10-day window, title/language logic, <code>RETENTION_LIMITS</code> single-source alignment). Distributed KV/WAF rate limiting, Android JVM/UI tests, and final <code>assetlinks.json</code> SHA-256 remain planned.</li>
       </ul>
     </div>
 
     <div class="tagrow" style="margin-top:14px">
       <span class="tag">React 19</span>
-      <span class="tag">TypeScript</span>
-      <span class="tag">Vite</span>
+      <span class="tag">TypeScript 5.9.3</span>
+      <span class="tag">Vite 8</span>
       <span class="tag">Tailwind CSS v4</span>
-      <span class="tag">Kotlin</span>
+      <span class="tag">Kotlin 2.0.21</span>
       <span class="tag">Jetpack Compose</span>
+      <span class="tag">R8 &amp; Keystore</span>
       <span class="tag">Cloudflare Workers AI</span>
       <span class="tag">Appwrite TablesDB</span>
-      <span class="tag">GitHub Actions</span>
-      <span class="tag">Node.js 22</span>
+      <span class="tag">GitHub Actions (7)</span>
+      <span class="tag">node:test</span>
       <span class="tag">Leaflet</span>
-      <span class="tag">DevSecOps</span>
     </div>
 
     <!-- Expandable Under the Hood — Engineering & Architecture -->
@@ -709,9 +709,9 @@ html[data-theme="light"] .evidence-slot strong{color:#9d411c}
       <div class="uth-header">
         <div>
           <h4>Under the Hood — Engineering &amp; Architecture</h4>
-          <p>Spotin · Source: <code>PORTFOLIO_EVIDENCE.md</code> in <a href="https://github.com/SaiPogiri/spotin" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline">SaiPogiri/spotin</a> · Prototype under active testing</p>
+          <p>Spotin · Verified implementation evidence from <a href="https://github.com/SaiPogiri/spotin" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline">SaiPogiri/spotin</a> · No fabricated badges or SLAs</p>
         </div>
-        <span class="uth-badge">Implementation Evidence</span>
+        <span class="uth-badge evidence">Implementation Evidence</span>
       </div>
 
       <div class="uth-list">
@@ -719,23 +719,23 @@ html[data-theme="light"] .evidence-slot strong{color:#9d411c}
         <details class="uth-acc" open>
           <summary>
             <span class="uth-sum-left"><span class="uth-num">1</span>System Architecture</span>
-            <span class="uth-sum-meta">Interactive SVG · Verified from PORTFOLIO_EVIDENCE.md</span>
+            <span class="uth-sum-meta">Interactive SVG · 7 Workflows · Single Worker</span>
             <span class="uth-chev">▾</span>
           </summary>
           <div class="uth-body">
             <div class="arch-toolbar" data-diagram-target="spotin-arch-svg">
               <div class="layer-chips" role="group" aria-label="Filter Spotin architecture layers">
                 <button type="button" class="layer-chip active" data-layer="all">All Layers</button>
-                <button type="button" class="layer-chip" data-layer="client">Clients</button>
-                <button type="button" class="layer-chip" data-layer="edge">Edge &amp; API</button>
+                <button type="button" class="layer-chip" data-layer="client">Clients &amp; Security</button>
+                <button type="button" class="layer-chip" data-layer="edge">Single Worker Edge</button>
                 <button type="button" class="layer-chip" data-layer="data">Appwrite &amp; Feeds</button>
-                <button type="button" class="layer-chip" data-layer="cicd">CI/CD &amp; Cron</button>
+                <button type="button" class="layer-chip" data-layer="cicd">CI/CD (7 Workflows)</button>
               </div>
               <button type="button" class="zoom-btn" data-zoom-svg="spotin-arch-svg" data-zoom-title="Spotin — System Architecture (Verified)">Expand Diagram ⤢</button>
             </div>
             <div class="mobile-scroll-hint" aria-hidden="true">Swipe horizontally to inspect full diagram, or tap Expand ⤢</div>
             <div class="arch-svg-frame">
-              <svg id="spotin-arch-svg" class="arch-svg" viewBox="0 0 940 415" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spotin verified system architecture diagram">
+              <svg id="spotin-arch-svg" class="arch-svg" viewBox="0 0 960 476" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spotin verified system architecture diagram showing Web PWA, hardened Native Android, single Cloudflare Worker edge layer, Appwrite Singapore database, external feeds, and 7 GitHub Actions workflows with pinned runtimes">
                 <defs>
                   <marker id="spArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
                     <path d="M0,1 L7,4 L0,7 Z" fill="var(--cyan)"/>
@@ -743,143 +743,170 @@ html[data-theme="light"] .evidence-slot strong{color:#9d411c}
                   <marker id="spArrMint" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
                     <path d="M0,1 L7,4 L0,7 Z" fill="var(--mint)"/>
                   </marker>
+                  <marker id="spArrViolet" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                    <path d="M0,1 L7,4 L0,7 Z" fill="var(--violet)"/>
+                  </marker>
                 </defs>
+
                 <!-- Trust boundary zones -->
-                <rect x="12" y="14" width="224" height="248" rx="12" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/>
-                <text x="24" y="34" font-size="10.2" font-weight="800" fill="var(--muted)" letter-spacing="0.7">CLIENTS (PUBLIC KEYS ONLY)</text>
+                <rect x="12" y="14" width="234" height="262" rx="12" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/>
+                <text x="24" y="34" font-size="9.8" font-weight="800" fill="var(--muted)" letter-spacing="0.6">CLIENTS (PUBLIC KEYS · LOCAL FALLBACK)</text>
 
-                <rect x="262" y="14" width="256" height="248" rx="12" fill="none" stroke="var(--cyan)" stroke-dasharray="5 4" stroke-opacity=".55"/>
-                <text x="274" y="34" font-size="10.2" font-weight="800" fill="var(--cyan)" letter-spacing="0.7">CLOUDFLARE WORKER EDGE</text>
+                <rect x="266" y="14" width="268" height="262" rx="12" fill="none" stroke="var(--cyan)" stroke-dasharray="5 4" stroke-opacity=".55"/>
+                <text x="278" y="34" font-size="9.8" font-weight="800" fill="var(--cyan)" letter-spacing="0.6">SINGLE CLOUDFLARE WORKER EDGE</text>
 
-                <rect x="544" y="14" width="384" height="248" rx="12" fill="none" stroke="var(--mint)" stroke-dasharray="5 4" stroke-opacity=".55"/>
-                <text x="556" y="34" font-size="10.2" font-weight="800" fill="var(--mint)" letter-spacing="0.7">APPWRITE (SGP) &amp; EXTERNAL SOURCES</text>
+                <rect x="554" y="14" width="394" height="262" rx="12" fill="none" stroke="var(--mint)" stroke-dasharray="5 4" stroke-opacity=".55"/>
+                <text x="566" y="34" font-size="9.8" font-weight="800" fill="var(--mint)" letter-spacing="0.6">APPWRITE (SGP) &amp; EXTERNAL SOURCES</text>
 
-                <rect x="12" y="278" width="916" height="122" rx="12" fill="none" stroke="var(--violet)" stroke-dasharray="5 4" stroke-opacity=".55"/>
-                <text x="24" y="298" font-size="10.2" font-weight="800" fill="var(--violet)" letter-spacing="0.7">GITHUB ACTIONS — 6 WORKFLOWS (IMPLEMENTATION EVIDENCE)</text>
+                <rect x="12" y="290" width="936" height="172" rx="12" fill="none" stroke="var(--violet)" stroke-dasharray="5 4" stroke-opacity=".55"/>
+                <text x="24" y="310" font-size="9.8" font-weight="800" fill="var(--violet)" letter-spacing="0.6">CI/CD &amp; AUTOMATION — 7 GITHUB ACTIONS WORKFLOWS (DEPENDABOT DISABLED · IMPLEMENTATION EVIDENCE)</text>
 
                 <!-- Clients -->
                 <g class="dg-node" data-layer="client">
-                  <rect x="26" y="48" width="196" height="92" rx="9" fill="var(--panel-inset)" stroke="var(--cyan)" stroke-width="1.4"/>
-                  <text x="124" y="70" text-anchor="middle" font-size="12.2" font-weight="800" fill="var(--text)">Web / PWA (web/)</text>
-                  <text x="124" y="87" text-anchor="middle" font-size="9.7" fill="var(--muted)">React 19.3.1 · TS 5.8.2 · Vite 8.4.4</text>
-                  <text x="124" y="102" text-anchor="middle" font-size="9.5" fill="var(--muted)">TW 4.3.5 · Leaflet 1.9.4 + PMTiles</text>
-                  <text x="124" y="117" text-anchor="middle" font-size="9.3" fill="var(--cyan)">sw.js v3 (bypasses private paths)</text>
-                  <text x="124" y="130" text-anchor="middle" font-size="8.9" fill="var(--muted)">Client ESPN: Cricket · Soccer · F1</text>
+                  <rect x="24" y="46" width="210" height="106" rx="9" fill="var(--panel-inset)" stroke="var(--cyan)" stroke-width="1.4"/>
+                  <text x="129" y="67" text-anchor="middle" font-size="11.8" font-weight="800" fill="var(--text)">Web / PWA (web/)</text>
+                  <text x="129" y="83" text-anchor="middle" font-size="9.2" fill="var(--muted)">React 19 · TS 5.9.3 · Vite 8 · TW v4</text>
+                  <text x="129" y="98" text-anchor="middle" font-size="9.1" fill="var(--muted)">Leaflet + india_boundary PMTiles</text>
+                  <text x="129" y="113" text-anchor="middle" font-size="9.0" fill="var(--cyan)">sw.js v3 (private-route bypass)</text>
+                  <text x="129" y="128" text-anchor="middle" font-size="8.9" fill="var(--muted)">lib/ics.ts (.ics) · assetlinks.json*</text>
+                  <text x="129" y="142" text-anchor="middle" font-size="8.6" fill="var(--mint)">Fallback: LocalSpotinAssistantAdapter</text>
                 </g>
                 <g class="dg-node" data-layer="client">
-                  <rect x="26" y="152" width="196" height="96" rx="9" fill="var(--panel-inset)" stroke="var(--cyan)" stroke-width="1.4"/>
-                  <text x="124" y="174" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text)">Native Android (No WebView)</text>
-                  <text x="124" y="191" text-anchor="middle" font-size="9.6" fill="var(--muted)">Kotlin · Compose BOM 2024.12.01</text>
-                  <text x="124" y="206" text-anchor="middle" font-size="9.4" fill="var(--muted)">OkHttp 4.12 · Coil 2.7 · Nav 2.8.5</text>
-                  <text x="124" y="221" text-anchor="middle" font-size="9.3" fill="var(--cyan)">com.spotin.app · SDK 24–35</text>
-                  <text x="124" y="235" text-anchor="middle" font-size="8.9" fill="var(--muted)">9s AI timeout → local fallback</text>
+                  <rect x="24" y="162" width="210" height="102" rx="9" fill="var(--panel-inset)" stroke="var(--cyan)" stroke-width="1.4"/>
+                  <text x="129" y="183" text-anchor="middle" font-size="11.6" font-weight="800" fill="var(--text)">Native Android (No WebView)</text>
+                  <text x="129" y="199" text-anchor="middle" font-size="9.0" fill="var(--muted)">Kotlin 2.0.21 · Compose 2024.12.01</text>
+                  <text x="129" y="213" text-anchor="middle" font-size="8.9" fill="var(--muted)">AGP 8.7.3 · OkHttp 4.12 · Coil 2.7</text>
+                  <text x="129" y="228" text-anchor="middle" font-size="9.0" fill="var(--mint)">R8 Shrink · Keystore AES-256-GCM</text>
+                  <text x="129" y="242" text-anchor="middle" font-size="8.9" fill="var(--cyan)">App Links (autoVerify="true")</text>
+                  <text x="129" y="255" text-anchor="middle" font-size="8.5" fill="var(--muted)">SDK 24–35 · zero-dep crypto · migration</text>
                 </g>
 
                 <!-- Edge -->
                 <g class="dg-node" data-layer="edge">
-                  <rect x="276" y="48" width="228" height="66" rx="9" fill="var(--panel-inset)" stroke="var(--cyan)" stroke-width="1.4"/>
-                  <text x="390" y="69" text-anchor="middle" font-size="11.9" font-weight="800" fill="var(--text)">web/src/worker.ts + ASSETS</text>
-                  <text x="390" y="85" text-anchor="middle" font-size="9.5" fill="var(--muted)">run_worker_first: ["/api/*"] · SPA fallback</text>
-                  <text x="390" y="100" text-anchor="middle" font-size="9.2" fill="var(--cyan)">CSP · X-Frame DENY · nosniff · 20 req/min</text>
+                  <rect x="278" y="46" width="244" height="72" rx="9" fill="var(--panel-inset)" stroke="var(--cyan)" stroke-width="1.4"/>
+                  <text x="400" y="66" text-anchor="middle" font-size="11.6" font-weight="800" fill="var(--text)">web/src/worker.ts + ASSETS</text>
+                  <text x="400" y="82" text-anchor="middle" font-size="9.2" fill="var(--muted)">Single Worker (legacy workers/chat/ removed)</text>
+                  <text x="400" y="96" text-anchor="middle" font-size="9.0" fill="var(--cyan)">CSP · nosniff · X-Frame DENY</text>
+                  <text x="400" y="109" text-anchor="middle" font-size="8.8" fill="var(--muted)">Referrer-Policy · Permissions-Policy</text>
                 </g>
                 <g class="dg-node" data-layer="edge data">
-                  <rect x="276" y="124" width="228" height="66" rx="9" fill="var(--panel-inset)" stroke="var(--violet)" stroke-width="1.4"/>
-                  <text x="390" y="145" text-anchor="middle" font-size="11.8" font-weight="800" fill="var(--text)">POST /api/chat (env.AI)</text>
-                  <text x="390" y="161" text-anchor="middle" font-size="9.4" fill="var(--muted)">@cf/meta/llama-3.1-8b-instruct</text>
-                  <text x="390" y="176" text-anchor="middle" font-size="9.1" fill="var(--mint)">8KB · 260 chars · 12 ctx · no-store</text>
+                  <rect x="278" y="128" width="244" height="72" rx="9" fill="var(--panel-inset)" stroke="var(--violet)" stroke-width="1.4"/>
+                  <text x="400" y="148" text-anchor="middle" font-size="11.4" font-weight="800" fill="var(--text)">POST /api/chat (Workers AI)</text>
+                  <text x="400" y="163" text-anchor="middle" font-size="9.1" fill="var(--muted)">@cf/meta/llama-3.1-8b-instruct</text>
+                  <text x="400" y="177" text-anchor="middle" font-size="8.9" fill="var(--cyan)">city · language · mood · category</text>
+                  <text x="400" y="191" text-anchor="middle" font-size="8.8" fill="var(--mint)">8KB · 260ch · 12 ctx · 20 req/min (in-mem)</text>
                 </g>
                 <g class="dg-node" data-layer="edge data">
-                  <rect x="276" y="200" width="228" height="48" rx="9" fill="var(--panel-inset)" stroke="var(--cyan)" stroke-width="1.2"/>
-                  <text x="390" y="220" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--text)">GET /api/events</text>
-                  <text x="390" y="236" text-anchor="middle" font-size="9.1" fill="var(--muted)">max-age=900 · 10d ahead / 2h grace</text>
+                  <rect x="278" y="210" width="244" height="54" rx="9" fill="var(--panel-inset)" stroke="var(--cyan)" stroke-width="1.2"/>
+                  <text x="400" y="230" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--text)">GET /api/events</text>
+                  <text x="400" y="245" text-anchor="middle" font-size="8.9" fill="var(--muted)">On-demand aggregator · 15-min cache</text>
+                  <text x="400" y="257" text-anchor="middle" font-size="8.7" fill="var(--cyan)">Luma · AllEvents · openCT · Communitie</text>
                 </g>
 
                 <!-- Appwrite & External -->
                 <g class="dg-node" data-layer="data">
-                  <rect x="558" y="48" width="206" height="114" rx="9" fill="var(--panel-inset)" stroke="var(--mint)" stroke-width="1.4"/>
-                  <text x="661" y="69" text-anchor="middle" font-size="11.9" font-weight="800" fill="var(--text)">Appwrite Cloud (Singapore)</text>
-                  <text x="661" y="84" text-anchor="middle" font-size="9.1" fill="var(--muted)">spotin_db (6b2560ea0007d621f443)</text>
-                  <text x="661" y="102" text-anchor="middle" font-size="9.0" fill="var(--cyan)">Public RO: entertainment, promos, news</text>
-                  <text x="661" y="118" text-anchor="middle" font-size="9.0" fill="#f0a88b">Owner RLS: watchlists, profiles</text>
-                  <text x="661" y="134" text-anchor="middle" font-size="9.0" fill="var(--mint)">Social RLS: local_events, members,</text>
-                  <text x="661" y="148" text-anchor="middle" font-size="9.0" fill="var(--mint)">event_messages, posts</text>
+                  <rect x="566" y="46" width="224" height="126" rx="9" fill="var(--panel-inset)" stroke="var(--mint)" stroke-width="1.4"/>
+                  <text x="678" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--text)">Appwrite Cloud (Singapore)</text>
+                  <text x="678" y="81" text-anchor="middle" font-size="8.9" fill="var(--muted)">spotin_db (6b2560ea0007d621f443)</text>
+                  <text x="678" y="99" text-anchor="middle" font-size="8.8" font-weight="700" fill="var(--cyan)">Public (read:any · rowSecurity:false)</text>
+                  <text x="678" y="113" text-anchor="middle" font-size="8.6" fill="var(--muted)">entertainment_items (lang/platform + idx)</text>
+                  <text x="678" y="126" text-anchor="middle" font-size="8.6" fill="var(--muted)">promotions · news_feed</text>
+                  <text x="678" y="143" text-anchor="middle" font-size="8.8" font-weight="700" fill="var(--mint)">User / Social (rowSecurity:true)</text>
+                  <text x="678" y="157" text-anchor="middle" font-size="8.6" fill="var(--muted)">watchlists · local_events · members · msgs</text>
+                </g>
+                <g class="dg-node" data-layer="data client">
+                  <rect x="800" y="46" width="136" height="126" rx="9" fill="var(--panel-inset)" stroke="var(--line)" stroke-width="1.3"/>
+                  <text x="868" y="69" text-anchor="middle" font-size="10.9" font-weight="800" fill="var(--text)">Resilience &amp;</text>
+                  <text x="868" y="83" text-anchor="middle" font-size="10.9" font-weight="800" fill="var(--text)">Local Fallback</text>
+                  <text x="868" y="102" text-anchor="middle" font-size="8.7" fill="var(--muted)">LocalSpotin</text>
+                  <text x="868" y="114" text-anchor="middle" font-size="8.7" fill="var(--muted)">AssistantAdapter</text>
+                  <text x="868" y="132" text-anchor="middle" font-size="8.6" fill="var(--cyan)">Web + Android</text>
+                  <text x="868" y="145" text-anchor="middle" font-size="8.5" fill="var(--muted)">offline · 429 · error</text>
+                  <text x="868" y="158" text-anchor="middle" font-size="8.5" fill="var(--mint)">RETENTION_LIMITS</text>
                 </g>
                 <g class="dg-node" data-layer="data">
-                  <rect x="774" y="48" width="140" height="114" rx="9" fill="var(--panel-inset)" stroke="var(--line)" stroke-width="1.3"/>
-                  <text x="844" y="70" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--text)">Local Fallback</text>
-                  <text x="844" y="87" text-anchor="middle" font-size="9.1" fill="var(--muted)">LocalSpotin</text>
-                  <text x="844" y="100" text-anchor="middle" font-size="9.1" fill="var(--muted)">AssistantAdapter</text>
-                  <text x="844" y="119" text-anchor="middle" font-size="8.9" fill="var(--cyan)">Triggers on offline,</text>
-                  <text x="844" y="132" text-anchor="middle" font-size="8.9" fill="var(--cyan)">429, 9s timeout,</text>
-                  <text x="844" y="145" text-anchor="middle" font-size="8.9" fill="var(--cyan)">or fallback: true</text>
-                </g>
-                <g class="dg-node" data-layer="data">
-                  <rect x="558" y="174" width="356" height="74" rx="9" fill="var(--panel-inset)" stroke="var(--line)" stroke-width="1.3"/>
-                  <text x="736" y="195" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--text)">External Feeds &amp; Live Event Sources</text>
-                  <text x="736" y="211" text-anchor="middle" font-size="9.2" fill="var(--muted)">TVmaze · AniList GQL · Jikan · Kitsu · OMDb (secret key)</text>
-                  <text x="736" y="226" text-anchor="middle" font-size="9.0" fill="var(--muted)">RSS: THR · IndieWire · FirstShowing · TV Insider · CBR · ANN · A.V. Club</text>
-                  <text x="736" y="240" text-anchor="middle" font-size="9.0" fill="var(--cyan)">Events: Luma · AllEvents · openCT · Communitie (JSON-LD)</text>
+                  <rect x="566" y="184" width="370" height="80" rx="9" fill="var(--panel-inset)" stroke="var(--line)" stroke-width="1.3"/>
+                  <text x="751" y="204" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--text)">External Feeds, Events &amp; Failure Alerting</text>
+                  <text x="751" y="221" text-anchor="middle" font-size="8.9" fill="var(--muted)">TVmaze · AniList · Jikan · Kitsu · iTunes IN · RSS feeds</text>
+                  <text x="751" y="235" text-anchor="middle" font-size="8.9" fill="var(--muted)">Optional OMDb enrichment · ALERT_WEBHOOK_URL</text>
+                  <text x="751" y="250" text-anchor="middle" font-size="8.9" fill="var(--cyan)">Live Events: Luma · AllEvents JSON-LD · openCT · Communitie</text>
                 </g>
 
-                <!-- 6 Workflows -->
+                <!-- 7 Workflows + Pinned Action Runtimes (2x4 grid) -->
                 <g class="dg-node" data-layer="cicd">
-                  <rect x="24" y="314" width="142" height="68" rx="8" fill="var(--panel-inset)" stroke="var(--violet)"/>
-                  <text x="95" y="338" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text)">deploy-web.yml</text>
-                  <text x="95" y="353" text-anchor="middle" font-size="8.9" fill="var(--muted)">push web/**</text>
-                  <text x="95" y="366" text-anchor="middle" font-size="8.9" fill="var(--cyan)">tsc → build → wrangler</text>
+                  <rect x="24" y="322" width="220" height="60" rx="8" fill="var(--panel-inset)" stroke="var(--violet)" stroke-width="1.3"/>
+                  <text x="134" y="342" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text)">ci.yml (PR + main gate)</text>
+                  <text x="134" y="357" text-anchor="middle" font-size="8.6" fill="var(--muted)">node:test (12/12) · syntax · JSON</text>
+                  <text x="134" y="370" text-anchor="middle" font-size="8.6" fill="var(--cyan)">tsc · vite build · no _redirects</text>
                 </g>
                 <g class="dg-node" data-layer="cicd">
-                  <rect x="174" y="314" width="148" height="68" rx="8" fill="var(--panel-inset)" stroke="var(--violet)"/>
-                  <text x="248" y="338" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text)">sync-feeds.yml</text>
-                  <text x="248" y="353" text-anchor="middle" font-size="8.9" fill="var(--muted)">cron: 17 */2 * * *</text>
-                  <text x="248" y="366" text-anchor="middle" font-size="8.9" fill="var(--cyan)">sync + cleanup-db</text>
+                  <rect x="254" y="322" width="220" height="60" rx="8" fill="var(--panel-inset)" stroke="var(--violet)" stroke-width="1.3"/>
+                  <text x="364" y="342" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text)">sync-feeds.yml</text>
+                  <text x="364" y="357" text-anchor="middle" font-size="8.6" fill="var(--muted)">cron: 17 */2 * * * · Health summary</text>
+                  <text x="364" y="370" text-anchor="middle" font-size="8.6" fill="var(--cyan)">cleanup-db + RETENTION_LIMITS</text>
                 </g>
                 <g class="dg-node" data-layer="cicd">
-                  <rect x="330" y="314" width="144" height="68" rx="8" fill="var(--panel-inset)" stroke="var(--violet)"/>
-                  <text x="402" y="338" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text)">build-android.yml</text>
-                  <text x="402" y="353" text-anchor="middle" font-size="8.9" fill="var(--muted)">push android/**</text>
-                  <text x="402" y="366" text-anchor="middle" font-size="8.9" fill="var(--cyan)">APK + .sha256 release</text>
+                  <rect x="484" y="322" width="220" height="60" rx="8" fill="var(--panel-inset)" stroke="var(--violet)" stroke-width="1.3"/>
+                  <text x="594" y="342" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text)">deploy-web.yml</text>
+                  <text x="594" y="357" text-anchor="middle" font-size="8.6" fill="var(--muted)">npm ci → tsc → vite build</text>
+                  <text x="594" y="370" text-anchor="middle" font-size="8.6" fill="var(--cyan)">wrangler deploy (Single Worker)</text>
                 </g>
                 <g class="dg-node" data-layer="cicd">
-                  <rect x="482" y="314" width="142" height="68" rx="8" fill="var(--panel-inset)" stroke="var(--violet)"/>
-                  <text x="553" y="338" text-anchor="middle" font-size="10.3" font-weight="800" fill="var(--text)">appwrite-sync.yml</text>
-                  <text x="553" y="353" text-anchor="middle" font-size="8.9" fill="var(--muted)">appwrite.config.json</text>
-                  <text x="553" y="366" text-anchor="middle" font-size="8.9" fill="var(--cyan)">push tables --force</text>
-                </g>
-                <g class="dg-node" data-layer="cicd">
-                  <rect x="632" y="314" width="144" height="68" rx="8" fill="var(--panel-inset)" stroke="var(--violet)"/>
-                  <text x="704" y="338" text-anchor="middle" font-size="10.2" font-weight="800" fill="var(--text)">set-permissions.yml</text>
-                  <text x="704" y="353" text-anchor="middle" font-size="8.9" fill="var(--muted)">set-permissions.mjs</text>
-                  <text x="704" y="366" text-anchor="middle" font-size="8.9" fill="var(--cyan)">Enforce RLS matrix</text>
-                </g>
-                <g class="dg-node" data-layer="cicd">
-                  <rect x="784" y="314" width="130" height="68" rx="8" fill="var(--panel-inset)" stroke="var(--violet)"/>
-                  <text x="849" y="338" text-anchor="middle" font-size="10.2" font-weight="800" fill="var(--text)">qa-smoke-test.yml</text>
-                  <text x="849" y="353" text-anchor="middle" font-size="8.9" fill="var(--muted)">workflow_dispatch</text>
-                  <text x="849" y="366" text-anchor="middle" font-size="8.9" fill="var(--cyan)">CSPRNG E2E check</text>
+                  <rect x="714" y="322" width="220" height="60" rx="8" fill="var(--panel-inset)" stroke="var(--violet)" stroke-width="1.3"/>
+                  <text x="824" y="342" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text)">build-android.yml</text>
+                  <text x="824" y="357" text-anchor="middle" font-size="8.6" fill="var(--muted)">JDK 17 · Gradle 8.11.1 · R8</text>
+                  <text x="824" y="370" text-anchor="middle" font-size="8.6" fill="var(--cyan)">SHA-256 APK · wipe keystore</text>
                 </g>
 
-                <!-- Edges -->
+                <g class="dg-node" data-layer="cicd">
+                  <rect x="24" y="392" width="220" height="58" rx="8" fill="var(--panel-inset)" stroke="var(--violet)" stroke-width="1.2"/>
+                  <text x="134" y="412" text-anchor="middle" font-size="10.3" font-weight="800" fill="var(--text)">appwrite-sync.yml</text>
+                  <text x="134" y="427" text-anchor="middle" font-size="8.7" fill="var(--muted)">Schema IaC sync</text>
+                  <text x="134" y="440" text-anchor="middle" font-size="8.7" fill="var(--cyan)">TablesDB spotin_db</text>
+                </g>
+                <g class="dg-node" data-layer="cicd">
+                  <rect x="254" y="392" width="220" height="58" rx="8" fill="var(--panel-inset)" stroke="var(--violet)" stroke-width="1.2"/>
+                  <text x="364" y="412" text-anchor="middle" font-size="10.3" font-weight="800" fill="var(--text)">set-permissions.yml</text>
+                  <text x="364" y="427" text-anchor="middle" font-size="8.7" fill="var(--muted)">Enforces Appwrite permissions</text>
+                  <text x="364" y="440" text-anchor="middle" font-size="8.7" fill="var(--cyan)">read:any vs rowSecurity:true</text>
+                </g>
+                <g class="dg-node" data-layer="cicd">
+                  <rect x="484" y="392" width="220" height="58" rx="8" fill="var(--panel-inset)" stroke="var(--violet)" stroke-width="1.2"/>
+                  <text x="594" y="412" text-anchor="middle" font-size="10.3" font-weight="800" fill="var(--text)">qa-smoke-test.yml</text>
+                  <text x="594" y="427" text-anchor="middle" font-size="8.7" fill="var(--muted)">E2E smoke test + auto-cleanup</text>
+                  <text x="594" y="440" text-anchor="middle" font-size="8.7" fill="var(--cyan)">Ephemeral CSPRNG password</text>
+                </g>
+                <g class="dg-node" data-layer="cicd">
+                  <rect x="714" y="392" width="220" height="58" rx="8" fill="var(--panel-inset)" stroke="var(--line)" stroke-dasharray="4 3" stroke-width="1.2"/>
+                  <text x="824" y="411" text-anchor="middle" font-size="10.0" font-weight="800" fill="var(--text)">Action Runtimes (Pinned)</text>
+                  <text x="824" y="426" text-anchor="middle" font-size="8.2" fill="var(--muted)">checkout@v7 · setup-node@v7</text>
+                  <text x="824" y="439" text-anchor="middle" font-size="8.2" fill="var(--muted)">setup-java@v6 · setup-gradle@v6</text>
+                </g>
+
+                <!-- Data & control flow edges -->
                 <g class="dg-edge" data-layer="client edge" stroke="var(--cyan)" stroke-width="1.5" fill="none">
-                  <line x1="222" y1="81" x2="274" y2="81" marker-end="url(#spArr)"/>
-                  <line x1="222" y1="162" x2="274" y2="162" marker-end="url(#spArr)"/>
-                  <line x1="390" y1="114" x2="390" y2="122" marker-end="url(#spArr)"/>
+                  <line x1="234" y1="82" x2="276" y2="82" marker-end="url(#spArr)"/>
+                  <line x1="234" y1="186" x2="276" y2="166" marker-end="url(#spArr)"/>
+                  <line x1="400" y1="118" x2="400" y2="126" marker-end="url(#spArr)"/>
+                  <line x1="400" y1="200" x2="400" y2="208" marker-end="url(#spArr)"/>
                 </g>
                 <g class="dg-edge" data-layer="edge data" stroke="var(--mint)" stroke-width="1.5" fill="none">
-                  <line x1="504" y1="84" x2="556" y2="84" marker-end="url(#spArrMint)"/>
-                  <line x1="504" y1="224" x2="556" y2="224" marker-end="url(#spArrMint)"/>
+                  <line x1="522" y1="82" x2="564" y2="82" marker-end="url(#spArrMint)"/>
+                  <line x1="522" y1="237" x2="564" y2="237" marker-end="url(#spArrMint)"/>
                 </g>
-                <g class="dg-edge" data-layer="cicd data" stroke="var(--violet)" stroke-width="1.2" stroke-dasharray="4 3" fill="none">
-                  <line x1="248" y1="314" x2="620" y2="249"/>
-                  <line x1="553" y1="314" x2="650" y2="164"/>
+                <g class="dg-edge" data-layer="cicd data" stroke="var(--violet)" stroke-width="1.25" stroke-dasharray="4 3" fill="none">
+                  <line x1="364" y1="322" x2="612" y2="266" marker-end="url(#spArrViolet)"/>
+                  <line x1="594" y1="322" x2="462" y2="278" marker-end="url(#spArrViolet)"/>
+                  <line x1="134" y1="290" x2="134" y2="266" marker-end="url(#spArrViolet)"/>
                 </g>
               </svg>
             </div>
+            <p style="font-size:11.6px;margin:8px 0 0;color:var(--muted)">*Note: <code>.well-known/assetlinks.json</code> is wired for Android App Links; replacing its release SHA-256 placeholder is listed under Pending Improvements. Solid arrows show runtime API/data flow; dashed violet arrows show CI/CD &amp; scheduled sync flows.</p>
             <div class="comp-grid">
-              <div class="comp-card"><b>Web/PWA &amp; Service Worker v3</b><code>web/public/sw.js</code> uses network-first for navigation/ESPN sports, cache-first fonts, and SWR for static assets while bypassing <code>/account</code>, <code>/sessions</code>, <code>/watchlists</code>, and <code>/favorites</code>.</div>
-              <div class="comp-card"><b>Native Android (No WebView)</b>Pure Kotlin + Jetpack Compose (<code>com.spotin.app</code>, Java 17, <code>minSdk 24</code> / <code>targetSdk 35</code>) talking directly to Appwrite REST and <code>/api/chat</code>.</div>
-              <div class="comp-card"><b>Production Worker &amp; Events Aggregator</b><code>web/src/worker.ts</code> handles <code>POST /api/chat</code> (Workers AI) and <code>GET /api/events</code> (Luma, AllEvents, openCT, Communitie, 15m cache). Standalone <code>workers/chat/</code> (<code>spotin-chat</code>) also exists with <code>ALLOWED_ORIGIN</code> CORS.</div>
-              <div class="comp-card"><b>Appwrite 3-Tier Permission Matrix</b>Public read-only (<code>entertainment_items</code>, <code>promotions</code>, <code>news_feed</code>), owner-private RLS (<code>watchlists</code>, <code>profiles</code>), and community RLS (<code>local_events</code>, <code>event_members</code>, <code>event_messages</code>, <code>posts</code>).</div>
+              <div class="comp-card"><b>Web / PWA &amp; Service Worker v3</b>React 19, TypeScript (<code>^5.8.2</code>, locked <code>5.9.3</code>), Vite 8, Tailwind CSS v4, Leaflet + bundled <code>india_boundary_corrections.pmtiles</code>, RFC 5545 <code>.ics</code> export (<code>web/src/lib/ics.ts</code>), <code>sw.js</code> v3 with explicit private-route bypass, and <code>.well-known/assetlinks.json</code>.</div>
+              <div class="comp-card"><b>Hardened Native Android (No WebView)</b>Kotlin <code>2.0.21</code>, Jetpack Compose (<code>BOM 2024.12.01</code>), Material 3, Navigation Compose <code>2.8.5</code>, OkHttp <code>4.12.0</code>, Coil <code>2.7.0</code>, AGP <code>8.7.3</code>, Gradle <code>8.11.1</code> (<code>minSdk 24</code>, <code>targetSdk 35</code>, <code>compileSdk 35</code>). Release builds enable R8 shrinking, zero-dependency Keystore AES-256-GCM token encryption with legacy migration, and HTTPS App Links (<code>autoVerify="true"</code>).</div>
+              <div class="comp-card"><b>Single Cloudflare Worker Edge Layer</b><code>web/src/worker.ts</code> serves static <code>ASSETS</code> + <code>/api/*</code> (legacy duplicate <code>workers/chat/</code> removed), applies security headers on every response, powers <code>POST /api/chat</code> (Workers AI) with grounding &amp; caps, and runs <code>GET /api/events</code> (15m cache).</div>
+              <div class="comp-card"><b>Appwrite Cloud (Singapore) Schema</b><code>spotin_db</code> (<code>6b2560ea0007d621f443</code>) separates public catalog tables (<code>read:any</code>, <code>rowSecurity:false</code>) — including <code>entertainment_items</code> with <code>language</code>, <code>platform</code>, and <code>idx_entertainment_language</code> — from user/social tables (<code>rowSecurity:true</code>).</div>
             </div>
           </div>
         </details>
@@ -888,20 +915,20 @@ html[data-theme="light"] .evidence-slot strong{color:#9d411c}
         <details class="uth-acc">
           <summary>
             <span class="uth-sum-left"><span class="uth-num">2</span>Technology Stack</span>
-            <span class="uth-sum-meta">Exact Versions from Manifests</span>
+            <span class="uth-sum-meta">Exact Locked Versions</span>
             <span class="uth-chev">▾</span>
           </summary>
           <div class="uth-body">
             <div class="mobile-scroll-hint" aria-hidden="true">Swipe table horizontally to view all columns</div>
             <div class="uth-table-wrap">
               <table class="uth-table">
-                <thead><tr><th>Layer</th><th>Verified Packages &amp; Exact Versions</th></tr></thead>
+                <thead><tr><th>Layer</th><th>Verified Technologies &amp; Exact Versions</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Web / PWA (<code>web/</code>)</strong></td><td>React <code>19.3.1</code>, TypeScript <code>5.8.2</code>, Vite <code>8.4.4</code>, Tailwind CSS <code>4.3.5</code>, Appwrite SDK <code>30.1.0</code>, Leaflet <code>1.9.4</code> + <code>@india-boundary-corrector/leaflet-layer</code> (<code>india_boundary_corrections.pmtiles</code>)</td></tr>
-                  <tr><td><strong>Android (<code>android/</code>)</strong></td><td>Kotlin + Jetpack Compose (<code>compose-bom:2024.12.01</code>), Material 3, Navigation Compose <code>2.8.5</code>, OkHttp <code>4.12.0</code>, Coil <code>2.7.0</code>, Java <code>17</code>, Gradle <code>8.11.1</code>, <code>compileSdk 35</code> / <code>minSdk 24</code> / <code>targetSdk 35</code></td></tr>
-                  <tr><td><strong>Edge &amp; AI</strong></td><td>Cloudflare Worker (<code>web/src/worker.ts</code>, <code>compatibility_date: 2026-12-18</code>, <code>run_worker_first: ["/api/*"]</code>), Workers AI (<code>@cf/meta/llama-3.1-8b-instruct</code>)</td></tr>
-                  <tr><td><strong>Database &amp; Auth</strong></td><td>Appwrite Cloud Singapore (<code>sgp.cloud.appwrite.io/v1</code>), TablesDB <code>spotin_db</code> (<code>6b2560ea0007d621f443</code>)</td></tr>
-                  <tr><td><strong>External Feeds</strong></td><td>TVmaze, AniList GraphQL, Jikan, Kitsu, OMDb (secret key), 7 RSS feeds (THR, IndieWire, FirstShowing, TV Insider, CBR, ANN, A.V. Club), Luma/AllEvents/openCT/Communitie JSON-LD, client-side ESPN (Cricket, Soccer, F1)</td></tr>
+                  <tr><td><strong>Web / PWA (<code>web/</code>)</strong></td><td>React 19, TypeScript (<code>^5.8.2</code>, locked <code>5.9.3</code>), Vite 8, Tailwind CSS v4, Leaflet + bundled <code>india_boundary_corrections.pmtiles</code>, RFC 5545 <code>.ics</code> export (<code>web/src/lib/ics.ts</code>), Service Worker (<code>sw.js</code> v3 with private-route bypass), Digital Asset Links (<code>.well-known/assetlinks.json</code>)</td></tr>
+                  <tr><td><strong>Native Android (<code>android/</code>)</strong></td><td>Kotlin <code>2.0.21</code>, Jetpack Compose (<code>BOM 2024.12.01</code>), Material 3, Navigation Compose <code>2.8.5</code>, OkHttp <code>4.12.0</code>, Coil <code>2.7.0</code>, AGP <code>8.7.3</code>, Gradle <code>8.11.1</code> (<code>minSdk 24</code>, <code>targetSdk 35</code>, <code>compileSdk 35</code>), R8 shrinking, zero-dependency Android Keystore AES-256-GCM encryption (+ legacy migration), HTTPS App Links (<code>autoVerify="true"</code>)</td></tr>
+                  <tr><td><strong>Edge &amp; AI (Single Worker)</strong></td><td>Cloudflare Worker (<code>web/src/worker.ts</code>) serving static <code>ASSETS</code> + <code>/api/*</code> (legacy <code>workers/chat/</code> removed), Workers AI (<code>@cf/meta/llama-3.1-8b-instruct</code>), <code>LocalSpotinAssistantAdapter</code> fallback on Web &amp; Android</td></tr>
+                  <tr><td><strong>Backend &amp; Database</strong></td><td>Appwrite Cloud (Singapore), TablesDB <code>spotin_db</code> (<code>6b2560ea0007d621f443</code>) — catalog tables (<code>entertainment_items</code> with <code>language</code>, <code>platform</code>, <code>idx_entertainment_language</code>; <code>promotions</code>; <code>news_feed</code>) and <code>rowSecurity:true</code> tables (<code>watchlists</code>, <code>local_events</code>, <code>event_members</code>, <code>event_messages</code>)</td></tr>
+                  <tr><td><strong>Feeds, CI &amp; Tests</strong></td><td>TVmaze, AniList, Jikan, Kitsu, iTunes IN, RSS feeds, optional OMDb secret enrichment, Luma / AllEvents JSON-LD / openCT / Communitie; GitHub Actions (7 workflows; <code>checkout@v7</code>, <code>setup-node@v7</code>, <code>setup-java@v6</code>, <code>setup-gradle@v6</code>; Dependabot disabled); JDK 17; zero-dependency <code>node:test</code></td></tr>
                 </tbody>
               </table>
             </div>
@@ -912,32 +939,33 @@ html[data-theme="light"] .evidence-slot strong{color:#9d411c}
         <details class="uth-acc">
           <summary>
             <span class="uth-sum-left"><span class="uth-num">3</span>CI/CD &amp; Automation</span>
-            <span class="uth-sum-meta">6 Workflows · Direct Links · Implementation Evidence</span>
+            <span class="uth-sum-meta">7 Workflows · Dependabot Disabled · Implementation Evidence</span>
             <span class="uth-chev">▾</span>
           </summary>
           <div class="uth-body">
             <div class="pipeline-strip">
-              <span class="pipe-step">Push / Cron / Dispatch</span><span class="pipe-arr">→</span>
-              <span class="pipe-step">Concurrency Guard</span><span class="pipe-arr">→</span>
-              <span class="pipe-step">Typecheck / Build / Sync</span><span class="pipe-arr">→</span>
-              <span class="pipe-step">Cleanup / SHA-256 / Summary</span><span class="pipe-arr">→</span>
-              <span class="pipe-step">Worker / GH Releases</span>
+              <span class="pipe-step">PR / Push / Cron / Dispatch</span><span class="pipe-arr">→</span>
+              <span class="pipe-step">ci.yml Gate (node:test · tsc · build)</span><span class="pipe-arr">→</span>
+              <span class="pipe-step">Sync / Deploy / R8 APK</span><span class="pipe-arr">→</span>
+              <span class="pipe-step">Appwrite Matrix &amp; Smoke Test</span>
             </div>
+            <p style="margin:0 0 10px;font-size:12.4px">Pinned action runtimes: <code>actions/checkout@v7</code>, <code>actions/setup-node@v7</code>, <code>actions/setup-java@v6</code>, and <code>gradle/actions/setup-gradle@v6</code>. Dependabot is intentionally disabled to avoid automated PR/branch churn.</p>
             <div class="mobile-scroll-hint" aria-hidden="true">Swipe table horizontally to view all columns</div>
             <div class="uth-table-wrap">
               <table class="uth-table">
-                <thead><tr><th>Workflow File</th><th>Trigger</th><th>Pipeline Steps &amp; Handling</th><th>Status</th></tr></thead>
+                <thead><tr><th>Workflow File</th><th>Trigger / Scope</th><th>Verified Steps &amp; Handling</th><th>Status</th></tr></thead>
                 <tbody>
-                  <tr><td><a href="https://github.com/SaiPogiri/spotin/blob/main/.github/workflows/deploy-web.yml" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>deploy-web.yml</code></a></td><td><code>push web/**</code>, <code>workflow_dispatch</code></td><td><code>concurrency</code> cancel-in-progress → <code>npm ci</code>, <code>tsc --noEmit</code>, <code>vite build</code>, <code>wrangler deploy</code></td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
-                  <tr><td><a href="https://github.com/SaiPogiri/spotin/blob/main/.github/workflows/sync-feeds.yml" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>sync-feeds.yml</code></a></td><td><code>cron: "17 */2 * * *"</code>, <code>workflow_dispatch</code></td><td><code>sync-feeds.mjs</code> (<code>fetchWithRetry</code>, 12s, 2 retries, 429 backoff) + <code>cleanup-db.mjs</code> (caps 180 / 220 / 120 ≤14d, cascades)</td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
-                  <tr><td><a href="https://github.com/SaiPogiri/spotin/blob/main/.github/workflows/build-android.yml" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>build-android.yml</code></a></td><td><code>push android/**</code>, <code>workflow_dispatch</code></td><td>JDK 17, Gradle 8.11.1, optional keystore wiped via <code>if: always()</code>, SHA-256, <code>$GITHUB_STEP_SUMMARY</code>, GH Releases (<code>spotin.apk</code> + <code>.sha256</code>)</td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
-                  <tr><td><a href="https://github.com/SaiPogiri/spotin/blob/main/.github/workflows/appwrite-sync.yml" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>appwrite-sync.yml</code></a></td><td><code>push appwrite.config.json</code></td><td><code>appwrite push tables --all --force</code></td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
-                  <tr><td><a href="https://github.com/SaiPogiri/spotin/blob/main/.github/workflows/set-permissions.yml" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>set-permissions.yml</code></a></td><td><code>push scripts/set-permissions.mjs</code></td><td>Enforces 3-tier Appwrite table permission matrix</td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
-                  <tr><td><a href="https://github.com/SaiPogiri/spotin/blob/main/.github/workflows/qa-smoke-test.yml" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>qa-smoke-test.yml</code></a></td><td><code>workflow_dispatch</code></td><td><code>scripts/qa-smoke-test.mjs</code> with ephemeral CSPRNG password; guest reads (4 tables) + <code>[QA-TEST]</code> create/verify/auto-delete + summary</td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
+                  <tr><td><a href="https://github.com/SaiPogiri/spotin/blob/main/.github/workflows/ci.yml" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>ci.yml</code></a></td><td>PR + <code>main</code> gate</td><td>Zero-dependency <code>node:test</code> suite (12/12), script syntax checks, <code>tsc --noEmit</code>, <code>vite build</code>, JSON config validation, and verifies <code>web/public/_redirects</code> is absent</td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
+                  <tr><td><a href="https://github.com/SaiPogiri/spotin/blob/main/.github/workflows/sync-feeds.yml" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>sync-feeds.yml</code></a></td><td><code>cron: "17 */2 * * *"</code></td><td>TVmaze, AniList, Jikan, Kitsu, iTunes IN, RSS, optional OMDb secret enrichment, Feed Health summary table + <code>cleanup-db.mjs</code> (shared <code>RETENTION_LIMITS</code>), optional <code>ALERT_WEBHOOK_URL</code> on failure</td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
+                  <tr><td><a href="https://github.com/SaiPogiri/spotin/blob/main/.github/workflows/deploy-web.yml" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>deploy-web.yml</code></a></td><td>Web / Worker deploy</td><td><code>npm ci</code> → <code>tsc</code> → <code>vite build</code> → <code>wrangler deploy</code> (single Cloudflare Worker + static <code>ASSETS</code>)</td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
+                  <tr><td><a href="https://github.com/SaiPogiri/spotin/blob/main/.github/workflows/build-android.yml" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>build-android.yml</code></a></td><td>Android release build</td><td>JDK 17, Gradle 8.11.1, R8 shrinking, SHA-256 checksum, GitHub Release APK, temporary keystore deleted with <code>if: always()</code></td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
+                  <tr><td><a href="https://github.com/SaiPogiri/spotin/blob/main/.github/workflows/appwrite-sync.yml" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>appwrite-sync.yml</code></a></td><td>Schema sync</td><td>Syncs Appwrite TablesDB schema for <code>spotin_db</code></td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
+                  <tr><td><a href="https://github.com/SaiPogiri/spotin/blob/main/.github/workflows/set-permissions.yml" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>set-permissions.yml</code></a></td><td>Permission matrix</td><td>Enforces Appwrite catalog (<code>read:any</code>, <code>rowSecurity:false</code>) vs. user/social (<code>rowSecurity:true</code>) permissions</td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
+                  <tr><td><a href="https://github.com/SaiPogiri/spotin/blob/main/.github/workflows/qa-smoke-test.yml" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>qa-smoke-test.yml</code></a></td><td>E2E smoke check</td><td>Ephemeral CSPRNG password &amp; automated test data cleanup</td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
                 </tbody>
               </table>
             </div>
-            <div class="evidence-slot"><strong>Missing Evidence Slot:</strong> Add links or screenshots of verified GitHub Actions runs and <code>$GITHUB_STEP_SUMMARY</code> reports (no passing badges are shown without run logs).</div>
+            <div class="evidence-slot"><strong>Pending Evidence:</strong> Live GitHub Actions run links and badges are intentionally omitted until verified run URLs are attached.</div>
           </div>
         </details>
 
@@ -953,20 +981,20 @@ html[data-theme="light"] .evidence-slot strong{color:#9d411c}
               <div class="sec-col impl">
                 <h5>Implemented Controls <span class="uth-badge evidence">Verified</span></h5>
                 <ul>
-                  <li><strong>Strict CSP:</strong> <code>default-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'</code>.</li>
-                  <li><strong>Response Headers:</strong> <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy: strict-origin-when-cross-origin</code>, <code>Permissions-Policy: geolocation=(self), camera=(), microphone=()</code>.</li>
-                  <li><strong>Rate Limit &amp; Input Caps:</strong> Per-IP in-memory limiter (<code>20 req/min</code>, pruned at <code>2000</code> keys); <code>/api/chat</code> caps body at <code>8KB</code>, query <code>260</code> chars, max <code>12</code> context items.</li>
-                  <li><strong>Appwrite RLS Matrix:</strong> Owner-private (<code>watchlists</code>, <code>profiles</code>) and social (<code>local_events</code>, <code>event_members</code>, <code>event_messages</code>, <code>posts</code>) enforce <code>rowSecurity: true</code>.</li>
-                  <li><strong>CI/CD &amp; Data Hygiene:</strong> Secrets isolated in GitHub Actions (including OMDb key), least-privilege workflow permissions, keystore wiped with <code>if: always()</code>, HTTPS URL sanitization + UTM stripping, SW bypass of <code>/account</code>, <code>/sessions</code>, <code>/watchlists</code>, <code>/favorites</code>.</li>
+                  <li><strong>Edge Response Headers:</strong> Every Worker response sets <code>CSP</code>, <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy</code>, and <code>Permissions-Policy</code>.</li>
+                  <li><strong>AI Endpoint Guardrails:</strong> <code>POST /api/chat</code> enforces an <code>8KB</code> payload cap, <code>260</code>-char query limit, <code>12</code>-item context cap, and per-IP in-memory rate limiting (<code>20 req/min</code>).</li>
+                  <li><strong>Android Release Hardening:</strong> R8 code &amp; resource shrinking, zero-dependency <strong>Android Keystore AES-256-GCM</strong> session token encryption with legacy migration, and HTTPS App Links (<code>autoVerify="true"</code>).</li>
+                  <li><strong>Appwrite Access Isolation:</strong> Public catalog tables (<code>entertainment_items</code>, <code>promotions</code>, <code>news_feed</code>) use <code>read:any</code> / <code>rowSecurity:false</code>; user/social tables (<code>watchlists</code>, <code>local_events</code>, <code>event_members</code>, <code>event_messages</code>) enforce <code>rowSecurity:true</code>.</li>
+                  <li><strong>PWA &amp; CI/CD Hygiene:</strong> SW v3 explicit private-route bypass, URL sanitization &amp; tracking-param stripping, optional OMDb secret kept server/CI-only, temporary keystore deleted via <code>if: always()</code>, SHA-256 APK checksum, ephemeral CSPRNG smoke test password, and pinned GitHub Actions versions (Dependabot disabled to prevent PR churn).</li>
                 </ul>
               </div>
               <div class="sec-col plan">
-                <h5>Planned / Not Yet Implemented <span class="uth-badge planned">Planned</span></h5>
+                <h5>Pending / Future Improvements <span class="uth-badge planned">Planned</span></h5>
                 <ul>
-                  <li>Upgrade in-memory Worker rate limiter to Cloudflare KV / Durable Object or CF Rate Limiting rules.</li>
-                  <li>Enable Android R8 shrinking/obfuscation (currently <code>isMinifyEnabled = false</code>).</li>
-                  <li>Migrate Android session storage from standard <code>SharedPreferences</code> to <code>EncryptedSharedPreferences</code>.</li>
-                  <li>Add unit/integration test suite (<code>*.test.*</code> / <code>*Test.kt</code>) and external APM/Sentry (currently <code>ENABLE_ANALYTICS = false</code>).</li>
+                  <li><strong>Distributed Edge Rate Limiting:</strong> Upgrade per-IP in-memory Worker limiter to Cloudflare KV or WAF rate-limiting rules.</li>
+                  <li><strong>Digital Asset Links Finalization:</strong> Replace the release SHA-256 placeholder in <code>.well-known/assetlinks.json</code> with the final signing certificate fingerprint.</li>
+                  <li><strong>Android JVM / UI Tests:</strong> Add automated unit and Compose UI tests covering Android security migration and screens.</li>
+                  <li><strong>Verified CI Badges &amp; Run Logs:</strong> Attach live GitHub Actions run links/badges once public run snapshots are finalized.</li>
                 </ul>
               </div>
             </div>
@@ -977,18 +1005,23 @@ html[data-theme="light"] .evidence-slot strong{color:#9d411c}
         <details class="uth-acc">
           <summary>
             <span class="uth-sum-left"><span class="uth-num">5</span>Testing &amp; Reliability</span>
-            <span class="uth-sum-meta">Honest Inventory · No Fabricated Metrics</span>
+            <span class="uth-sum-meta">12 Passing Tests / 5 Suites · No Fabricated Metrics</span>
             <span class="uth-chev">▾</span>
           </summary>
           <div class="uth-body">
+            <div class="metric-strip">
+              <div class="metric-box"><b>12 / 12</b><small>Passing unit tests (<code>node:test</code>)</small></div>
+              <div class="metric-box"><b>5 Suites</b><small><code>scripts/tests/spotin-core.test.mjs</code></small></div>
+              <div class="metric-box"><b>7 Workflows</b><small>CI gate + sync + deploy + APK + QA</small></div>
+              <div class="metric-box"><b>15 min</b><small><code>GET /api/events</code> edge cache</small></div>
+            </div>
             <ul>
-              <li><strong>Type &amp; Build Gate:</strong> <code>deploy-web.yml</code> runs <code>tsc --noEmit</code> and <code>vite build</code> before deploying; Android release publishes SHA-256 checksum (<code>spotin.apk</code> + <code>.sha256</code>).</li>
-              <li><strong>E2E Smoke Test:</strong> Manual <code>qa-smoke-test.yml</code> checks guest reads across 4 tables plus <code>[QA-TEST]</code> event create / guest-verify / auto-delete with ephemeral CSPRNG credentials.</li>
-              <li><strong>Retries &amp; Retention:</strong> <code>sync-feeds.mjs</code> uses <code>fetchWithRetry</code> (12s timeout, 2 retries, 429 <code>Retry-After</code> backoff); <code>cleanup-db.mjs</code> deletes completed <code>&gt;2h</code>, cancelled/closed, and <code>&gt;10d</code> ahead events, cascades members/messages, and enforces caps (<code>180</code> events, <code>220</code> entertainment, <code>120</code> news <code>≤14d</code>).</li>
-              <li><strong>AI &amp; Offline Fallback:</strong> Both Web and Android (<code>9s</code> OkHttp timeout) fall back to <code>LocalSpotinAssistantAdapter</code> on offline, <code>429</code>, or <code>{ fallback: true }</code>; SW v3 handles offline navigation/font/static caching.</li>
-              <li><strong>Transparent Gap:</strong> No automated unit/integration test suite (<code>*.test.*</code> / <code>*Test.kt</code>) and no external APM/Sentry (<code>ENABLE_ANALYTICS = false</code>) are implemented yet.</li>
+              <li><strong>Zero-Dependency Unit Tests:</strong> <code>scripts/tests/spotin-core.test.mjs</code> runs 12 passing tests across 5 suites covering URL sanitization, tracking-param stripping, closed/cancelled event filtering, 10-day event window checks, title normalization, regional language inference, and <code>RETENTION_LIMITS</code> single-source alignment.</li>
+              <li><strong>PR &amp; Main CI Gate (<code>ci.yml</code>):</strong> Enforces the <code>node:test</code> suite, script syntax checks, <code>tsc --noEmit</code>, <code>vite build</code>, JSON config validation, and verifies <code>web/public/_redirects</code> is absent before merging.</li>
+              <li><strong>E2E Smoke Test &amp; Feed Monitoring:</strong> <code>qa-smoke-test.yml</code> runs end-to-end checks with an ephemeral CSPRNG password and auto-cleanup. <code>sync-feeds.yml</code> emits a Feed Health summary table, enforces shared <code>RETENTION_LIMITS</code> via <code>cleanup-db.mjs</code>, and supports optional <code>ALERT_WEBHOOK_URL</code> failure notifications.</li>
+              <li><strong>Graceful AI &amp; Offline Fallback:</strong> When offline, rate-limited, or encountering Workers AI errors, both Web and Android fall back seamlessly to <code>LocalSpotinAssistantAdapter</code>; SW v3 handles static/navigation caching while bypassing private routes.</li>
+              <li><strong>Pending / Future:</strong> Distributed edge rate limiting (KV/WAF), Android JVM/UI tests, replacing the release SHA-256 placeholder in <code>assetlinks.json</code>, and live GitHub Actions run links/badges (no fabricated coverage % or uptime SLAs).</li>
             </ul>
-            <div class="evidence-slot"><strong>Missing Evidence Slot:</strong> Attach a live <code>qa-smoke-test.yml</code> summary screenshot or sample Android release checksum log when ready.</div>
           </div>
         </details>
 
@@ -996,17 +1029,17 @@ html[data-theme="light"] .evidence-slot strong{color:#9d411c}
         <details class="uth-acc">
           <summary>
             <span class="uth-sum-left"><span class="uth-num">6</span>Deployment &amp; Infrastructure</span>
-            <span class="uth-sum-meta">Cloudflare · Appwrite SGP · GH Releases</span>
+            <span class="uth-sum-meta">Single Worker · Appwrite SGP · GH Releases</span>
             <span class="uth-chev">▾</span>
           </summary>
           <div class="uth-body">
             <div class="comp-grid" style="margin-top:0">
-              <div class="comp-card"><b>Cloudflare Worker Hosting</b><code>spotin.spotinmyapps.workers.dev</code> via <code>web/wrangler.jsonc</code> (<code>run_worker_first: ["/api/*"]</code>, static SPA <code>ASSETS</code> fallback, <code>env.AI</code> binding, <code>compatibility_date: 2026-12-18</code>).</div>
-              <div class="comp-card"><b>Appwrite Cloud (Singapore)</b><code>https://sgp.cloud.appwrite.io/v1</code> · TablesDB <code>spotin_db</code> (<code>6b2560ea0007d621f443</code>) kept within free-tier quotas by 2-hour pruning.</div>
-              <div class="comp-card"><b>Android APK Artifact</b>Latest direct release: <a href="https://github.com/SaiPogiri/spotin/releases/latest/download/spotin.apk" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>spotin.apk</code></a> + <code>.sha256</code> via GitHub Releases.</div>
-              <div class="comp-card"><b>Standalone Worker Note</b><code>workers/chat/</code> (<code>spotin-chat</code>) also exists with <code>ALLOWED_ORIGIN</code> CORS; production traffic routes through <code>web/src/worker.ts</code>.</div>
+              <div class="comp-card"><b>Single Cloudflare Worker</b>Live at <a href="https://spotin.spotinmyapps.workers.dev" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>spotin.spotinmyapps.workers.dev</code></a> via <code>web/src/worker.ts</code> serving static <code>ASSETS</code> + <code>/api/*</code>. Legacy duplicate <code>workers/chat/</code> has been removed.</div>
+              <div class="comp-card"><b>Appwrite Cloud (Singapore)</b>TablesDB <code>spotin_db</code> (<code>6b2560ea0007d621f443</code>) hosting public catalog tables (including <code>entertainment_items</code> with <code>language</code>, <code>platform</code>, and <code>idx_entertainment_language</code>) and <code>rowSecurity:true</code> user/social tables.</div>
+              <div class="comp-card"><b>Android Release Artifact</b>JDK 17, AGP <code>8.7.3</code>, Gradle <code>8.11.1</code> release build with R8 shrinking, temporary keystore cleanup via <code>if: always()</code>, and SHA-256 checksum APK (<a href="https://github.com/SaiPogiri/spotin/releases/latest/download/spotin.apk" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>spotin.apk</code></a>) via GitHub Releases.</div>
+              <div class="comp-card"><b>Source &amp; CI Runtime Pinning</b>Open-source repo <a href="https://github.com/SaiPogiri/spotin" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>SaiPogiri/spotin</code></a> gated by <code>ci.yml</code> using pinned actions (<code>checkout@v7</code>, <code>setup-node@v7</code>, <code>setup-java@v6</code>, <code>setup-gradle@v6</code>). Dependabot intentionally disabled to avoid PR/branch churn.</div>
             </div>
-            <div class="evidence-slot"><strong>Missing Evidence Slot:</strong> Add screenshots of the live Web PWA, Native Android app, Cloudflare Worker dashboard, or GitHub Release page (none fabricated).</div>
+            <div class="evidence-slot"><strong>Pending Evidence:</strong> Attach live GitHub Actions run links/badges and verified deployment screenshots when ready.</div>
           </div>
         </details>
 
@@ -1023,11 +1056,13 @@ html[data-theme="light"] .evidence-slot strong{color:#9d411c}
               <table class="uth-table">
                 <thead><tr><th>Decision</th><th>Rationale</th><th>Known Trade-off</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Native Compose (no WebView)</strong></td><td>Crisp Android UX, direct OkHttp timeout control, and clean offline caching</td><td>Higher cross-platform maintenance than a single WebView shell</td></tr>
-                  <tr><td><strong>Unified <code>web/src/worker.ts</code></strong></td><td>Same-origin <code>/api/chat</code> + <code>/api/events</code> with strict CSP and <code>ASSETS</code> fallback</td><td>In-memory rate limiter is per-isolate (KV/DO planned)</td></tr>
-                  <tr><td><strong>SW v3 private-path bypass</strong></td><td>Prevents stale or shared cached views of <code>/account</code>, <code>/sessions</code>, <code>/watchlists</code>, <code>/favorites</code></td><td>Authenticated pages require live connectivity for fresh reads</td></tr>
-                  <tr><td><strong>2-hour cron + aggressive pruning</strong></td><td>Sustains ₹0 free-tier Appwrite quotas with zero manual cleanup</td><td>Historical events older than 2h post-completion are purged</td></tr>
-                  <tr><td><strong>Workers AI + local fallback</strong></td><td>Free-tier generative answers with guaranteed reply during 429s or offline</td><td>Fallback answers are deterministic rather than LLM-generated</td></tr>
+                  <tr><td><strong>Single Cloudflare Worker</strong></td><td>Removed legacy duplicate <code>workers/chat/</code> and guarded against <code>web/public/_redirects</code> so static <code>ASSETS</code>, headers, <code>/api/chat</code>, and <code>/api/events</code> ship from one place</td><td>Per-IP in-memory limiter is per-isolate (KV/WAF planned)</td></tr>
+                  <tr><td><strong>Dependabot Disabled</strong></td><td>Avoids automated PR/branch churn on an actively evolving solo repo while pinning action runtimes (<code>@v6</code>/<code>@v7</code>)</td><td>Dependency upgrades are performed intentionally in batches</td></tr>
+                  <tr><td><strong>Zero-dependency <code>node:test</code></strong></td><td>Fast CI gate in <code>ci.yml</code> with zero extra test framework bloat or supply-chain overhead</td><td>Focused on core logic; Android JVM/UI tests still pending</td></tr>
+                  <tr><td><strong>R8 + Zero-Dep Keystore Crypto</strong></td><td>Smaller release APK footprint and AES-256-GCM session token encryption with legacy migration without extra crypto libraries</td><td>Final <code>assetlinks.json</code> SHA-256 placeholder still pending</td></tr>
+                  <tr><td><strong>SW v3 private-route bypass</strong></td><td>Prevents stale or shared cached copies of private user routes on shared devices</td><td>Private views require active connectivity for fresh reads</td></tr>
+                  <tr><td><strong>Shared <code>RETENTION_LIMITS</code> + Health Summary</strong></td><td>Single-source alignment keeps sync/cleanup in sync, sustains free-tier quotas, and alerts on failures via optional <code>ALERT_WEBHOOK_URL</code></td><td>Older expired events are pruned rather than archived long-term</td></tr>
+                  <tr><td><strong>Workers AI + local fallback</strong></td><td>Grounded city/language/mood/category answers with seamless fallback via <code>LocalSpotinAssistantAdapter</code></td><td>Offline/error fallback is deterministic rather than LLM-generated</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1036,7 +1071,7 @@ html[data-theme="light"] .evidence-slot strong{color:#9d411c}
       </div>
 
       <div class="prod-note">
-        <strong>Prototype Status (In Active Development):</strong> Spotin is not yet production-ready and is being actively upgraded with new features and ongoing testing. Decoupled adapter configuration is in place to simplify any future move from free-tier hosting to managed infrastructure.
+        <strong>Prototype Status (In Active Development):</strong> Spotin is an actively evolving prototype—not backed by fabricated uptime SLAs or live passing badges. Known pending items (distributed KV/WAF rate limiting, Android JVM/UI tests, final <code>assetlinks.json</code> SHA-256 fingerprint, and live CI run links) are listed transparently above.
       </div>
     </div>
   </article>
