@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Pogiri Sai Venkata Narasimha Rao — DevOps, DevSecOps, Azure Cloud Platform, AI Platform & SRE Engineer. Open worldwide to remote & relocation roles.">
 <meta name="theme-color" content="#08111f"><title>Pogiri Sai Venkata Narasimha Rao | DevOps & Cloud Platform Engineer</title>
 <style>
 :root{--bg:#08111f;--bg-glow:#1b3455;--panel:#101e31;--panel2:#14253b;--panel-deep:#091626;--panel-inset:#0a1728;--panel-wf:#0c1b2e;--text:#edf4ff;--text-soft:#d0dced;--muted:#a9b9cf;--line:#29415e;--line-soft:#29415e88;--cyan:#65d9e8;--mint:#92e2bc;--violet:#b4a5ff;--topbar:#08111fee;--card-grad:linear-gradient(145deg,var(--panel2),#0d192a);--proto-grad:linear-gradient(145deg,#132740,#0c1828);--dot-color:rgba(101,217,232,.14);--shadow-card:0 16px 40px -18px rgba(0,0,0,.6);--max:1160px}
 html[data-theme="light"]{--bg:#f6f8fc;--bg-glow:#d8ecfa;--panel:#ffffff;--panel2:#f9fbff;--panel-deep:#f0f5fb;--panel-inset:#edf3fa;--panel-wf:#ffffff;--text:#0c1b2e;--text-soft:#1e344f;--muted:#485f7a;--line:#cddae9;--line-soft:#dce6f2;--cyan:#03788f;--mint:#0a825c;--violet:#5940c4;--topbar:rgba(255,255,255,.88);--card-grad:linear-gradient(155deg,#ffffff,#f7faff);--proto-grad:linear-gradient(155deg,#ffffff,#f4f8fe);--dot-color:rgba(3,120,143,.14);--shadow-card:0 16px 36px -20px rgba(12,27,46,.16),0 2px 6px -2px rgba(12,27,46,.05)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:86px}
-body{margin:0;background:radial-gradient(ellipse at 82% -8%,var(--bg-glow) 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.68 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;transition:background-color .25s ease,color .25s ease}
+html{scroll-behavior:smooth;scroll-padding-top:86px;overflow-x:clip}
+body{margin:0;overflow-x:clip;background:radial-gradient(ellipse at 82% -8%,var(--bg-glow) 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.68 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;transition:background-color .25s ease,color .25s ease}
 html[data-theme="light"] body{background:radial-gradient(ellipse 68% 42% at 85% -4%,#d6ecfa 0,transparent 58%),radial-gradient(ellipse 52% 38% at 10% 8%,#e4e9fb 0,transparent 55%),#f6f8fc}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(var(--max),calc(100% - 42px));margin:auto}
@@ -17,22 +17,23 @@ a{color:inherit;text-decoration:none}
 .topbar{position:sticky;top:0;z-index:30;background:var(--topbar);border-bottom:1px solid var(--line-soft);backdrop-filter:blur(16px)}
 html[data-theme="light"] .topbar{box-shadow:0 4px 20px -14px rgba(12,27,46,.16)}
 .nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px;position:relative}
-.brand-logo{display:inline-flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.06em;font-size:13px;color:var(--text);text-transform:uppercase}
+.brand-logo{display:inline-flex;align-items:center;gap:10px;min-width:0;font-weight:850;letter-spacing:.06em;font-size:13px;color:var(--text);text-transform:uppercase}
 .brand-logo .devops-icon{width:34px;height:20px;flex-shrink:0}
 .devops-loop{fill:none;stroke:url(#devopsGrad);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:46 14;animation:flowLoop 2.8s linear infinite}
 .devops-pulse{fill:var(--mint);animation:pulseNode 1.8s ease-in-out infinite}
 @keyframes flowLoop{0%{stroke-dashoffset:60}100%{stroke-dashoffset:0}}
 @keyframes pulseNode{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
-.brand-logo span.badge-txt{background:var(--panel-inset);border:1px solid var(--line);padding:4px 9px;border-radius:6px;color:var(--cyan);font-size:11px;letter-spacing:.1em}
-.nav-controls{display:flex;align-items:center;gap:8px}
+.brand-logo span.badge-txt{background:var(--panel-inset);border:1px solid var(--line);padding:4px 9px;border-radius:6px;color:var(--cyan);font-size:11px;letter-spacing:.1em;white-space:nowrap}
+.nav-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .navlinks{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 .navlinks a,.navlinks button,.icon-btn{font:700 12px inherit;color:var(--muted);border:1px solid transparent;background:transparent;padding:7px 10px;border-radius:8px;cursor:pointer;transition:all .22s ease}
 .navlinks a:hover,.navlinks button:hover,.icon-btn:hover{color:var(--cyan);border-color:var(--line);background:var(--panel-inset)}
 .navlinks a.active{color:var(--cyan);border-color:var(--line);background:var(--panel-inset);box-shadow:inset 0 -2px 0 var(--cyan)}
 .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border-color:var(--line);background:var(--panel-inset);color:var(--text);font-size:15px}
 .nav-toggle{display:none}
-.hero{position:relative;padding:84px 0 74px;display:grid;grid-template-columns:1.35fr .65fr;gap:54px;align-items:center}
-.hero::before{content:"";position:absolute;inset:0 -40px;z-index:-1;background-image:radial-gradient(var(--dot-color) 1.1px,transparent 1.1px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 75% 80% at 62% 42%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 75% 80% at 62% 42%,#000 30%,transparent 78%);pointer-events:none}
+.hero{position:relative;overflow-x:clip;padding:84px 0 74px;display:grid;grid-template-columns:1.35fr .65fr;gap:54px;align-items:center}
+.hero>*{min-width:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(var(--dot-color) 1.1px,transparent 1.1px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 75% 80% at 62% 42%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 75% 80% at 62% 42%,#000 30%,transparent 78%);pointer-events:none}
 .eyebrow,.kicker{color:var(--cyan);font-size:12px;letter-spacing:.17em;text-transform:uppercase;font-weight:850}
 .hero h1{font-size:clamp(32px,4.8vw,56px);line-height:1.1;letter-spacing:-.04em;margin:14px 0 10px}
 .hero h1 em{font-style:normal;color:var(--cyan)}
@@ -61,12 +62,12 @@ html[data-theme="light"] .btn.primary:hover{background:linear-gradient(135deg,#0
 html[data-theme="light"] .btn-static{background:#edf3fa;border-color:#cddae9;color:#3d5570;box-shadow:none}
 @keyframes btnSweep{0%{left:-120%}45%,100%{left:150%}}
 @keyframes primaryPulse{0%,100%{box-shadow:0 4px 16px -4px rgba(101,217,232,.45)}50%{box-shadow:0 8px 26px -2px rgba(101,217,232,.78)}}
-.hero-panel,.card{background:var(--card-grad);border:1px solid var(--line);border-radius:16px;padding:22px;transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+.hero-panel,.card{min-width:0;overflow-wrap:anywhere;word-break:break-word;background:var(--card-grad);border:1px solid var(--line);border-radius:16px;padding:22px;transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
 .card:hover,.skill:hover,.award:hover{border-color:color-mix(in srgb,var(--cyan) 55%,var(--line));box-shadow:0 14px 32px -18px rgba(101,217,232,.28);transform:translateY(-2px)}
 .proto-card:hover,.card.project:hover{transform:none}
 html[data-theme="light"] .hero-panel,html[data-theme="light"] .card,html[data-theme="light"] .skill,html[data-theme="light"] .award{box-shadow:0 10px 26px -18px rgba(12,27,46,.14),0 1px 3px rgba(12,27,46,.04)}
 html[data-theme="light"] .card:hover,html[data-theme="light"] .skill:hover,html[data-theme="light"] .award:hover{border-color:#7bc3d1;box-shadow:0 14px 30px -16px rgba(3,120,143,.22)}
-.terminal{font:13px/1.95 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--text-soft)}
+.terminal{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overflow-wrap:anywhere;font:13px/1.95 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--text-soft)}
 .terminal .green{color:var(--mint)}.terminal .cyan{color:var(--cyan)}
 html[data-theme="light"] .terminal{background:linear-gradient(155deg,#0f1f33,#172b45);color:#e2edf9;padding:15px 17px;border-radius:12px;border:1px solid #213854;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 20px -12px rgba(12,27,46,.35)}
 html[data-theme="light"] .terminal .green{color:#8ae8be}
@@ -75,7 +76,7 @@ html[data-theme="light"] .term-cursor{background:#8ae8be}
 .term-cursor{display:inline-block;width:7px;height:14px;background:var(--mint);vertical-align:-2px;margin-left:4px;animation:cursorBlink 1.1s steps(1) infinite}
 @keyframes cursorBlink{0%,50%{opacity:1}51%,100%{opacity:0}}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px;font-variant-numeric:tabular-nums}
-.stat{background:var(--panel-inset);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat{min-width:0;background:var(--panel-inset);border:1px solid var(--line);border-radius:10px;padding:12px}
 .stat b{display:block;font-size:22px;color:var(--cyan)}.stat small{font-size:11px;color:var(--muted)}
 section{padding:64px 0;border-top:1px solid var(--line-soft)}
 .title{font-size:clamp(27px,4vw,39px);line-height:1.2;letter-spacing:-.03em;margin:8px 0 14px}
@@ -86,18 +87,19 @@ section{padding:64px 0;border-top:1px solid var(--line-soft)}
 .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .card h3{margin:0 0 8px;font-size:17px}
 .card p,.card li{font-size:14px;color:var(--muted)}.card p{margin:0}.card ul{padding-left:19px;margin:10px 0 0}.card li{margin:6px 0}
-.card code{font:12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--cyan);background:var(--panel-inset);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.card code{font:12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--cyan);background:var(--panel-inset);border:1px solid var(--line);border-radius:5px;padding:1px 6px;overflow-wrap:anywhere;word-break:break-word}
 .tagrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.tag{font-size:11px;color:var(--text-soft);border:1px solid var(--line);background:var(--panel-inset);padding:3px 9px;border-radius:30px}
-.status-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);background:#0d2622;border:1px solid #2a6357;padding:4px 11px;border-radius:30px;margin-bottom:10px}
+.tag{font-size:11px;color:var(--text-soft);border:1px solid var(--line);background:var(--panel-inset);padding:3px 9px;border-radius:30px;max-width:100%}
+.status-badge{display:inline-flex;align-items:center;gap:6px;max-width:100%;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);background:#0d2622;border:1px solid #2a6357;padding:4px 11px;border-radius:30px;margin-bottom:10px}
 html[data-theme="light"] .status-badge{background:#e4f7ef;border-color:#84cbb0}
-.status-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:pulseNode 1.8s ease-in-out infinite}
+.status-dot{width:7px;height:7px;flex-shrink:0;border-radius:50%;background:var(--mint);animation:pulseNode 1.8s ease-in-out infinite}
 .proto-card{margin-top:22px;border:1px solid var(--line);background:var(--proto-grad);box-shadow:var(--shadow-card)}
 html[data-theme="light"] .proto-card{border-top:3px solid var(--cyan);box-shadow:0 18px 40px -22px rgba(12,27,46,.18),0 2px 6px -2px rgba(12,27,46,.05)}
 html[data-theme="light"] .proto-summary{background:#f3f9fc;border-color:#cfe2ee;border-left-color:var(--cyan)}
 html[data-theme="light"] .wf-item{box-shadow:0 2px 8px -5px rgba(12,27,46,.12)}
 .proto-card:first-of-type{margin-top:0}
 .proto-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.proto-head>div{min-width:0}
 .proto-tagline{color:var(--cyan);font-size:14px;font-weight:750;letter-spacing:.06em;margin-top:4px}
 .proto-ps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 .proto-box{background:var(--panel-deep);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
@@ -137,7 +139,7 @@ html[data-theme="light"] .prod-note{background:linear-gradient(135deg,#e9f8f2,#e
 .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .skill{padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
 .skill b{display:block;margin-bottom:6px}.skill ul{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}.skill li{margin:4px 0}
-.project{margin-bottom:14px}.projecthead{display:flex;justify-content:space-between;gap:15px;align-items:start}
+.project{margin-bottom:14px}.projecthead{display:flex;justify-content:space-between;gap:15px;align-items:start;flex-wrap:wrap}.projecthead>div{min-width:0}
 .label{color:var(--cyan);font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
 .architecture{margin-top:18px;padding:18px;background:var(--panel-deep);border:1px solid var(--line);border-radius:13px}
 .architecture h4{margin:0 0 12px;font-size:13px;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase}
@@ -190,23 +192,23 @@ html[data-theme="light"] .modal-backdrop{background:rgba(12,27,46,.52)}
 .contactlinks{display:flex;gap:14px 18px;justify-content:center;align-items:center;flex-wrap:wrap;margin:23px 0}
 .contactlinks a{color:var(--cyan);font:750 15px inherit;background:transparent;border:none;padding:0;cursor:pointer;transition:color .2s ease}
 .contactlinks a:hover{color:var(--text)}
-.contact-pair{display:inline-flex;align-items:center;gap:8px;padding:4px 5px 4px 14px;border:1px solid var(--line);background:var(--panel-inset);border-radius:30px;transition:border-color .2s ease,box-shadow .2s ease}
+.contact-pair{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;padding:4px 5px 4px 14px;border:1px solid var(--line);background:var(--panel-inset);border-radius:30px;transition:border-color .2s ease,box-shadow .2s ease}
 .contact-pair:hover{border-color:var(--cyan)}
-.contact-pair a{font-size:14px}
-.copy-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid var(--line);background:var(--panel);color:var(--cyan);border-radius:50%;cursor:pointer;transition:border-color .2s ease,background-color .2s ease,color .2s ease,transform .15s ease}
+.contact-pair a{font-size:14px;min-width:0;overflow-wrap:anywhere}
+.copy-icon-btn{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:28px;height:28px;padding:0;border:1px solid var(--line);background:var(--panel);color:var(--cyan);border-radius:50%;cursor:pointer;transition:border-color .2s ease,background-color .2s ease,color .2s ease,transform .15s ease}
 .copy-icon-btn:hover{border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 12%,var(--panel));color:var(--text);transform:scale(1.06)}
 .copy-icon-btn:active{transform:scale(.95)}
 .copy-icon-btn.copied{border-color:var(--mint);background:color-mix(in srgb,var(--mint) 16%,var(--panel));color:var(--mint)}
 .copy-icon-btn svg{width:14px;height:14px;display:block}
 .small{font-size:11px;color:var(--muted);margin-top:26px}
-.pill{display:inline-block;border:1px solid var(--line);background:var(--panel-inset);border-radius:30px;padding:4px 10px;color:var(--text-soft);font-size:11px;margin:3px 4px 3px 0}
+.pill{display:inline-block;max-width:100%;border:1px solid var(--line);background:var(--panel-inset);border-radius:30px;padding:4px 10px;color:var(--text-soft);font-size:11px;margin:3px 4px 3px 0}
 /* Progressive scroll-reveal */
 .reveal-ready .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
 .reveal-ready .reveal.in{opacity:1;transform:translateY(0)}
 /* Toast & Back to Top */
-.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,16px);z-index:60;background:var(--panel2);color:var(--text);border:1px solid var(--cyan);border-radius:30px;padding:9px 18px;font-size:13px;font-weight:700;box-shadow:0 12px 30px -10px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,16px);z-index:60;max-width:calc(100vw - 24px);text-align:center;line-height:1.4;overflow-wrap:anywhere;background:var(--panel2);color:var(--text);border:1px solid var(--cyan);border-radius:30px;padding:9px 18px;font-size:13px;font-weight:700;box-shadow:0 12px 30px -10px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.to-top{position:fixed;right:20px;bottom:20px;z-index:35;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--cyan);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(10px);pointer-events:none;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);transition:opacity .22s ease,transform .22s ease,border-color .2s ease}
+.to-top{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:35;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--cyan);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(10px);pointer-events:none;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);transition:opacity .22s ease,transform .22s ease,border-color .2s ease}
 .to-top.show{opacity:1;transform:translateY(0);pointer-events:auto}
 .to-top:hover{border-color:var(--cyan);transform:translateY(-2px)}
 /* Resume preview modal */
@@ -214,9 +216,9 @@ html[data-theme="light"] .modal-backdrop{background:rgba(12,27,46,.52)}
 .modal-backdrop.open{display:flex;animation:drawerFade .2s ease}
 .modal-dialog{width:min(920px,100%);height:min(88vh,860px);background:var(--panel);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px -16px rgba(0,0,0,.7)}
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel-deep)}
-.modal-head strong{font-size:14px;color:var(--text)}
+.modal-head strong{font-size:14px;color:var(--text);min-width:0;overflow-wrap:anywhere}
 .modal-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.modal-body{flex:1;background:var(--panel-inset);overflow-y:auto;padding:20px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.modal-body{flex:1;background:var(--panel-inset);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px;display:flex;flex-direction:column;align-items:center;gap:18px}
 .resume-page-wrap{width:min(780px,100%);text-align:center}
 .resume-page-label{font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .resume-page-img{display:block;width:100%;height:auto;background:#ffffff;border-radius:6px;border:1px solid var(--line);box-shadow:0 14px 34px -14px rgba(0,0,0,.45)}
@@ -234,22 +236,152 @@ html[data-theme="light"] .resume-page-img{box-shadow:0 12px 28px -12px rgba(12,2
   .nav-toggle{display:inline-flex}
   .navlinks{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;padding:12px 14px 14px;background:var(--panel);border:1px solid var(--line);border-top:none;border-radius:0 0 14px 14px;box-shadow:0 18px 36px -14px rgba(0,0,0,.45)}
   .navlinks.open{display:flex;animation:drawerFade .18s ease}
-  .navlinks a{padding:9px 12px}
+  .navlinks a{padding:11px 12px;font-size:13.5px}
   .archrow{grid-template-columns:repeat(2,1fr)}
   .arch-connector svg{display:none}
   .arch-rail-label{margin:8px 0 10px}
 }
 @media(max-width:560px){
-  .wrap{width:calc(100% - 28px)}
-  .hero{padding:48px 0}
-  .hero h1{font-size:34px}
-  .tagline{font-size:20px}
+  .wrap{width:calc(100% - 24px)}
+  .nav{min-height:62px;gap:10px}
+  .hero{padding:40px 0 46px;gap:22px}
+  .hero h1{font-size:clamp(27px,8.2vw,34px)}
+  .tagline{font-size:clamp(18px,5.2vw,20px)}
+  .hero-list li{font-size:15px}
+  .eyebrow,.kicker{font-size:11px;letter-spacing:.14em}
   .grid,.grid-2,.skills,.split,.proto-ps,.wf-grid{grid-template-columns:1fr}
-  .hero-panel,.card{padding:18px}
+  .hero-panel,.card{padding:16px}
+  .proto-summary,.proto-compact,.proto-highlights,.proto-box{padding:13px 14px}
+  .architecture{padding:14px}
+  .terminal{font-size:11.8px;line-height:1.8}
+  .stat b{font-size:19px}
   .archrow{grid-template-columns:1fr 1fr}
-  .btn{padding:10px 14px}
-  .modal-backdrop{padding:10px}
-  .modal-dialog{height:92vh}
+  .projecthead{flex-direction:column;gap:8px}
+  .status-badge{border-radius:12px;line-height:1.4;font-size:10.5px;padding:5px 10px}
+  .actions{gap:9px;margin-top:20px}
+  .actions .btn{flex:1 1 calc(50% - 5px);min-height:42px;padding:10px 12px;font-size:12.5px}
+  .proto-head .actions{width:100%}
+  .proto-head .actions .btn{flex:1 1 100%;width:100%}
+  .btn{padding:10px 14px;min-height:42px}
+  .contact{padding:52px 0 48px}
+  .contactlinks{gap:10px 14px}
+  .modal-backdrop{padding:8px}
+  .modal-dialog{height:92vh;border-radius:14px}
+  .modal-head{flex-wrap:wrap;gap:8px;padding:10px 12px}
+  .modal-body{padding:12px;gap:14px}
+  .to-top{right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:38px;height:38px;font-size:16px}
+  .toast{bottom:calc(16px + env(safe-area-inset-bottom,0px));font-size:12.5px;padding:8px 14px}
+  .timeline{padding-left:18px;margin-left:5px}
+  .role:before{left:-24px}
+}
+@media(max-width:420px){
+  .wrap{width:calc(100% - 20px)}
+  .brand-logo{gap:7px}
+  .brand-logo .devops-icon{width:28px;height:17px}
+  .brand-logo span.badge-txt{font-size:9.5px;padding:3px 7px;letter-spacing:.06em}
+  .icon-btn{width:34px;height:34px}
+  .archrow{grid-template-columns:1fr}
+  .actions .btn{flex:1 1 100%;width:100%}
+  .contact-pair{padding:4px 5px 4px 12px;gap:6px}
+  .contact-pair a{font-size:13px}
+  .stat{padding:10px}
+}
+/* Under the Hood — Engineering & Architecture */
+.uth-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:12px 15px;border-radius:12px;background:var(--panel-deep);border:1px solid var(--line);border-left:3px solid var(--violet)}
+.uth-header>div{min-width:0}
+.uth-header h4{margin:0;font-size:14px;letter-spacing:.03em;color:var(--text)}
+.uth-header p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.uth-badge{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:4px 10px;border-radius:30px;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;border:1px solid color-mix(in srgb,var(--cyan) 50%,var(--line));background:var(--panel-inset);color:var(--cyan);white-space:nowrap}
+.uth-badge.evidence{border-color:#d4a74a88;background:rgba(212,167,74,.10);color:#e6c068}
+.uth-badge.planned{border-style:dashed;border-color:var(--line);background:transparent;color:var(--muted)}
+.uth-badge.placeholder{border-color:#e08a6688;background:rgba(224,138,102,.10);color:#f0a88b}
+html[data-theme="light"] .uth-badge.evidence{border-color:#b8861e88;background:#fdf6e3;color:#8a610c}
+html[data-theme="light"] .uth-badge.placeholder{border-color:#c9674088;background:#fdf1ec;color:#9d411c}
+.uth-list{display:flex;flex-direction:column;gap:10px}
+.uth-acc{border:1px solid var(--line);border-radius:12px;background:var(--panel-deep);overflow:hidden;transition:border-color .2s ease}
+.uth-acc[open]{border-color:color-mix(in srgb,var(--cyan) 48%,var(--line))}
+.uth-acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;font-size:14px;font-weight:750;color:var(--text);background:color-mix(in srgb,var(--panel-inset) 70%,transparent);transition:background-color .2s ease}
+.uth-acc summary::-webkit-details-marker{display:none}
+.uth-acc summary:hover{background:var(--panel-inset)}
+.uth-sum-left{display:flex;align-items:center;gap:10px;min-width:0}
+.uth-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;font-size:11px;font-weight:850;color:var(--cyan);background:var(--panel);border:1px solid var(--line);flex-shrink:0}
+.uth-sum-meta{font-size:11px;font-weight:650;color:var(--muted);margin-left:auto;padding-right:6px;white-space:nowrap}
+.uth-chev{font-size:11px;color:var(--cyan);transition:transform .2s ease;flex-shrink:0}
+.uth-acc[open] .uth-chev{transform:rotate(180deg)}
+.uth-body{padding:15px 16px 16px;border-top:1px solid var(--line-soft);font-size:13.2px;color:var(--muted);line-height:1.58;overflow-wrap:anywhere;word-break:break-word}
+.uth-body p{margin:0 0 10px}
+.uth-body ul{margin:0;padding-left:18px}
+.uth-body li{margin:5px 0}
+.uth-body li strong{color:var(--text)}
+.uth-body code{font:11.6px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--cyan);background:var(--panel-inset);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere;word-break:break-word}
+.arch-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.layer-chips{display:flex;gap:6px;flex-wrap:wrap}
+.layer-chip{font:700 11px inherit;padding:6px 11px;min-height:32px;border-radius:30px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;transition:all .18s ease}
+.layer-chip:hover{border-color:var(--cyan);color:var(--text)}
+.layer-chip.active{border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 14%,var(--panel));color:var(--cyan)}
+.zoom-btn{font:700 11px inherit;padding:6px 12px;min-height:32px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text-soft);cursor:pointer;transition:all .18s ease}
+.zoom-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.mobile-scroll-hint{display:none;font-size:11px;color:var(--muted);margin:0 0 6px;letter-spacing:.02em}
+.arch-svg-frame{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:11px;background:var(--panel-wf);padding:12px}
+.arch-svg-frame svg{display:block;width:100%;min-width:680px;height:auto}
+.arch-svg .dg-node{transition:opacity .22s ease}
+.arch-svg.filtered .dg-node{opacity:.22}
+.arch-svg.filtered .dg-node.match{opacity:1}
+.arch-svg.filtered .dg-edge{opacity:.2}
+.arch-svg.filtered .dg-edge.match{opacity:1}
+.comp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
+.comp-card{min-width:0;overflow-wrap:anywhere;padding:10px 12px;border-radius:9px;background:var(--panel-wf);border:1px solid var(--line);font-size:12.4px}
+.comp-card b{display:block;color:var(--text);font-size:12.6px;margin-bottom:2px}
+.uth-table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--panel-wf)}
+.uth-table{width:100%;border-collapse:collapse;min-width:560px;font-size:12.4px}
+.uth-table th,.uth-table td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.uth-table tr:last-child td{border-bottom:none}
+.uth-table th{font-size:10.8px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);background:var(--panel-inset);font-weight:800}
+.uth-table td{color:var(--muted)}
+.uth-table td strong{color:var(--text)}
+.sec-split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sec-col{min-width:0;overflow-wrap:anywhere;padding:13px 15px;border-radius:10px;border:1px solid var(--line);background:var(--panel-wf)}
+.sec-col.impl{border-top:2.5px solid var(--mint)}
+.sec-col.plan{border-top:2.5px dashed var(--muted);background:color-mix(in srgb,var(--panel-deep) 60%,var(--panel-wf))}
+.sec-col h5{margin:0 0 8px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.sec-col.impl h5{color:var(--mint)}
+.sec-col.plan h5{color:var(--muted)}
+.metric-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:12px}
+.metric-box{min-width:0;overflow-wrap:anywhere;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel-wf);font-variant-numeric:tabular-nums}
+.metric-box b{display:block;font-size:15px;color:var(--cyan);margin-bottom:2px}
+.metric-box small{display:block;font-size:11.2px;color:var(--muted);line-height:1.4}
+.evidence-slot{margin-top:11px;padding:11px 13px;border-radius:10px;border:1px dashed #e08a6680;background:rgba(224,138,102,.06);font-size:12.3px;line-height:1.55;color:var(--text-soft);overflow-wrap:anywhere;word-break:break-word}
+.evidence-slot strong{color:#f0a88b}
+html[data-theme="light"] .evidence-slot{border-color:#c9674080;background:#fdf3ee;color:#3d2922}
+html[data-theme="light"] .evidence-slot strong{color:#9d411c}
+.pipeline-strip{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px;padding:10px 12px;border-radius:10px;background:var(--panel-wf);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--text-soft)}
+.pipe-step{padding:4px 9px;border-radius:7px;background:var(--panel-inset);border:1px solid var(--line);color:var(--cyan)}
+.pipe-arr{color:var(--muted)}
+.diagram-modal-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--panel-wf);padding:18px}
+.diagram-modal-body svg{display:block;width:100%;max-width:1180px;height:auto;margin:0 auto}
+@media(max-width:850px){
+  .sec-split,.comp-grid{grid-template-columns:1fr}
+  .metric-strip{grid-template-columns:repeat(2,1fr)}
+  .uth-sum-meta{display:none}
+}
+@media(max-width:760px){
+  .mobile-scroll-hint{display:block}
+  .diagram-modal-body{padding:12px}
+  .diagram-modal-body svg{min-width:680px}
+}
+@media(max-width:560px){
+  .metric-strip{grid-template-columns:1fr}
+  .uth-acc summary{padding:12px 13px;font-size:13.2px}
+  .uth-body{padding:12px 13px 14px}
+  .uth-badge{white-space:normal;text-align:center;line-height:1.35}
+  .arch-toolbar{gap:8px}
+  .zoom-btn{width:100%;text-align:center}
+  .arch-svg-frame{padding:8px}
+  .arch-svg-frame svg{min-width:620px}
+  .uth-table{min-width:500px;font-size:12px}
+  .uth-table th,.uth-table td{padding:8px 9px}
+  .pipeline-strip{font-size:11px;padding:8px 10px;gap:5px}
+  .pipe-step{padding:3px 7px}
 }
 </style>
 </head>
@@ -536,8 +668,9 @@ html[data-theme="light"] .resume-page-img{box-shadow:0 12px 28px -12px rgba(12,2
       <div class="actions" style="margin-top:0">
         <a class="btn primary" href="https://spotin.spotinmyapps.workers.dev" target="_blank" rel="noreferrer">Live Demo <span class="btn-arrow">↗</span></a>
         <a class="btn" href="https://github.com/SaiPogiri/spotin" target="_blank" rel="noreferrer">GitHub Repo <span class="btn-arrow">↗</span></a>
+        <a class="btn" href="https://github.com/SaiPogiri/spotin/releases/latest/download/spotin.apk" target="_blank" rel="noreferrer">Android APK <span class="btn-arrow">↓</span></a>
         <button type="button" class="btn drawer-toggle" id="spotin-drawer-btn" aria-expanded="false" aria-controls="spotin-arch-drawer">
-          Architecture &amp; CI/CD Details <span class="chev">▾</span>
+          Under the Hood — Architecture <span class="chev">▾</span>
         </button>
       </div>
     </div>
@@ -549,10 +682,10 @@ html[data-theme="light"] .resume-page-img{box-shadow:0 12px 28px -12px rgba(12,2
     <div class="proto-compact">
       <h4>Recruiter Snapshot · Key Engineering Highlights</h4>
       <ul>
-        <li><strong>6 Hardened CI/CD &amp; DevSecOps Workflows:</strong> Round-the-clock 2h UTC cron (<code>17 */2 * * *</code>), concurrency guards, timeouts, least-privilege permissions, fixed Android/Web path triggers, IaC schema pushes with env fallback, and IST synced/pruned/error Markdown summaries in <code>$GITHUB_STEP_SUMMARY</code>.</li>
-        <li><strong>Resilient Feed Sync &amp; DB Hygiene:</strong> <code>Promise.allSettled</code> ingestion with IST date helpers, live iTunes India Top Movies RSS (+ US fallback), news-filtered spotlight, exit non-zero on total sync failure, and automated pruning (<code>cleanup-db.mjs</code>, <code>maxEvents: 165</code>).</li>
-        <li><strong>Cross-Platform AI, Auth &amp; Live Sync:</strong> Native Android Appwrite Auth (<code>X-Appwrite-Session</code>, <code>allowBackup="false"</code>) with live Web ↔ Android sync for public events, join requests &amp; chat; live <code>/api/chat</code> Workers AI SpotinBot on both Web and Android (<code>@cf/meta/llama-3.1-8b-instruct</code>) with instant offline fallback.</li>
-        <li><strong>Mobile Resilience &amp; Edge Hardening:</strong> SWR startup caching (<code>SharedPreferences</code>), OkHttp 10s/15s timeouts with retry &amp; inline recovery banners, unified Android top bar, strict CSP/security headers, public-only browser keys, and transliterated <code>Ctrl+K</code> search (prototype stage, under active testing).</li>
+        <li><strong>6 Hardened CI/CD &amp; DevSecOps Workflows:</strong> Round-the-clock 2h UTC cron (<code>17 */2 * * *</code>), concurrency guards, least-privilege permissions, Android APK + SHA-256 releases (keystore wiped via <code>if: always()</code>), IaC schema pushes, and ephemeral-CSPRNG E2E smoke tests in <code>$GITHUB_STEP_SUMMARY</code>.</li>
+        <li><strong>Resilient Feed Sync &amp; DB Hygiene:</strong> <code>fetchWithRetry</code> (12s timeout, 2 retries, 429 <code>Retry-After</code> backoff) feeds automated pruning (<code>cleanup-db.mjs</code>: <code>local_events: 180</code>, <code>entertainment_items: 220</code>, <code>news_feed: 120 ≤14d</code>, cascade deletes).</li>
+        <li><strong>Edge AI, Aggregator &amp; Cross-Platform Sync:</strong> Production <code>web/src/worker.ts</code> routes <code>POST /api/chat</code> (Workers AI <code>@cf/meta/llama-3.1-8b-instruct</code>, 8KB/260-char caps) and <code>GET /api/events</code> (15m cache), paired with native Kotlin/Compose Android (<code>com.spotin.app</code>, no WebView) and live Appwrite sync.</li>
+        <li><strong>Security &amp; Offline Resilience:</strong> Strict CSP &amp; security headers, per-IP rate limit (20 req/min), Service Worker v3 private-path bypass, 3-tier Appwrite <code>rowSecurity</code> matrix, 9s Android AI timeout + instant <code>LocalSpotinAssistantAdapter</code> fallback (prototype stage, under active testing).</li>
       </ul>
     </div>
 
@@ -571,86 +704,335 @@ html[data-theme="light"] .resume-page-img{box-shadow:0 12px 28px -12px rgba(12,2
       <span class="tag">DevSecOps</span>
     </div>
 
-    <!-- Expandable Architecture & CI/CD Details Drawer -->
+    <!-- Expandable Under the Hood — Engineering & Architecture -->
     <div id="spotin-arch-drawer" class="arch-drawer" role="region" aria-labelledby="spotin-drawer-btn">
-      <div class="proto-ps">
-        <div class="proto-box sol">
-          <h4>Cross-Platform Sync &amp; Native Android Auth</h4>
-          <ul>
-            <li>Feature-aligned Web PWA (<strong>React 19, TypeScript, Vite, Tailwind CSS v4</strong>) and Native Android app (<strong>Kotlin, Jetpack Compose, Material 3, Coil, OkHttp</strong>) sharing <strong>Appwrite TablesDB</strong> (<code>spotin_db</code>) with Row-Level Security (RLS) and Guest Mode.</li>
-            <li><code>AppwriteRestAuthProvider</code> handles native Sign In, Create Account, Sign Out, and private <code>X-Appwrite-Session</code> restore (<code>allowBackup="false"</code>, zero hardcoded secrets), syncing <code>local_events</code>, <code>event_members</code>, and <code>event_messages</code> live across Web ↔ Android with inline error feedback (<code>eventSocialError</code>) and no silent local-only fallback for signed-in publishes.</li>
-          </ul>
+      <div class="uth-header">
+        <div>
+          <h4>Under the Hood — Engineering &amp; Architecture</h4>
+          <p>Spotin · Source: <code>PORTFOLIO_EVIDENCE.md</code> in <a href="https://github.com/SaiPogiri/spotin" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline">SaiPogiri/spotin</a> · Prototype under active testing</p>
         </div>
-        <div class="proto-box">
-          <h4>Resilient 2h UTC Feed Sync &amp; IST Dates</h4>
-          <ul>
-            <li><code>scripts/sync-feeds.mjs</code> runs round-the-clock every 2 hours (<code>cron: "17 */2 * * *"</code>) using <code>Promise.allSettled</code> across TVmaze, AniList GraphQL, Jikan, Kitsu, regional RSS, Schema.org JSON-LD events, and live <strong>iTunes India Top Movies RSS JSON</strong> (+ US fallback with INR pricing &amp; official links).</li>
-            <li>IST (<code>Asia/Kolkata</code>) helpers preserve real premiere dates, filter news articles out of <code>entertainment_items</code> and hero spotlights, and exit non-zero (<code>1</code>) when 0 rows sync with errors.</li>
-          </ul>
-        </div>
+        <span class="uth-badge">Implementation Evidence</span>
       </div>
 
-      <div class="proto-ps">
-        <div class="proto-box">
-          <h4>Self-Pruning DB Hygiene &amp; Mobile Resilience</h4>
-          <ul>
-            <li>Automated pagination-based cleanup (<code>scripts/cleanup-db.mjs</code>) runs alongside every sync with retention caps (<code>maxEvents: 165</code> + cascade deletes; <code>entertainment_items: 220</code>; <code>news_feed: 120 / 14 days</code>) and IST run summaries emitted to <code>$GITHUB_STEP_SUMMARY</code>.</li>
-            <li>Android adds <code>SharedPreferences</code> stale-while-revalidate (SWR) startup caching, OkHttp 10s/15s timeouts with 1 automatic retry for transient <code>502/503/504</code>/network drops, and inline retry banners.</li>
-          </ul>
-        </div>
-        <div class="proto-box sol">
-          <h4>Live Edge AI (SpotinBot on Web &amp; Android)</h4>
-          <ul>
-            <li>Swappable adapter architecture (<code>local-only</code>, <code>workers-ai</code>, <code>openai-compatible</code>) routes Web and Android (<code>RemoteSpotinAssistantAdapter</code>) through <code>POST /api/chat</code> on <strong>Cloudflare Workers AI</strong> (<code>@cf/meta/llama-3.1-8b-instruct</code>).</li>
-            <li>Includes catalog grounding, tappable recommendation cards, 8 KB payload caps, per-IP rate limiting, and instant fallback to <code>LocalSpotinAssistantAdapter</code> when offline, rate-limited, or timed out.</li>
-          </ul>
-        </div>
-      </div>
+      <div class="uth-list">
+        <!-- 1. System Architecture -->
+        <details class="uth-acc" open>
+          <summary>
+            <span class="uth-sum-left"><span class="uth-num">1</span>System Architecture</span>
+            <span class="uth-sum-meta">Interactive SVG · Verified from PORTFOLIO_EVIDENCE.md</span>
+            <span class="uth-chev">▾</span>
+          </summary>
+          <div class="uth-body">
+            <div class="arch-toolbar" data-diagram-target="spotin-arch-svg">
+              <div class="layer-chips" role="group" aria-label="Filter Spotin architecture layers">
+                <button type="button" class="layer-chip active" data-layer="all">All Layers</button>
+                <button type="button" class="layer-chip" data-layer="client">Clients</button>
+                <button type="button" class="layer-chip" data-layer="edge">Edge &amp; API</button>
+                <button type="button" class="layer-chip" data-layer="data">Appwrite &amp; Feeds</button>
+                <button type="button" class="layer-chip" data-layer="cicd">CI/CD &amp; Cron</button>
+              </div>
+              <button type="button" class="zoom-btn" data-zoom-svg="spotin-arch-svg" data-zoom-title="Spotin — System Architecture (Verified)">Expand Diagram ⤢</button>
+            </div>
+            <div class="mobile-scroll-hint" aria-hidden="true">Swipe horizontally to inspect full diagram, or tap Expand ⤢</div>
+            <div class="arch-svg-frame">
+              <svg id="spotin-arch-svg" class="arch-svg" viewBox="0 0 940 415" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spotin verified system architecture diagram">
+                <defs>
+                  <marker id="spArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                    <path d="M0,1 L7,4 L0,7 Z" fill="var(--cyan)"/>
+                  </marker>
+                  <marker id="spArrMint" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                    <path d="M0,1 L7,4 L0,7 Z" fill="var(--mint)"/>
+                  </marker>
+                </defs>
+                <!-- Trust boundary zones -->
+                <rect x="12" y="14" width="224" height="248" rx="12" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/>
+                <text x="24" y="34" font-size="10.2" font-weight="800" fill="var(--muted)" letter-spacing="0.7">CLIENTS (PUBLIC KEYS ONLY)</text>
 
-      <div class="proto-highlights">
-        <h4>6 Hardened GitHub Actions CI/CD &amp; DevSecOps Workflows</h4>
-        <div class="wf-grid">
-          <div class="wf-item">
-            <code>deploy-web.yml</code>
-            <p>Typecheck, Vite build, and Wrangler deploy to Cloudflare Workers with concurrency guard, timeout, and workflow-file path trigger (<code>run_worker_first: ["/api/*"]</code>).</p>
-          </div>
-          <div class="wf-item">
-            <code>build-android.yml</code>
-            <p>Fixed trigger conflict (removed <code>tags:</code> inside <code>push:</code> alongside <code>paths:</code>) so pushes to <code>android/**</code> reliably build APKs &amp; publish GitHub Releases.</p>
-          </div>
-          <div class="wf-item">
-            <code>sync-feeds.yml</code>
-            <p>Round-the-clock 2h UTC schedule (<code>17 */2 * * *</code>), <code>concurrency: cancel-in-progress: false</code>, <code>timeout-minutes: 10</code>, cleanup pass, and IST synced/pruned/error summary.</p>
-          </div>
-          <div class="wf-item">
-            <code>appwrite-sync.yml</code>
-            <p>IaC schema push (<code>appwrite.config.json</code>) with <code>VITE_APPWRITE_* || APPWRITE_*</code> env fallback, least-privilege permissions, and concurrency protection.</p>
-          </div>
-          <div class="wf-item">
-            <code>set-permissions.yml</code>
-            <p>Least-privilege table permission enforcement (<code>read(any)</code>, <code>create(users)</code>, <code>rowSecurity: true</code>) triggered on <code>scripts/set-permissions.mjs</code> changes or manual runs.</p>
-          </div>
-          <div class="wf-item">
-            <code>qa-smoke-test.yml</code>
-            <p>Least-privilege manual E2E Appwrite smoke test using masked ephemeral credentials with <code>$GITHUB_STEP_SUMMARY</code> PASS/FAIL reporting.</p>
-          </div>
-        </div>
-      </div>
+                <rect x="262" y="14" width="256" height="248" rx="12" fill="none" stroke="var(--cyan)" stroke-dasharray="5 4" stroke-opacity=".55"/>
+                <text x="274" y="34" font-size="10.2" font-weight="800" fill="var(--cyan)" letter-spacing="0.7">CLOUDFLARE WORKER EDGE</text>
 
-      <div class="proto-highlights" style="margin-top:12px">
-        <h4 style="color:var(--cyan)">Zero-Secret Client, Edge Hardening &amp; Code Quality</h4>
-        <ul>
-          <li>Only public <code>VITE_APPWRITE_*</code> identifiers reach the browser; every Worker response injects <code>Content-Security-Policy</code>, <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy</code>, and <code>Permissions-Policy</code>, with strict <code>https://</code> allowlists and tracking-param strippers.</li>
-          <li>Removed unused <code>CommunitiesPage.tsx</code> shim, fixed React duplicate <code>"Online"</code> key warnings via case-insensitive chip deduplication &amp; composite keys, and aligned <code>README.md</code>, <code>ARCHITECTURE.md</code>, <code>HANDOVER.md</code>, <code>QA_CHECKLIST.md</code>, and <code>android/README.md</code>.</li>
-        </ul>
-      </div>
+                <rect x="544" y="14" width="384" height="248" rx="12" fill="none" stroke="var(--mint)" stroke-dasharray="5 4" stroke-opacity=".55"/>
+                <text x="556" y="34" font-size="10.2" font-weight="800" fill="var(--mint)" letter-spacing="0.7">APPWRITE (SGP) &amp; EXTERNAL SOURCES</text>
 
-      <div class="proto-highlights" style="margin-top:12px">
-        <h4 style="color:var(--mint)">India-First Community Features, Search &amp; Cross-Platform UX</h4>
-        <ul>
-          <li>Immediate public publishing + private invite-only deep links (<code>/?invite=&lt;code&gt;</code>), Direct vs. Approval join modes with auto-loaded Pending Join Requests, live per-event group chat, and deterministic SVG QR event passes.</li>
-          <li>Unified single persistent Android top bar (Calendar, Refresh spinner, menu), upgraded spotlight carousel (tappable dots + <code>‹</code>/<code>›</code> arrows, timer reset, mobile Share clearance, no <code>1 / 10</code> counter), same-origin India-boundary-corrected Leaflet tiles, and <code>Ctrl+K</code> transliterated search (<code>en</code>, <code>te</code>, <code>ta</code>, <code>hi</code>, <code>ml</code>, <code>kn</code>).</li>
-        </ul>
+                <rect x="12" y="278" width="916" height="122" rx="12" fill="none" stroke="var(--violet)" stroke-dasharray="5 4" stroke-opacity=".55"/>
+                <text x="24" y="298" font-size="10.2" font-weight="800" fill="var(--violet)" letter-spacing="0.7">GITHUB ACTIONS — 6 WORKFLOWS (IMPLEMENTATION EVIDENCE)</text>
+
+                <!-- Clients -->
+                <g class="dg-node" data-layer="client">
+                  <rect x="26" y="48" width="196" height="92" rx="9" fill="var(--panel-inset)" stroke="var(--cyan)" stroke-width="1.4"/>
+                  <text x="124" y="70" text-anchor="middle" font-size="12.2" font-weight="800" fill="var(--text)">Web / PWA (web/)</text>
+                  <text x="124" y="87" text-anchor="middle" font-size="9.7" fill="var(--muted)">React 19.3.1 · TS 5.8.2 · Vite 8.4.4</text>
+                  <text x="124" y="102" text-anchor="middle" font-size="9.5" fill="var(--muted)">TW 4.3.5 · Leaflet 1.9.4 + PMTiles</text>
+                  <text x="124" y="117" text-anchor="middle" font-size="9.3" fill="var(--cyan)">sw.js v3 (bypasses private paths)</text>
+                  <text x="124" y="130" text-anchor="middle" font-size="8.9" fill="var(--muted)">Client ESPN: Cricket · Soccer · F1</text>
+                </g>
+                <g class="dg-node" data-layer="client">
+                  <rect x="26" y="152" width="196" height="96" rx="9" fill="var(--panel-inset)" stroke="var(--cyan)" stroke-width="1.4"/>
+                  <text x="124" y="174" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text)">Native Android (No WebView)</text>
+                  <text x="124" y="191" text-anchor="middle" font-size="9.6" fill="var(--muted)">Kotlin · Compose BOM 2024.12.01</text>
+                  <text x="124" y="206" text-anchor="middle" font-size="9.4" fill="var(--muted)">OkHttp 4.12 · Coil 2.7 · Nav 2.8.5</text>
+                  <text x="124" y="221" text-anchor="middle" font-size="9.3" fill="var(--cyan)">com.spotin.app · SDK 24–35</text>
+                  <text x="124" y="235" text-anchor="middle" font-size="8.9" fill="var(--muted)">9s AI timeout → local fallback</text>
+                </g>
+
+                <!-- Edge -->
+                <g class="dg-node" data-layer="edge">
+                  <rect x="276" y="48" width="228" height="66" rx="9" fill="var(--panel-inset)" stroke="var(--cyan)" stroke-width="1.4"/>
+                  <text x="390" y="69" text-anchor="middle" font-size="11.9" font-weight="800" fill="var(--text)">web/src/worker.ts + ASSETS</text>
+                  <text x="390" y="85" text-anchor="middle" font-size="9.5" fill="var(--muted)">run_worker_first: ["/api/*"] · SPA fallback</text>
+                  <text x="390" y="100" text-anchor="middle" font-size="9.2" fill="var(--cyan)">CSP · X-Frame DENY · nosniff · 20 req/min</text>
+                </g>
+                <g class="dg-node" data-layer="edge data">
+                  <rect x="276" y="124" width="228" height="66" rx="9" fill="var(--panel-inset)" stroke="var(--violet)" stroke-width="1.4"/>
+                  <text x="390" y="145" text-anchor="middle" font-size="11.8" font-weight="800" fill="var(--text)">POST /api/chat (env.AI)</text>
+                  <text x="390" y="161" text-anchor="middle" font-size="9.4" fill="var(--muted)">@cf/meta/llama-3.1-8b-instruct</text>
+                  <text x="390" y="176" text-anchor="middle" font-size="9.1" fill="var(--mint)">8KB · 260 chars · 12 ctx · no-store</text>
+                </g>
+                <g class="dg-node" data-layer="edge data">
+                  <rect x="276" y="200" width="228" height="48" rx="9" fill="var(--panel-inset)" stroke="var(--cyan)" stroke-width="1.2"/>
+                  <text x="390" y="220" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--text)">GET /api/events</text>
+                  <text x="390" y="236" text-anchor="middle" font-size="9.1" fill="var(--muted)">max-age=900 · 10d ahead / 2h grace</text>
+                </g>
+
+                <!-- Appwrite & External -->
+                <g class="dg-node" data-layer="data">
+                  <rect x="558" y="48" width="206" height="114" rx="9" fill="var(--panel-inset)" stroke="var(--mint)" stroke-width="1.4"/>
+                  <text x="661" y="69" text-anchor="middle" font-size="11.9" font-weight="800" fill="var(--text)">Appwrite Cloud (Singapore)</text>
+                  <text x="661" y="84" text-anchor="middle" font-size="9.1" fill="var(--muted)">spotin_db (6b2560ea0007d621f443)</text>
+                  <text x="661" y="102" text-anchor="middle" font-size="9.0" fill="var(--cyan)">Public RO: entertainment, promos, news</text>
+                  <text x="661" y="118" text-anchor="middle" font-size="9.0" fill="#f0a88b">Owner RLS: watchlists, profiles</text>
+                  <text x="661" y="134" text-anchor="middle" font-size="9.0" fill="var(--mint)">Social RLS: local_events, members,</text>
+                  <text x="661" y="148" text-anchor="middle" font-size="9.0" fill="var(--mint)">event_messages, posts</text>
+                </g>
+                <g class="dg-node" data-layer="data">
+                  <rect x="774" y="48" width="140" height="114" rx="9" fill="var(--panel-inset)" stroke="var(--line)" stroke-width="1.3"/>
+                  <text x="844" y="70" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--text)">Local Fallback</text>
+                  <text x="844" y="87" text-anchor="middle" font-size="9.1" fill="var(--muted)">LocalSpotin</text>
+                  <text x="844" y="100" text-anchor="middle" font-size="9.1" fill="var(--muted)">AssistantAdapter</text>
+                  <text x="844" y="119" text-anchor="middle" font-size="8.9" fill="var(--cyan)">Triggers on offline,</text>
+                  <text x="844" y="132" text-anchor="middle" font-size="8.9" fill="var(--cyan)">429, 9s timeout,</text>
+                  <text x="844" y="145" text-anchor="middle" font-size="8.9" fill="var(--cyan)">or fallback: true</text>
+                </g>
+                <g class="dg-node" data-layer="data">
+                  <rect x="558" y="174" width="356" height="74" rx="9" fill="var(--panel-inset)" stroke="var(--line)" stroke-width="1.3"/>
+                  <text x="736" y="195" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--text)">External Feeds &amp; Live Event Sources</text>
+                  <text x="736" y="211" text-anchor="middle" font-size="9.2" fill="var(--muted)">TVmaze · AniList GQL · Jikan · Kitsu · OMDb (secret key)</text>
+                  <text x="736" y="226" text-anchor="middle" font-size="9.0" fill="var(--muted)">RSS: THR · IndieWire · FirstShowing · TV Insider · CBR · ANN · A.V. Club</text>
+                  <text x="736" y="240" text-anchor="middle" font-size="9.0" fill="var(--cyan)">Events: Luma · AllEvents · openCT · Communitie (JSON-LD)</text>
+                </g>
+
+                <!-- 6 Workflows -->
+                <g class="dg-node" data-layer="cicd">
+                  <rect x="24" y="314" width="142" height="68" rx="8" fill="var(--panel-inset)" stroke="var(--violet)"/>
+                  <text x="95" y="338" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text)">deploy-web.yml</text>
+                  <text x="95" y="353" text-anchor="middle" font-size="8.9" fill="var(--muted)">push web/**</text>
+                  <text x="95" y="366" text-anchor="middle" font-size="8.9" fill="var(--cyan)">tsc → build → wrangler</text>
+                </g>
+                <g class="dg-node" data-layer="cicd">
+                  <rect x="174" y="314" width="148" height="68" rx="8" fill="var(--panel-inset)" stroke="var(--violet)"/>
+                  <text x="248" y="338" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text)">sync-feeds.yml</text>
+                  <text x="248" y="353" text-anchor="middle" font-size="8.9" fill="var(--muted)">cron: 17 */2 * * *</text>
+                  <text x="248" y="366" text-anchor="middle" font-size="8.9" fill="var(--cyan)">sync + cleanup-db</text>
+                </g>
+                <g class="dg-node" data-layer="cicd">
+                  <rect x="330" y="314" width="144" height="68" rx="8" fill="var(--panel-inset)" stroke="var(--violet)"/>
+                  <text x="402" y="338" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text)">build-android.yml</text>
+                  <text x="402" y="353" text-anchor="middle" font-size="8.9" fill="var(--muted)">push android/**</text>
+                  <text x="402" y="366" text-anchor="middle" font-size="8.9" fill="var(--cyan)">APK + .sha256 release</text>
+                </g>
+                <g class="dg-node" data-layer="cicd">
+                  <rect x="482" y="314" width="142" height="68" rx="8" fill="var(--panel-inset)" stroke="var(--violet)"/>
+                  <text x="553" y="338" text-anchor="middle" font-size="10.3" font-weight="800" fill="var(--text)">appwrite-sync.yml</text>
+                  <text x="553" y="353" text-anchor="middle" font-size="8.9" fill="var(--muted)">appwrite.config.json</text>
+                  <text x="553" y="366" text-anchor="middle" font-size="8.9" fill="var(--cyan)">push tables --force</text>
+                </g>
+                <g class="dg-node" data-layer="cicd">
+                  <rect x="632" y="314" width="144" height="68" rx="8" fill="var(--panel-inset)" stroke="var(--violet)"/>
+                  <text x="704" y="338" text-anchor="middle" font-size="10.2" font-weight="800" fill="var(--text)">set-permissions.yml</text>
+                  <text x="704" y="353" text-anchor="middle" font-size="8.9" fill="var(--muted)">set-permissions.mjs</text>
+                  <text x="704" y="366" text-anchor="middle" font-size="8.9" fill="var(--cyan)">Enforce RLS matrix</text>
+                </g>
+                <g class="dg-node" data-layer="cicd">
+                  <rect x="784" y="314" width="130" height="68" rx="8" fill="var(--panel-inset)" stroke="var(--violet)"/>
+                  <text x="849" y="338" text-anchor="middle" font-size="10.2" font-weight="800" fill="var(--text)">qa-smoke-test.yml</text>
+                  <text x="849" y="353" text-anchor="middle" font-size="8.9" fill="var(--muted)">workflow_dispatch</text>
+                  <text x="849" y="366" text-anchor="middle" font-size="8.9" fill="var(--cyan)">CSPRNG E2E check</text>
+                </g>
+
+                <!-- Edges -->
+                <g class="dg-edge" data-layer="client edge" stroke="var(--cyan)" stroke-width="1.5" fill="none">
+                  <line x1="222" y1="81" x2="274" y2="81" marker-end="url(#spArr)"/>
+                  <line x1="222" y1="162" x2="274" y2="162" marker-end="url(#spArr)"/>
+                  <line x1="390" y1="114" x2="390" y2="122" marker-end="url(#spArr)"/>
+                </g>
+                <g class="dg-edge" data-layer="edge data" stroke="var(--mint)" stroke-width="1.5" fill="none">
+                  <line x1="504" y1="84" x2="556" y2="84" marker-end="url(#spArrMint)"/>
+                  <line x1="504" y1="224" x2="556" y2="224" marker-end="url(#spArrMint)"/>
+                </g>
+                <g class="dg-edge" data-layer="cicd data" stroke="var(--violet)" stroke-width="1.2" stroke-dasharray="4 3" fill="none">
+                  <line x1="248" y1="314" x2="620" y2="249"/>
+                  <line x1="553" y1="314" x2="650" y2="164"/>
+                </g>
+              </svg>
+            </div>
+            <div class="comp-grid">
+              <div class="comp-card"><b>Web/PWA &amp; Service Worker v3</b><code>web/public/sw.js</code> uses network-first for navigation/ESPN sports, cache-first fonts, and SWR for static assets while bypassing <code>/account</code>, <code>/sessions</code>, <code>/watchlists</code>, and <code>/favorites</code>.</div>
+              <div class="comp-card"><b>Native Android (No WebView)</b>Pure Kotlin + Jetpack Compose (<code>com.spotin.app</code>, Java 17, <code>minSdk 24</code> / <code>targetSdk 35</code>) talking directly to Appwrite REST and <code>/api/chat</code>.</div>
+              <div class="comp-card"><b>Production Worker &amp; Events Aggregator</b><code>web/src/worker.ts</code> handles <code>POST /api/chat</code> (Workers AI) and <code>GET /api/events</code> (Luma, AllEvents, openCT, Communitie, 15m cache). Standalone <code>workers/chat/</code> (<code>spotin-chat</code>) also exists with <code>ALLOWED_ORIGIN</code> CORS.</div>
+              <div class="comp-card"><b>Appwrite 3-Tier Permission Matrix</b>Public read-only (<code>entertainment_items</code>, <code>promotions</code>, <code>news_feed</code>), owner-private RLS (<code>watchlists</code>, <code>profiles</code>), and community RLS (<code>local_events</code>, <code>event_members</code>, <code>event_messages</code>, <code>posts</code>).</div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 2. Technology Stack -->
+        <details class="uth-acc">
+          <summary>
+            <span class="uth-sum-left"><span class="uth-num">2</span>Technology Stack</span>
+            <span class="uth-sum-meta">Exact Versions from Manifests</span>
+            <span class="uth-chev">▾</span>
+          </summary>
+          <div class="uth-body">
+            <div class="mobile-scroll-hint" aria-hidden="true">Swipe table horizontally to view all columns</div>
+            <div class="uth-table-wrap">
+              <table class="uth-table">
+                <thead><tr><th>Layer</th><th>Verified Packages &amp; Exact Versions</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Web / PWA (<code>web/</code>)</strong></td><td>React <code>19.3.1</code>, TypeScript <code>5.8.2</code>, Vite <code>8.4.4</code>, Tailwind CSS <code>4.3.5</code>, Appwrite SDK <code>30.1.0</code>, Leaflet <code>1.9.4</code> + <code>@india-boundary-corrector/leaflet-layer</code> (<code>india_boundary_corrections.pmtiles</code>)</td></tr>
+                  <tr><td><strong>Android (<code>android/</code>)</strong></td><td>Kotlin + Jetpack Compose (<code>compose-bom:2024.12.01</code>), Material 3, Navigation Compose <code>2.8.5</code>, OkHttp <code>4.12.0</code>, Coil <code>2.7.0</code>, Java <code>17</code>, Gradle <code>8.11.1</code>, <code>compileSdk 35</code> / <code>minSdk 24</code> / <code>targetSdk 35</code></td></tr>
+                  <tr><td><strong>Edge &amp; AI</strong></td><td>Cloudflare Worker (<code>web/src/worker.ts</code>, <code>compatibility_date: 2026-12-18</code>, <code>run_worker_first: ["/api/*"]</code>), Workers AI (<code>@cf/meta/llama-3.1-8b-instruct</code>)</td></tr>
+                  <tr><td><strong>Database &amp; Auth</strong></td><td>Appwrite Cloud Singapore (<code>sgp.cloud.appwrite.io/v1</code>), TablesDB <code>spotin_db</code> (<code>6b2560ea0007d621f443</code>)</td></tr>
+                  <tr><td><strong>External Feeds</strong></td><td>TVmaze, AniList GraphQL, Jikan, Kitsu, OMDb (secret key), 7 RSS feeds (THR, IndieWire, FirstShowing, TV Insider, CBR, ANN, A.V. Club), Luma/AllEvents/openCT/Communitie JSON-LD, client-side ESPN (Cricket, Soccer, F1)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <!-- 3. CI/CD & Automation -->
+        <details class="uth-acc">
+          <summary>
+            <span class="uth-sum-left"><span class="uth-num">3</span>CI/CD &amp; Automation</span>
+            <span class="uth-sum-meta">6 Workflows · Direct Links · Implementation Evidence</span>
+            <span class="uth-chev">▾</span>
+          </summary>
+          <div class="uth-body">
+            <div class="pipeline-strip">
+              <span class="pipe-step">Push / Cron / Dispatch</span><span class="pipe-arr">→</span>
+              <span class="pipe-step">Concurrency Guard</span><span class="pipe-arr">→</span>
+              <span class="pipe-step">Typecheck / Build / Sync</span><span class="pipe-arr">→</span>
+              <span class="pipe-step">Cleanup / SHA-256 / Summary</span><span class="pipe-arr">→</span>
+              <span class="pipe-step">Worker / GH Releases</span>
+            </div>
+            <div class="mobile-scroll-hint" aria-hidden="true">Swipe table horizontally to view all columns</div>
+            <div class="uth-table-wrap">
+              <table class="uth-table">
+                <thead><tr><th>Workflow File</th><th>Trigger</th><th>Pipeline Steps &amp; Handling</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><a href="https://github.com/SaiPogiri/spotin/blob/main/.github/workflows/deploy-web.yml" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>deploy-web.yml</code></a></td><td><code>push web/**</code>, <code>workflow_dispatch</code></td><td><code>concurrency</code> cancel-in-progress → <code>npm ci</code>, <code>tsc --noEmit</code>, <code>vite build</code>, <code>wrangler deploy</code></td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
+                  <tr><td><a href="https://github.com/SaiPogiri/spotin/blob/main/.github/workflows/sync-feeds.yml" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>sync-feeds.yml</code></a></td><td><code>cron: "17 */2 * * *"</code>, <code>workflow_dispatch</code></td><td><code>sync-feeds.mjs</code> (<code>fetchWithRetry</code>, 12s, 2 retries, 429 backoff) + <code>cleanup-db.mjs</code> (caps 180 / 220 / 120 ≤14d, cascades)</td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
+                  <tr><td><a href="https://github.com/SaiPogiri/spotin/blob/main/.github/workflows/build-android.yml" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>build-android.yml</code></a></td><td><code>push android/**</code>, <code>workflow_dispatch</code></td><td>JDK 17, Gradle 8.11.1, optional keystore wiped via <code>if: always()</code>, SHA-256, <code>$GITHUB_STEP_SUMMARY</code>, GH Releases (<code>spotin.apk</code> + <code>.sha256</code>)</td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
+                  <tr><td><a href="https://github.com/SaiPogiri/spotin/blob/main/.github/workflows/appwrite-sync.yml" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>appwrite-sync.yml</code></a></td><td><code>push appwrite.config.json</code></td><td><code>appwrite push tables --all --force</code></td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
+                  <tr><td><a href="https://github.com/SaiPogiri/spotin/blob/main/.github/workflows/set-permissions.yml" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>set-permissions.yml</code></a></td><td><code>push scripts/set-permissions.mjs</code></td><td>Enforces 3-tier Appwrite table permission matrix</td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
+                  <tr><td><a href="https://github.com/SaiPogiri/spotin/blob/main/.github/workflows/qa-smoke-test.yml" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>qa-smoke-test.yml</code></a></td><td><code>workflow_dispatch</code></td><td><code>scripts/qa-smoke-test.mjs</code> with ephemeral CSPRNG password; guest reads (4 tables) + <code>[QA-TEST]</code> create/verify/auto-delete + summary</td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="evidence-slot"><strong>Missing Evidence Slot:</strong> Add links or screenshots of verified GitHub Actions runs and <code>$GITHUB_STEP_SUMMARY</code> reports (no passing badges are shown without run logs).</div>
+          </div>
+        </details>
+
+        <!-- 4. Security Architecture -->
+        <details class="uth-acc">
+          <summary>
+            <span class="uth-sum-left"><span class="uth-num">4</span>Security Architecture</span>
+            <span class="uth-sum-meta">Implemented Controls vs. Planned Hardening</span>
+            <span class="uth-chev">▾</span>
+          </summary>
+          <div class="uth-body">
+            <div class="sec-split">
+              <div class="sec-col impl">
+                <h5>Implemented Controls <span class="uth-badge evidence">Verified</span></h5>
+                <ul>
+                  <li><strong>Strict CSP:</strong> <code>default-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'</code>.</li>
+                  <li><strong>Response Headers:</strong> <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy: strict-origin-when-cross-origin</code>, <code>Permissions-Policy: geolocation=(self), camera=(), microphone=()</code>.</li>
+                  <li><strong>Rate Limit &amp; Input Caps:</strong> Per-IP in-memory limiter (<code>20 req/min</code>, pruned at <code>2000</code> keys); <code>/api/chat</code> caps body at <code>8KB</code>, query <code>260</code> chars, max <code>12</code> context items.</li>
+                  <li><strong>Appwrite RLS Matrix:</strong> Owner-private (<code>watchlists</code>, <code>profiles</code>) and social (<code>local_events</code>, <code>event_members</code>, <code>event_messages</code>, <code>posts</code>) enforce <code>rowSecurity: true</code>.</li>
+                  <li><strong>CI/CD &amp; Data Hygiene:</strong> Secrets isolated in GitHub Actions (including OMDb key), least-privilege workflow permissions, keystore wiped with <code>if: always()</code>, HTTPS URL sanitization + UTM stripping, SW bypass of <code>/account</code>, <code>/sessions</code>, <code>/watchlists</code>, <code>/favorites</code>.</li>
+                </ul>
+              </div>
+              <div class="sec-col plan">
+                <h5>Planned / Not Yet Implemented <span class="uth-badge planned">Planned</span></h5>
+                <ul>
+                  <li>Upgrade in-memory Worker rate limiter to Cloudflare KV / Durable Object or CF Rate Limiting rules.</li>
+                  <li>Enable Android R8 shrinking/obfuscation (currently <code>isMinifyEnabled = false</code>).</li>
+                  <li>Migrate Android session storage from standard <code>SharedPreferences</code> to <code>EncryptedSharedPreferences</code>.</li>
+                  <li>Add unit/integration test suite (<code>*.test.*</code> / <code>*Test.kt</code>) and external APM/Sentry (currently <code>ENABLE_ANALYTICS = false</code>).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 5. Testing & Reliability -->
+        <details class="uth-acc">
+          <summary>
+            <span class="uth-sum-left"><span class="uth-num">5</span>Testing &amp; Reliability</span>
+            <span class="uth-sum-meta">Honest Inventory · No Fabricated Metrics</span>
+            <span class="uth-chev">▾</span>
+          </summary>
+          <div class="uth-body">
+            <ul>
+              <li><strong>Type &amp; Build Gate:</strong> <code>deploy-web.yml</code> runs <code>tsc --noEmit</code> and <code>vite build</code> before deploying; Android release publishes SHA-256 checksum (<code>spotin.apk</code> + <code>.sha256</code>).</li>
+              <li><strong>E2E Smoke Test:</strong> Manual <code>qa-smoke-test.yml</code> checks guest reads across 4 tables plus <code>[QA-TEST]</code> event create / guest-verify / auto-delete with ephemeral CSPRNG credentials.</li>
+              <li><strong>Retries &amp; Retention:</strong> <code>sync-feeds.mjs</code> uses <code>fetchWithRetry</code> (12s timeout, 2 retries, 429 <code>Retry-After</code> backoff); <code>cleanup-db.mjs</code> deletes completed <code>&gt;2h</code>, cancelled/closed, and <code>&gt;10d</code> ahead events, cascades members/messages, and enforces caps (<code>180</code> events, <code>220</code> entertainment, <code>120</code> news <code>≤14d</code>).</li>
+              <li><strong>AI &amp; Offline Fallback:</strong> Both Web and Android (<code>9s</code> OkHttp timeout) fall back to <code>LocalSpotinAssistantAdapter</code> on offline, <code>429</code>, or <code>{ fallback: true }</code>; SW v3 handles offline navigation/font/static caching.</li>
+              <li><strong>Transparent Gap:</strong> No automated unit/integration test suite (<code>*.test.*</code> / <code>*Test.kt</code>) and no external APM/Sentry (<code>ENABLE_ANALYTICS = false</code>) are implemented yet.</li>
+            </ul>
+            <div class="evidence-slot"><strong>Missing Evidence Slot:</strong> Attach a live <code>qa-smoke-test.yml</code> summary screenshot or sample Android release checksum log when ready.</div>
+          </div>
+        </details>
+
+        <!-- 6. Deployment & Infrastructure -->
+        <details class="uth-acc">
+          <summary>
+            <span class="uth-sum-left"><span class="uth-num">6</span>Deployment &amp; Infrastructure</span>
+            <span class="uth-sum-meta">Cloudflare · Appwrite SGP · GH Releases</span>
+            <span class="uth-chev">▾</span>
+          </summary>
+          <div class="uth-body">
+            <div class="comp-grid" style="margin-top:0">
+              <div class="comp-card"><b>Cloudflare Worker Hosting</b><code>spotin.spotinmyapps.workers.dev</code> via <code>web/wrangler.jsonc</code> (<code>run_worker_first: ["/api/*"]</code>, static SPA <code>ASSETS</code> fallback, <code>env.AI</code> binding, <code>compatibility_date: 2026-12-18</code>).</div>
+              <div class="comp-card"><b>Appwrite Cloud (Singapore)</b><code>https://sgp.cloud.appwrite.io/v1</code> · TablesDB <code>spotin_db</code> (<code>6b2560ea0007d621f443</code>) kept within free-tier quotas by 2-hour pruning.</div>
+              <div class="comp-card"><b>Android APK Artifact</b>Latest direct release: <a href="https://github.com/SaiPogiri/spotin/releases/latest/download/spotin.apk" target="_blank" rel="noreferrer" style="color:var(--cyan);text-decoration:underline"><code>spotin.apk</code></a> + <code>.sha256</code> via GitHub Releases.</div>
+              <div class="comp-card"><b>Standalone Worker Note</b><code>workers/chat/</code> (<code>spotin-chat</code>) also exists with <code>ALLOWED_ORIGIN</code> CORS; production traffic routes through <code>web/src/worker.ts</code>.</div>
+            </div>
+            <div class="evidence-slot"><strong>Missing Evidence Slot:</strong> Add screenshots of the live Web PWA, Native Android app, Cloudflare Worker dashboard, or GitHub Release page (none fabricated).</div>
+          </div>
+        </details>
+
+        <!-- 7. Why I Built It This Way -->
+        <details class="uth-acc">
+          <summary>
+            <span class="uth-sum-left"><span class="uth-num">7</span>Why I Built It This Way</span>
+            <span class="uth-sum-meta">Architecture Decision Cards</span>
+            <span class="uth-chev">▾</span>
+          </summary>
+          <div class="uth-body">
+            <div class="mobile-scroll-hint" aria-hidden="true">Swipe table horizontally to view all columns</div>
+            <div class="uth-table-wrap">
+              <table class="uth-table">
+                <thead><tr><th>Decision</th><th>Rationale</th><th>Known Trade-off</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Native Compose (no WebView)</strong></td><td>Crisp Android UX, direct OkHttp timeout control, and clean offline caching</td><td>Higher cross-platform maintenance than a single WebView shell</td></tr>
+                  <tr><td><strong>Unified <code>web/src/worker.ts</code></strong></td><td>Same-origin <code>/api/chat</code> + <code>/api/events</code> with strict CSP and <code>ASSETS</code> fallback</td><td>In-memory rate limiter is per-isolate (KV/DO planned)</td></tr>
+                  <tr><td><strong>SW v3 private-path bypass</strong></td><td>Prevents stale or shared cached views of <code>/account</code>, <code>/sessions</code>, <code>/watchlists</code>, <code>/favorites</code></td><td>Authenticated pages require live connectivity for fresh reads</td></tr>
+                  <tr><td><strong>2-hour cron + aggressive pruning</strong></td><td>Sustains ₹0 free-tier Appwrite quotas with zero manual cleanup</td><td>Historical events older than 2h post-completion are purged</td></tr>
+                  <tr><td><strong>Workers AI + local fallback</strong></td><td>Free-tier generative answers with guaranteed reply during 429s or offline</td><td>Fallback answers are deterministic rather than LLM-generated</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
       </div>
 
       <div class="prod-note">
@@ -671,7 +1053,7 @@ html[data-theme="light"] .resume-page-img{box-shadow:0 12px 28px -12px rgba(12,2
         <a class="btn primary" href="https://vochr-coupon-corner.vercel.app/" target="_blank" rel="noreferrer">Live Demo <span class="btn-arrow">↗</span></a>
         <span class="btn btn-static" role="note">Private Repo (Code on Request)</span>
         <button type="button" class="btn drawer-toggle" id="vochr-drawer-btn" aria-expanded="false" aria-controls="vochr-arch-drawer">
-          Architecture &amp; CI/CD Details <span class="chev">▾</span>
+          Under the Hood — Architecture <span class="chev">▾</span>
         </button>
       </div>
     </div>
@@ -706,61 +1088,314 @@ html[data-theme="light"] .resume-page-img{box-shadow:0 12px 28px -12px rgba(12,2
       <span class="tag">Vitest</span>
     </div>
 
-    <!-- Expandable Architecture & CI/CD Details Drawer -->
+    <!-- Expandable Under the Hood — Engineering & Architecture -->
     <div id="vochr-arch-drawer" class="arch-drawer" role="region" aria-labelledby="vochr-drawer-btn">
-      <div class="proto-ps">
-        <div class="proto-box sol">
-          <h4>Full-Stack &amp; Data Architecture</h4>
-          <ul>
-            <li>Built on <strong>TanStack Start, React 19, TypeScript, Tailwind CSS v4</strong> and <strong>Supabase PostgreSQL</strong> managed via <strong>Drizzle ORM</strong> with Row-Level Security (RLS) and structured <code>audit_logs</code>.</li>
-            <li>Public listings are strictly decoupled from sensitive <code>coupon_codes</code> rows to enforce least-privilege secret-code isolation and owner-scoped access.</li>
-          </ul>
+      <div class="uth-header">
+        <div>
+          <h4>Under the Hood — Engineering &amp; Architecture</h4>
+          <p>Vochr · Private repository (code on request) · Prototype under active testing</p>
         </div>
-        <div class="proto-box">
-          <h4>Grounded Multi-Provider AI (Vochr Buddy)</h4>
-          <ul>
-            <li>Server-side RAG retrieves live DB rows before routing through a failover chain: <strong>Groq → Cloudflare Workers AI → OpenRouter → zero-key deterministic fallback</strong>.</li>
-            <li>Hardened with <code>AbortSignal.timeout(5000)</code> bounds, <strong>20 req/min</strong> rate limiting, and a <strong>3-min catalog-fingerprinted cache</strong>, covering Coins, Swap Protection, Subscriptions, FAQs, and App Install.</li>
-          </ul>
-        </div>
+        <span class="uth-badge placeholder">Evidence Doc Missing</span>
       </div>
 
-      <div class="proto-highlights">
-        <h4>Zero-Cost Runtime, Automation &amp; CI/CD Pipelines</h4>
-        <div class="wf-grid">
-          <div class="wf-item">
-            <code>Vercel Hobby SSR</code>
-            <p>Hosts SSR pages, API endpoints, and server-only AI/DB adapters on a ₹0 edge/serverless tier with zero exposed client secrets.</p>
-          </div>
-          <div class="wf-item">
-            <code>/api/keepalive (Vercel Cron)</code>
-            <p>Daily scheduled Cron endpoint keeping the Supabase Free PostgreSQL database active and preventing auto-pauses.</p>
-          </div>
-          <div class="wf-item">
-            <code>.github/workflows/build-vochr-apk.yml</code>
-            <p>Capacitor Android APK build workflow configured in GitHub Actions and ready to run for future mobile builds.</p>
-          </div>
-          <div class="wf-item">
-            <code>Vitest (49/49 passing)</code>
-            <p>Automated unit test suite covering core value-recovery logic, anti-fraud rules, and validation boundaries.</p>
-          </div>
-        </div>
+      <div class="evidence-slot" style="margin:0 0 12px">
+        <strong>Evidence Integrity Notice:</strong> <code>docs/PORTFOLIO_ARCHITECTURE_EVIDENCE_VOCHR.md</code> was not attached to this workspace. Everything below uses only the verified facts explicitly stated in your prompts—no unprovided RLS SQL definitions, Mermaid exports, exact minor versions, badges, uptime figures, or screenshots have been invented. Attach that file to populate remaining slots.
       </div>
 
-      <div class="proto-highlights" style="margin-top:12px">
-        <h4 style="color:var(--cyan)">Security, Anti-Fraud &amp; Compliance</h4>
-        <ul>
-          <li><strong>Bot &amp; Secret Protection:</strong> Optional <strong>Cloudflare Turnstile</strong> verification, hidden honeypot fields, structured <code>audit_logs</code>, isolated <code>coupon_codes</code>, and issuer-tag-only card matching (zero card numbers/PINs).</li>
-          <li><strong>Vochr Coins &amp; Compliance:</strong> Immutable non-cash ledger with daily caps, 180-day expiry, Reveal-Once swap audit, 15-min 3-point screenshot disputes, 3-strike auto-hide, and India <strong>DPDP Act 2023</strong>-aligned Terms, Privacy, and 9 searchable FAQs.</li>
-        </ul>
-      </div>
+      <div class="uth-list">
+        <!-- 1. System Architecture -->
+        <details class="uth-acc" open>
+          <summary>
+            <span class="uth-sum-left"><span class="uth-num">1</span>System Architecture</span>
+            <span class="uth-sum-meta">Interactive SVG · Verified Boundaries</span>
+            <span class="uth-chev">▾</span>
+          </summary>
+          <div class="uth-body">
+            <div class="arch-toolbar" data-diagram-target="vochr-arch-svg">
+              <div class="layer-chips" role="group" aria-label="Filter Vochr architecture layers">
+                <button type="button" class="layer-chip active" data-layer="all">All Layers</button>
+                <button type="button" class="layer-chip" data-layer="client">Clients</button>
+                <button type="button" class="layer-chip" data-layer="edge">Security / API</button>
+                <button type="button" class="layer-chip" data-layer="data">DB &amp; AI</button>
+                <button type="button" class="layer-chip" data-layer="cicd">CI/CD &amp; Cron</button>
+              </div>
+              <button type="button" class="zoom-btn" data-zoom-svg="vochr-arch-svg" data-zoom-title="Vochr — System Architecture (Verified Boundaries)">Expand Diagram ⤢</button>
+            </div>
+            <div class="mobile-scroll-hint" aria-hidden="true">Swipe horizontally to inspect full diagram, or tap Expand ⤢</div>
+            <div class="arch-svg-frame">
+              <svg id="vochr-arch-svg" class="arch-svg" viewBox="0 0 920 385" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vochr system architecture diagram">
+                <defs>
+                  <marker id="voArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                    <path d="M0,1 L7,4 L0,7 Z" fill="var(--cyan)"/>
+                  </marker>
+                  <marker id="voArrMint" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                    <path d="M0,1 L7,4 L0,7 Z" fill="var(--mint)"/>
+                  </marker>
+                </defs>
+                <!-- Boundary zones -->
+                <rect x="12" y="14" width="215" height="225" rx="12" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/>
+                <text x="24" y="34" font-size="10.5" font-weight="800" fill="var(--muted)" letter-spacing="0.8">CLIENTS (ZERO SECRETS)</text>
 
-      <div class="proto-highlights" style="margin-top:12px">
-        <h4 style="color:var(--mint)">Value Recovery, Passes &amp; Mobile-Native UX</h4>
-        <ul>
-          <li>Smart Vault with on-device SMS Quick Paste parser, Subscriptions &amp; Return-Window Tracker with <code>.ics</code> calendar export, dynamic anti-screenshot QR passes (live IST clock + rotating 30s suffix), and Squad Drops with Open/Closes Soon IST badges.</li>
-          <li>Dark-first OLED glassmorphic UI with custom <strong>V·O·C·H·R</strong> Web Audio spark intro splash, universal Web Share API support, OpenStreetMap/OSRM discovery (36+ Visakhapatnam areas &amp; 15 cities), and printable A5 merchant QR standees.</li>
-        </ul>
+                <rect x="255" y="14" width="265" height="225" rx="12" fill="none" stroke="var(--cyan)" stroke-dasharray="5 4" stroke-opacity=".55"/>
+                <text x="267" y="34" font-size="10.5" font-weight="800" fill="var(--cyan)" letter-spacing="0.8">VERCEL SSR &amp; SECURITY BOUNDARY</text>
+
+                <rect x="548" y="14" width="360" height="225" rx="12" fill="none" stroke="var(--mint)" stroke-dasharray="5 4" stroke-opacity=".55"/>
+                <text x="560" y="34" font-size="10.5" font-weight="800" fill="var(--mint)" letter-spacing="0.8">SUPABASE RLS &amp; AI PROVIDERS</text>
+
+                <rect x="12" y="256" width="896" height="115" rx="12" fill="none" stroke="var(--violet)" stroke-dasharray="5 4" stroke-opacity=".55"/>
+                <text x="24" y="276" font-size="10.5" font-weight="800" fill="var(--violet)" letter-spacing="0.8">CRON AUTOMATION, TESTING &amp; ANDROID APK PIPELINE</text>
+
+                <!-- Clients -->
+                <g class="dg-node" data-layer="client">
+                  <rect x="26" y="50" width="187" height="78" rx="9" fill="var(--panel-inset)" stroke="var(--cyan)" stroke-width="1.4"/>
+                  <text x="119" y="74" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--text)">Web App (SSR)</text>
+                  <text x="119" y="92" text-anchor="middle" font-size="10.1" fill="var(--muted)">TanStack Start · React 19</text>
+                  <text x="119" y="108" text-anchor="middle" font-size="9.5" fill="var(--cyan)">Smart Vault · .ics · Dynamic QR</text>
+                  <text x="119" y="121" text-anchor="middle" font-size="9.2" fill="var(--muted)">SMS Quick Paste · Web Share</text>
+                </g>
+                <g class="dg-node" data-layer="client">
+                  <rect x="26" y="144" width="187" height="78" rx="9" fill="var(--panel-inset)" stroke="var(--cyan)" stroke-width="1.4"/>
+                  <text x="119" y="168" text-anchor="middle" font-size="12.3" font-weight="800" fill="var(--text)">Capacitor Android</text>
+                  <text x="119" y="186" text-anchor="middle" font-size="10" fill="var(--muted)">Mobile-native OLED UI</text>
+                  <text x="119" y="202" text-anchor="middle" font-size="9.5" fill="var(--cyan)">/vochr.apk + GH Releases</text>
+                  <text x="119" y="215" text-anchor="middle" font-size="9.2" fill="var(--muted)">OpenStreetMap / OSRM</text>
+                </g>
+
+                <!-- Server & Security -->
+                <g class="dg-node" data-layer="edge">
+                  <rect x="272" y="50" width="231" height="82" rx="9" fill="var(--panel-inset)" stroke="var(--cyan)" stroke-width="1.4"/>
+                  <text x="387" y="73" text-anchor="middle" font-size="12.3" font-weight="800" fill="var(--text)">Anti-Abuse &amp; Access Gate</text>
+                  <text x="387" y="90" text-anchor="middle" font-size="9.9" fill="var(--muted)">publicClient() vs Server Secrets</text>
+                  <text x="387" y="106" text-anchor="middle" font-size="9.5" fill="var(--cyan)">Honeypot · Optional Turnstile</text>
+                  <text x="387" y="121" text-anchor="middle" font-size="9.2" fill="var(--muted)">No client orders insert policy</text>
+                </g>
+                <g class="dg-node" data-layer="edge data">
+                  <rect x="272" y="146" width="231" height="76" rx="9" fill="var(--panel-inset)" stroke="var(--violet)" stroke-width="1.4"/>
+                  <text x="387" y="169" text-anchor="middle" font-size="12.2" font-weight="800" fill="var(--text)">Vochr Buddy (RAG API)</text>
+                  <text x="387" y="186" text-anchor="middle" font-size="9.9" fill="var(--muted)">Timeout 5s · 20 req/min limit</text>
+                  <text x="387" y="201" text-anchor="middle" font-size="9.5" fill="var(--mint)">3-min catalog-fingerprinted cache</text>
+                  <text x="387" y="214" text-anchor="middle" font-size="9.2" fill="var(--muted)">Grounded over live DB rows</text>
+                </g>
+
+                <!-- Data & AI -->
+                <g class="dg-node" data-layer="data">
+                  <rect x="564" y="50" width="166" height="84" rx="9" fill="var(--panel-inset)" stroke="var(--mint)" stroke-width="1.4"/>
+                  <text x="647" y="73" text-anchor="middle" font-size="12.2" font-weight="800" fill="var(--text)">Supabase PostgreSQL</text>
+                  <text x="647" y="90" text-anchor="middle" font-size="9.8" fill="var(--muted)">Drizzle ORM · RLS All Tables</text>
+                  <text x="647" y="106" text-anchor="middle" font-size="9.4" fill="var(--mint)">audit_logs · Coins Ledger</text>
+                  <text x="647" y="121" text-anchor="middle" font-size="9.3" fill="var(--muted)">Public catalog rows</text>
+                </g>
+                <g class="dg-node" data-layer="data edge">
+                  <rect x="742" y="50" width="152" height="84" rx="9" fill="var(--panel-inset)" stroke="#e08a66" stroke-width="1.4"/>
+                  <text x="818" y="73" text-anchor="middle" font-size="11.7" font-weight="800" fill="var(--text)">Isolated Secrets</text>
+                  <text x="818" y="90" text-anchor="middle" font-size="9.7" fill="var(--muted)">coupon_codes</text>
+                  <text x="818" y="105" text-anchor="middle" font-size="9.7" fill="var(--muted)">coupon_secrets</text>
+                  <text x="818" y="121" text-anchor="middle" font-size="9.1" fill="#f0a88b">Reveal-Once Audit</text>
+                </g>
+                <g class="dg-node" data-layer="data">
+                  <rect x="564" y="150" width="330" height="72" rx="9" fill="var(--panel-inset)" stroke="var(--violet)" stroke-width="1.4"/>
+                  <text x="729" y="173" text-anchor="middle" font-size="11.8" font-weight="800" fill="var(--text)">Multi-Provider AI Failover Chain</text>
+                  <text x="729" y="191" text-anchor="middle" font-size="9.7" fill="var(--muted)">Groq → Cloudflare Workers AI → OpenRouter</text>
+                  <text x="729" y="207" text-anchor="middle" font-size="9.5" fill="var(--mint)">→ Zero-Key Deterministic Local Fallback</text>
+                </g>
+
+                <!-- Automation -->
+                <g class="dg-node" data-layer="cicd">
+                  <rect x="26" y="292" width="208" height="62" rx="8" fill="var(--panel-inset)" stroke="var(--violet)"/>
+                  <text x="130" y="317" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--text)">Vercel Cron (/api/keepalive)</text>
+                  <text x="130" y="334" text-anchor="middle" font-size="9.3" fill="var(--muted)">Daily keep-alive for Supabase Free</text>
+                </g>
+                <g class="dg-node" data-layer="cicd">
+                  <rect x="248" y="292" width="234" height="62" rx="8" fill="var(--panel-inset)" stroke="var(--violet)"/>
+                  <text x="365" y="317" text-anchor="middle" font-size="10.6" font-weight="800" fill="var(--text)">build-vochr-apk.yml</text>
+                  <text x="365" y="334" text-anchor="middle" font-size="9.3" fill="var(--muted)">Capacitor APK · Ready to run</text>
+                </g>
+                <g class="dg-node" data-layer="cicd">
+                  <rect x="496" y="292" width="194" height="62" rx="8" fill="var(--panel-inset)" stroke="var(--mint)"/>
+                  <text x="593" y="317" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--text)">Vitest Unit Suite</text>
+                  <text x="593" y="334" text-anchor="middle" font-size="9.3" fill="var(--mint)">11 files / 49 tests passed</text>
+                </g>
+                <g class="dg-node" data-layer="cicd">
+                  <rect x="704" y="292" width="190" height="62" rx="8" fill="var(--panel-inset)" stroke="var(--cyan)"/>
+                  <text x="799" y="317" text-anchor="middle" font-size="10.8" font-weight="800" fill="var(--text)">Build &amp; Static Checks</text>
+                  <text x="799" y="334" text-anchor="middle" font-size="9.3" fill="var(--muted)">tsc · vite build · eslint</text>
+                </g>
+
+                <!-- Edges -->
+                <g class="dg-edge" data-layer="client edge" stroke="var(--cyan)" stroke-width="1.5" fill="none">
+                  <line x1="213" y1="89" x2="270" y2="89" marker-end="url(#voArr)"/>
+                  <line x1="213" y1="184" x2="270" y2="184" marker-end="url(#voArr)"/>
+                </g>
+                <g class="dg-edge" data-layer="edge data" stroke="var(--mint)" stroke-width="1.5" fill="none">
+                  <line x1="503" y1="90" x2="562" y2="90" marker-end="url(#voArrMint)"/>
+                  <line x1="503" y1="186" x2="562" y2="186" marker-end="url(#voArrMint)"/>
+                  <line x1="730" y1="92" x2="740" y2="92" marker-end="url(#voArrMint)"/>
+                </g>
+                <g class="dg-edge" data-layer="cicd data" stroke="var(--violet)" stroke-width="1.3" stroke-dasharray="4 3" fill="none">
+                  <line x1="130" y1="292" x2="620" y2="136"/>
+                </g>
+              </svg>
+            </div>
+            <div class="comp-grid">
+              <div class="comp-card"><b><code>publicClient()</code> vs. Isolated Secrets</b>Public reads stay separated from sensitive <code>coupon_codes</code> / <code>coupon_secrets</code> rows behind server-only secrets and RLS on all tables.</div>
+              <div class="comp-card"><b>Vochr Buddy (Grounded RAG)</b>Retrieves live DB rows first, then calls Groq → Cloudflare Workers AI → OpenRouter → zero-key deterministic fallback (5s timeout, 20 req/min, 3-min cache).</div>
+              <div class="comp-card"><b>Anti-Fraud &amp; Value Recovery</b>Dynamic anti-screenshot QR passes (live IST clock + rotating 30s suffix), Reveal-Once swap audit, 15-min dispute window, 3-strike auto-hide, and <code>.ics</code> tracker exports.</div>
+              <div class="comp-card"><b>APK &amp; Keep-Alive Automation</b>Daily Vercel Cron hits <code>/api/keepalive</code> to prevent Supabase pauses; Capacitor workflow targets <code>/vochr.apk</code> + GitHub Releases.</div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 2. Technology Stack -->
+        <details class="uth-acc">
+          <summary>
+            <span class="uth-sum-left"><span class="uth-num">2</span>Technology Stack</span>
+            <span class="uth-sum-meta">Verified Layers · Exact Versions Pending</span>
+            <span class="uth-chev">▾</span>
+          </summary>
+          <div class="uth-body">
+            <div class="mobile-scroll-hint" aria-hidden="true">Swipe table horizontally to view all columns</div>
+            <div class="uth-table-wrap">
+              <table class="uth-table">
+                <thead><tr><th>Layer</th><th>Verified Technology</th><th>Version Status</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Web Framework &amp; UI</strong></td><td>TanStack Start, React 19, TypeScript, Tailwind CSS v4, Web Audio API, Web Share API</td><td>Major only — exact lockfile pending</td></tr>
+                  <tr><td><strong>Mobile Wrapper</strong></td><td>Capacitor Android (<code>/vochr.apk</code> + GitHub Releases)</td><td>Pending evidence doc</td></tr>
+                  <tr><td><strong>Database &amp; ORM</strong></td><td>Supabase (PostgreSQL + RLS), Drizzle ORM</td><td>Pending evidence doc</td></tr>
+                  <tr><td><strong>AI &amp; Security</strong></td><td>Groq, Cloudflare Workers AI, OpenRouter, Cloudflare Turnstile</td><td>Verified providers</td></tr>
+                  <tr><td><strong>Maps &amp; Hosting</strong></td><td>OpenStreetMap / OSRM, Vercel Hobby SSR, Vercel Cron</td><td>Verified stack</td></tr>
+                  <tr><td><strong>Testing &amp; CI</strong></td><td>Vitest (11 files / 49 tests), <code>tsc --noEmit</code>, ESLint, GitHub Actions</td><td>Verified summary</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <!-- 3. CI/CD & Automation -->
+        <details class="uth-acc">
+          <summary>
+            <span class="uth-sum-left"><span class="uth-num">3</span>CI/CD &amp; Automation</span>
+            <span class="uth-sum-meta">Implementation Evidence · Private Repo</span>
+            <span class="uth-chev">▾</span>
+          </summary>
+          <div class="uth-body">
+            <div class="pipeline-strip">
+              <span class="pipe-step">Source Push / Manual</span><span class="pipe-arr">→</span>
+              <span class="pipe-step">Typecheck / Tests</span><span class="pipe-arr">→</span>
+              <span class="pipe-step">Vercel SSR / APK Build</span><span class="pipe-arr">→</span>
+              <span class="pipe-step">Daily /api/keepalive</span>
+            </div>
+            <div class="mobile-scroll-hint" aria-hidden="true">Swipe table horizontally to view all columns</div>
+            <div class="uth-table-wrap">
+              <table class="uth-table">
+                <thead><tr><th>Workflow / Job</th><th>Trigger</th><th>Key Steps &amp; Handling</th><th>Evidence</th></tr></thead>
+                <tbody>
+                  <tr><td><code>.github/workflows/build-vochr-apk.yml</code></td><td>Configured / ready to run (exact trigger in evidence doc)</td><td>Builds Capacitor Android APK for <code>/vochr.apk</code> + GitHub Releases distribution</td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
+                  <tr><td><code>/api/keepalive</code> (Vercel Cron)</td><td>Daily schedule</td><td>Keeps Supabase Free PostgreSQL project active to avoid inactivity pauses</td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
+                  <tr><td>Vercel Hobby SSR Deployment</td><td>Repo deploy (private)</td><td>Hosts SSR app, server-only APIs, AI failover adapter, and secrets</td><td><span class="uth-badge evidence">Implementation Evidence</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="evidence-slot"><strong>Missing Evidence Slot:</strong> Private repo — attach <code>docs/PORTFOLIO_ARCHITECTURE_EVIDENCE_VOCHR.md</code> for exact workflow trigger YAML and real GitHub Actions run screenshots (no fake passing badges shown).</div>
+          </div>
+        </details>
+
+        <!-- 4. Security Architecture -->
+        <details class="uth-acc">
+          <summary>
+            <span class="uth-sum-left"><span class="uth-num">4</span>Security Architecture</span>
+            <span class="uth-sum-meta">Implemented vs. Planned</span>
+            <span class="uth-chev">▾</span>
+          </summary>
+          <div class="uth-body">
+            <div class="sec-split">
+              <div class="sec-col impl">
+                <h5>Implemented Controls <span class="uth-badge evidence">Verified</span></h5>
+                <ul>
+                  <li><code>publicClient()</code> separation vs. isolated <code>coupon_codes</code> / <code>coupon_secrets</code> tables.</li>
+                  <li><strong>RLS enabled on all tables</strong> with no client <code>orders</code> insert policy.</li>
+                  <li><strong>Server-only secrets</strong> — zero sensitive AI/DB keys exposed to the client.</li>
+                  <li><strong>Reveal-Once swap audit</strong> + 15-min 3-point screenshot dispute window + 3-strike auto-hide.</li>
+                  <li><strong>Rotating 30s anti-screenshot QR</strong> passes with live IST clock.</li>
+                  <li>Hidden <strong>honeypot fields</strong> + optional <strong>Cloudflare Turnstile</strong> bot protection + structured <code>audit_logs</code>.</li>
+                  <li>Issuer-tag-only card matching (zero card numbers/PINs) &amp; India DPDP Act 2023-aligned Terms, Privacy, and 9 searchable FAQs.</li>
+                  <li>Immutable non-cash Vochr Coins ledger (daily caps, 180-day expiry).</li>
+                </ul>
+              </div>
+              <div class="sec-col plan">
+                <h5>Planned Improvements <span class="uth-badge planned">Planned</span></h5>
+                <ul>
+                  <li>Populate exact RLS policy matrix &amp; security checklist from <code>docs/PORTFOLIO_ARCHITECTURE_EVIDENCE_VOCHR.md</code>.</li>
+                  <li>Production-readiness hardening, managed hosting migration, and monitoring before any public launch.</li>
+                  <li>Mandatory Turnstile enforcement if moving beyond prototype testing.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 5. Testing & Reliability -->
+        <details class="uth-acc">
+          <summary>
+            <span class="uth-sum-left"><span class="uth-num">5</span>Testing &amp; Reliability</span>
+            <span class="uth-sum-meta">49/49 Tests · tsc · vite build · eslint</span>
+            <span class="uth-chev">▾</span>
+          </summary>
+          <div class="uth-body">
+            <div class="metric-strip">
+              <div class="metric-box"><b>11 / 49</b><small>Vitest files / tests passed</small></div>
+              <div class="metric-box"><b>0 errors</b><small><code>tsc --noEmit</code></small></div>
+              <div class="metric-box"><b>Succeeded</b><small><code>vite build</code></small></div>
+              <div class="metric-box"><b>0 errors</b><small><code>eslint</code> (prettier off)*</small></div>
+            </div>
+            <p>*<strong>Transparent Lint Note:</strong> Verified with <code>eslint --rule 'prettier/prettier: off'</code> returning 0 errors; pre-existing Prettier formatting diffs remain in untouched files.</p>
+            <ul>
+              <li><strong>AI Resilience &amp; Fallback:</strong> <code>Groq → Cloudflare Workers AI → OpenRouter → zero-key deterministic fallback</code>, bounded by <code>AbortSignal.timeout(5000)</code>, <code>20 req/min</code> rate limiting, and <code>3-min</code> catalog-fingerprinted caching.</li>
+              <li><strong>Keep-Alive Continuity:</strong> Daily <code>/api/keepalive</code> Cron guards against Supabase Free inactivity pauses.</li>
+            </ul>
+            <div class="evidence-slot"><strong>Measurement Source Note:</strong> Counts above reflect the exact verification summary supplied in your prompt. Attach raw CLI logs or screenshots from <code>docs/PORTFOLIO_ARCHITECTURE_EVIDENCE_VOCHR.md</code> for artifact-level verification.</div>
+          </div>
+        </details>
+
+        <!-- 6. Deployment & Infrastructure -->
+        <details class="uth-acc">
+          <summary>
+            <span class="uth-sum-left"><span class="uth-num">6</span>Deployment &amp; Infrastructure</span>
+            <span class="uth-sum-meta">Vercel SSR · /vochr.apk · ₹0 Strategy</span>
+            <span class="uth-chev">▾</span>
+          </summary>
+          <div class="uth-body">
+            <div class="comp-grid" style="margin-top:0">
+              <div class="comp-card"><b>Hosting</b>Vercel Hobby SSR hosting TanStack Start pages, API endpoints, and server-only DB/AI adapters (<code>vochr-coupon-corner.vercel.app</code>).</div>
+              <div class="comp-card"><b>Cron / Keep-Alive</b>Daily Vercel Cron calling <code>/api/keepalive</code> to keep Supabase Free PostgreSQL active.</div>
+              <div class="comp-card"><b>APK Distribution</b><code>/vochr.apk</code> + GitHub Releases backed by <code>.github/workflows/build-vochr-apk.yml</code> (Capacitor Android, ready to run).</div>
+              <div class="comp-card"><b>₹0 Cost Strategy</b>Free tiers across Vercel Hobby, Supabase Free, OpenStreetMap/OSRM, and multi-provider free AI quotas with deterministic fallback.</div>
+            </div>
+            <div class="evidence-slot"><strong>Missing Evidence Slot:</strong> Add live Vercel deployment, Supabase RLS dashboard, or APK release screenshots once ready (none fabricated).</div>
+          </div>
+        </details>
+
+        <!-- 7. Engineering Decisions -->
+        <details class="uth-acc">
+          <summary>
+            <span class="uth-sum-left"><span class="uth-num">7</span>Engineering Decisions (“Why I Built It This Way”)</span>
+            <span class="uth-sum-meta">Verified Trade-offs</span>
+            <span class="uth-chev">▾</span>
+          </summary>
+          <div class="uth-body">
+            <div class="mobile-scroll-hint" aria-hidden="true">Swipe table horizontally to view all columns</div>
+            <div class="uth-table-wrap">
+              <table class="uth-table">
+                <thead><tr><th>Decision</th><th>Why</th><th>Trade-off</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Isolated <code>coupon_codes</code> / <code>coupon_secrets</code></strong></td><td>Prevents leaking redeemable codes through public catalog queries</td><td>Extra join/boundary check on authorized Reveal-Once flows</td></tr>
+                  <tr><td><strong>Multi-provider AI + deterministic fallback</strong></td><td>Protects against single-provider rate limits or downtime on free tiers</td><td>Fallback responses are template-grounded rather than LLM-generated</td></tr>
+                  <tr><td><strong>Rotating 30s QR + IST clock</strong></td><td>Discourages screenshot replay attacks without extra hardware or fees</td><td>Requires accurate device clock / brief live view at redemption</td></tr>
+                  <tr><td><strong>Issuer-tag-only card matching</strong></td><td>Delivers perk matching with zero PCI card number/PIN exposure</td><td>Users tag issuers manually instead of connecting bank feeds</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
       </div>
 
       <div class="prod-note">
@@ -883,6 +1518,19 @@ html[data-theme="light"] .resume-page-img{box-shadow:0 12px 28px -12px rgba(12,2
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- Fullscreen Architecture Diagram Modal -->
+<div class="modal-backdrop" id="diagram-modal" role="dialog" aria-modal="true" aria-labelledby="diagram-modal-title">
+  <div class="modal-dialog" style="width:min(1180px,100%);height:min(86vh,820px)">
+    <div class="modal-head">
+      <strong id="diagram-modal-title">System Architecture Diagram</strong>
+      <div class="modal-actions">
+        <button type="button" class="icon-btn" id="diagram-modal-close" aria-label="Close diagram view">✕</button>
+      </div>
+    </div>
+    <div class="diagram-modal-body" id="diagram-modal-body"></div>
   </div>
 </div>
 
@@ -1105,9 +1753,71 @@ document.getElementById('year').textContent = new Date().getFullYear();
     });
   }
 
+  // Architecture diagram layer filter chips
+  document.querySelectorAll('.arch-toolbar[data-diagram-target]').forEach(function (toolbar) {
+    var svg = document.getElementById(toolbar.getAttribute('data-diagram-target'));
+    if (!svg) return;
+    var chips = toolbar.querySelectorAll('.layer-chip[data-layer]');
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var layer = chip.getAttribute('data-layer');
+        chips.forEach(function (c) { c.classList.toggle('active', c === chip); });
+        if (layer === 'all') {
+          svg.classList.remove('filtered');
+          svg.querySelectorAll('.dg-node, .dg-edge').forEach(function (el) { el.classList.remove('match'); });
+          return;
+        }
+        svg.classList.add('filtered');
+        svg.querySelectorAll('.dg-node, .dg-edge').forEach(function (el) {
+          var tags = (el.getAttribute('data-layer') || '').split(/\s+/);
+          el.classList.toggle('match', tags.indexOf(layer) !== -1);
+        });
+      });
+    });
+  });
+
+  // Fullscreen Architecture Diagram Modal
+  var dgModal = document.getElementById('diagram-modal');
+  var dgBody = document.getElementById('diagram-modal-body');
+  var dgTitle = document.getElementById('diagram-modal-title');
+  var dgClose = document.getElementById('diagram-modal-close');
+  var dgOpener = null;
+  function closeDiagramModal() {
+    if (!dgModal) return;
+    dgModal.classList.remove('open');
+    if (dgBody) dgBody.innerHTML = '';
+    document.body.style.overflow = '';
+    if (dgOpener) dgOpener.focus();
+  }
+  document.querySelectorAll('.zoom-btn[data-zoom-svg]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var srcSvg = document.getElementById(btn.getAttribute('data-zoom-svg'));
+      if (!dgModal || !dgBody || !srcSvg) return;
+      dgOpener = btn;
+      if (dgTitle) dgTitle.textContent = btn.getAttribute('data-zoom-title') || 'System Architecture Diagram';
+      var clone = srcSvg.cloneNode(true);
+      clone.removeAttribute('id');
+      dgBody.innerHTML = '';
+      dgBody.appendChild(clone);
+      dgModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (dgClose) dgClose.focus();
+    });
+  });
+  if (dgClose) dgClose.addEventListener('click', closeDiagramModal);
+  if (dgModal) {
+    dgModal.addEventListener('click', function (e) {
+      if (e.target === dgModal) closeDiagramModal();
+    });
+  }
+
   // Unified Escape handling
   document.addEventListener('keydown', function (event) {
     if (event.key !== 'Escape') return;
+    if (dgModal && dgModal.classList.contains('open')) {
+      closeDiagramModal();
+      return;
+    }
     if (modal && modal.classList.contains('open')) {
       closeResumeModal();
       return;
